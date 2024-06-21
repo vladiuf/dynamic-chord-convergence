@@ -59,7 +59,7 @@ public class ChordInitializer implements NodeInitializer {
 						.getProtocol(pid)).find_successor(cp.chordId);
 			}
 			// controllo di non essere l'ultimo elemento della rete
-			// verifique se não sou o último elemento da rede
+			// verifique se nao sou o ultimo elemento da rede
 			if (cp.chordId.compareTo(lastId) > 0) {
 				cp.successorList[0] = Network.get(0);
 				break;

@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package peersim.chord;
 
@@ -10,7 +10,7 @@ import peersim.config.Configuration;
 
 /**
  * @author Andrea
- * 
+ *
  */
 public class MessageCounterObserver implements Control {
 
@@ -21,7 +21,7 @@ public class MessageCounterObserver implements Control {
 	private final int pid;
 
 	/**
-	 * 
+	 *
 	 */
 	public MessageCounterObserver(String prefix) {
 		this.prefix = prefix;
@@ -30,7 +30,7 @@ public class MessageCounterObserver implements Control {
 
 	/*
 	 * (non-Javadoc)
-	 * 
+	 *
 	 * @see peersim.core.Control#execute()
 	 */
 	public boolean execute() {
@@ -72,7 +72,7 @@ public class MessageCounterObserver implements Control {
 			System.out.println("Mean:  " + media + " Max Value: " + max
 					+ " Min Value: " + min + " # Observations: "
 					+ hopCounters.size());
-			
+
 		System.out.println("	 # Stabilizations: " + totalStab + " # Failures: "
 				+ totFails);
 		System.out.println("");

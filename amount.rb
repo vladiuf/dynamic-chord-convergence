@@ -2,24 +2,18 @@ require 'fileutils'
 require 'optparse'
 
 class Sim
-  attr_accessor :pareto1, :pareto2, :m1, :m20, :m40, :m60, :m80, :m100, :total
+  attr_accessor :pareto1, :pareto2, :percentages, :total
 
   def initialize
     @pareto1 = []
     @pareto2 = []
-    @m1 = []
-    @m20 = []
-    @m40 = []
-    @m60 = []
-    @m80 = []
-    @m100 = []
+    @percentages = {}
     @total = []
   end
 end
 
 # read files and store the data
 def extract_data(folder)
-  # arrumar para fazer a média
   dir_list = Dir.glob("./#{get_keys}/#{folder}/**/").reject { |f| f == "./#{get_keys}/#{folder}/" }
 
   sim_list = []
@@ -38,20 +32,8 @@ def extract_data(folder)
       when "TOTAL"
         sim.total << line[1].to_f
       when "PER"
-        case line[1]
-        when '1'
-          sim.m1 << line[2].to_f
-        when '20'
-          sim.m20 << line[2].to_f
-        when '40'
-          sim.m40 << line[2].to_f
-        when '60'
-          sim.m60 << line[2].to_f
-        when '80'
-          sim.m80 << line[2].to_f
-        when '100'
-          sim.m100 << line[2].to_f
-        end
+        sim.percentages[line[1]] ||= []
+        sim.percentages[line[1]] << line[2].to_f
       end
 
       sim_list << sim
@@ -63,7 +45,7 @@ end
 
 # max num of hops in all files
 def calc_max_sim_size(sim_list)
-  sim_list.map { |sim| sim.m1.size }.max
+  sim_list.map { |sim| sim.percentages.first.last.size }.max
 end
 
 # calc mean
@@ -71,43 +53,41 @@ def calc_mean(sim_list, max_sim_size, length_filter)
   sims_mean = Sim.new
   sim_amount = sim_list.size
 
+  sim_list.first.percentages.each do |k, _|
+    sims_mean.percentages[k] = []
+  end
+
   max_sim_size.times do |i|
     _sim_in_hop_counter = 0
     sims_mean.pareto1[i] = 0
     sims_mean.pareto2[i] = 0
-    sims_mean.m1[i] = 0
-    sims_mean.m20[i] = 0
-    sims_mean.m40[i] = 0
-    sims_mean.m60[i] = 0
-    sims_mean.m80[i] = 0
-    sims_mean.m100[i] = 0
     sims_mean.total[i] = 0
 
     sim_list.each do |sim|
-      sim_size = sim.m1.size
+      sim_size = sim.percentages.first.last.size
+
       next if length_filter && max_sim_size != sim_size
 
       if i < sim_size
         sims_mean.pareto1[i] += sim.pareto1[i]
         sims_mean.pareto2[i] += sim.pareto2[i]
-        sims_mean.m1[i] += sim.m1[i]
-        sims_mean.m20[i] += sim.m20[i]
-        sims_mean.m40[i] += sim.m40[i]
-        sims_mean.m60[i] += sim.m60[i]
-        sims_mean.m80[i] += sim.m80[i]
-        sims_mean.m100[i] += sim.m100[i]
+
+        sim.percentages.each do |k, array|
+          sims_mean.percentages[k][i] ||= 0
+          sims_mean.percentages[k][i] += sim.percentages[k][i]
+        end
+
         sims_mean.total[i] += sim.total[i]
       end
     end
 
     sims_mean.pareto1[i] /= sim_amount.to_f
     sims_mean.pareto2[i] /= sim_amount.to_f
-    sims_mean.m1[i] /= sim_amount.to_f
-    sims_mean.m20[i] /= sim_amount.to_f
-    sims_mean.m40[i] /= sim_amount.to_f
-    sims_mean.m60[i] /= sim_amount.to_f
-    sims_mean.m80[i] /= sim_amount.to_f
-    sims_mean.m100[i] /= sim_amount.to_f
+
+    sims_mean.percentages.each do |k, _|
+      sims_mean.percentages[k][i] /= sim_amount.to_f
+    end
+
     sims_mean.total[i] /= sim_amount.to_f
   end
 
@@ -127,13 +107,13 @@ def save_data(size, sims_mean, max_sim_size, is_filtered)
       f.puts "hop: #{i + 1}"
       f.puts "PAR1 #{sims_mean.pareto1[i]}"
       f.puts "PAR2 #{sims_mean.pareto2[i]}"
-      f.puts "P1 #{sims_mean.m1[i]}"
-      f.puts "P20 #{sims_mean.m20[i]}"
-      f.puts "P40 #{sims_mean.m40[i]}"
-      f.puts "P60 #{sims_mean.m60[i]}"
-      f.puts "P80 #{sims_mean.m80[i]}"
-      f.puts "P100 #{sims_mean.m100[i]}"
+
+      sims_mean.percentages.each do |k, array|
+        f.puts "PER #{k} #{array[i]}"
+      end
+
       f.puts "TOTAL #{sims_mean.total[i]}"
+      f.puts "\n"
     end
   end
 end

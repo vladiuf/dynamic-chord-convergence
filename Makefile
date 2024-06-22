@@ -9,3 +9,9 @@ compile:
 
 run:
 	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/PGC.cfg
+
+all:
+	make compile && make run && ruby amount.rb && ruby gen_charts.rb
+
+generate_charts:
+	ruby amount.rb && ruby gen_charts.rb

@@ -7,17 +7,12 @@ require 'numpy'
 require_relative 'get_keys'
 
 class Stats
-  attr_accessor :pareto, :p1, :p20, :p40, :p60, :p80, :p100, :size, :total
+  attr_accessor :pareto, :size, :total, :percentages
 
   def initialize
     @size = 0
     @pareto = []
-    @p1 = []
-    @p20 = []
-    @p40 = []
-    @p60 = []
-    @p80 = []
-    @p100 = []
+    @percentages = {}
     @total = []
   end
 end
@@ -33,36 +28,22 @@ def extract_data(size, length)
   lines_list = File.readlines(filename)
 
   lines_list.each_with_index do |line|
-    line = line = line.split
-    # puts line.inspect
-
-    amount = line[1].to_f
+    line = line.split
 
     case line[0]
     when "PAR1"
-      stats.pareto << amount
+      stats.pareto << line[1].to_f
     when "PAR2"
-      stats.pareto[-1] *= 100 / amount
-    when 'P1'
-      stats.p1 << amount
-    when 'P20'
-      stats.p20 << amount
-    when 'P40'
-      stats.p40 << amount
-    when 'P60'
-      stats.p60 << amount
-    when 'P80'
-      stats.p80 << amount
-    when 'P100'
-      stats.p100 << amount
+      stats.pareto[-1] *= 100 / line[1].to_f
+    when 'PER'
+      stats.percentages[line[1]] ||= []
+      stats.percentages[line[1]] << line[2].to_f
     when 'TOTAL'
-      stats.p1[-1] *= 100 / amount
-      stats.p20[-1] *= 100 / amount
-      stats.p40[-1] *= 100 / amount
-      stats.p60[-1] *= 100 / amount
-      stats.p80[-1] *= 100 / amount
-      stats.p100[-1] *= 100 / amount
-      stats.total << amount
+      stats.percentages.each do |k, array|
+        stats.percentages[k][-1] *= 100 / line[1].to_f
+      end
+
+      stats.total << line[1].to_f
     end
   end
 
@@ -70,33 +51,22 @@ def extract_data(size, length)
 end
 
 def save_charts(stats, length)
-  x1 = Numpy.arange(1, stats.p1.size + 1)
-  y1 = Numpy.array(stats.p1)
-  x2 = Numpy.arange(1, stats.p20.size + 1)
-  y2 = Numpy.array(stats.p20)
-  x3 = Numpy.arange(1, stats.p40.size + 1)
-  y3 = Numpy.array(stats.p40)
-  x4 = Numpy.arange(1, stats.p60.size + 1)
-  y4 = Numpy.array(stats.p60)
-  x5 = Numpy.arange(1, stats.p80.size + 1)
-  y5 = Numpy.array(stats.p80)
-  x6 = Numpy.arange(1, stats.p100.size + 1)
-  y6 = Numpy.array(stats.p100)
-
   plt = Matplotlib::Pyplot
 
   _, ax = plt.subplots
   ax.set_xlabel('nível (n° médio de nós)')
   ax.set_ylabel('%')
 
-  ax.plot(x1, y1, label: '1%', marker: '.')
-  ax.plot(x2, y2, label: '20%', marker: '.')
-  ax.plot(x3, y3, label: '40%', marker: '.')
-  ax.plot(x4, y4, label: '60%', marker: '.')
-  ax.plot(x5, y5, label: '80%', marker: '.')
-  ax.plot(x6, y6, label: '100%', marker: '.')
+  x1 = Numpy.arange(1, stats.percentages.first.last.size + 1)
+  y1 = stats.percentages.first.last
 
-  # plt.legend(loc: 'upper left', bbox_to_anchor: [1, 1])
+  stats.percentages.each do |k, array|
+    x = Numpy.arange(1, array.size + 1)
+    y = Numpy.array(array)
+
+    ax.plot(x, y, label: "#{k}%", marker: '.' )
+  end
+
   next_number = ((y1.min / 10).ceil) * 10
 
   ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.3], fancybox: false, shadow: false, ncols: 6)
@@ -108,7 +78,7 @@ def save_charts(stats, length)
 
   plt.grid(axis: 'both')
 
-  plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i}\n(#{stats.total[i-1].round(1)})" }, rotation: 45)
+  plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i}\n(#{stats.total[i-1].round(1)})" }, rotation: 30)
   plt.yticks((next_number-10..100).step(10).to_a)
 
   name = if length.nil?

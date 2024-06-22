@@ -504,6 +504,7 @@ public class TrafficGenerator implements Control {
             }
           }
 
+          // Seleciona entre os tipos de output
           if (useNewOutput) {
             newWriter(counts, myWriter, (i - 1), total);
           } else {
@@ -554,8 +555,8 @@ public class TrafficGenerator implements Control {
   // }
 
   public void newWriter(ArrayList<Integer>[] counts, FileWriter myWriter, int i, int total) throws IOException {
-    // 1%, 20%, 40%, 60%, 80% e 100%
-    float[] percentages = { 1, 20, 40, 60, 80, 100 };
+    // Insira as porcentagens:
+    float[] percentages = { 1, 20, 30, 40, 60, 80, 100 };
     myWriter.write(String.format("%s %d\n", "TOTAL", total));
 
     for (int z = 0; z < percentages.length; z++) {

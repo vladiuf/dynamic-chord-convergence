@@ -3,8 +3,6 @@
  */
 package peersim.chord;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.io.UnsupportedEncodingException;
 import java.math.BigInteger;
 
@@ -16,11 +14,7 @@ import java.io.PrintWriter;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.AbstractMap;
 import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
-
 import peersim.core.*;
 import peersim.config.Configuration;
 import peersim.edsim.EDSimulator;
@@ -145,6 +139,11 @@ public class TrafficGenerator implements Control {
         String filename = folder + "output2.txt";
         FileWriter myWriter = new FileWriter(filename);
 
+        // System.out.println(size);
+        // for (int i = 0; i < size; i++) {
+        // System.out.println(ChordProtocol.path[i].size());
+        // }
+
         int maxPathLength = 0;
         for (int i = 0; i < size; i++) {
           // System.out.println(i);
@@ -158,9 +157,12 @@ public class TrafficGenerator implements Control {
             maxPathLength = ChordProtocol.path[i].size();
           }
         }
+
         HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
         for (int i = 0; i < maxPathLength; i++) {
           reversePath[i] = new HashMap<BigInteger, Integer>();
+
+          // System.out.println(reversePath[i]);
 
           int counter = 0;
           for (int j = 0; j < size; j++) {
@@ -169,9 +171,14 @@ public class TrafficGenerator implements Control {
             }
 
             int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
+
             if (currPeerIdx >= 0) {
               counter++;
+
               BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
+
+              // System.out.println(reversePath[i]);
+
               if (reversePath[i].containsKey(peer)) {
                 int currTimes = reversePath[i].get(peer);
                 reversePath[i].replace(peer, currTimes + 1);
@@ -183,7 +190,9 @@ public class TrafficGenerator implements Control {
           myWriter.write("hop " + i + ":\n\ttotal peers that pass through hop (including self): " + counter
               + "\n\t# of different peers in hop: " + reversePath[i].size() + "\n");
         }
+
         myWriter.write("\n");
+
         for (int i = 0; i < maxPathLength; i++) {
           myWriter.write("hop: " + i + "\n");
           // for(int j = 0; j < reversePath[i].size(); j++) {
@@ -424,8 +433,10 @@ public class TrafficGenerator implements Control {
       // raw statistics for python average
       // file6
       try {
+        boolean useNewOutput = true;
+
         int size = ChordProtocol.path.length;
-        String filename = folder + "output6.txt";
+        String filename = useNewOutput ? (folder + "new_output6.txt") : (folder + "output6.txt");
         FileWriter myWriter = new FileWriter(filename);
 
         int maxPathLength = 0;
@@ -438,11 +449,13 @@ public class TrafficGenerator implements Control {
             maxPathLength = ChordProtocol.path[i].size();
           }
         }
+
         HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
         for (int i = 0; i < maxPathLength; i++) {
           reversePath[i] = new HashMap<BigInteger, Integer>();
 
           int counter = 0;
+
           for (int j = 0; j < size; j++) {
             if (ChordProtocol.path[j] == null) {
               continue;
@@ -461,40 +474,41 @@ public class TrafficGenerator implements Control {
             }
           }
         }
+
         ArrayList<Integer>[] counts = (ArrayList<Integer>[]) new ArrayList[maxPathLength - 2];
+
         for (int i = 1; i < maxPathLength - 1; i++) { // first and last hops don't have useful data
           counts[i - 1] = new ArrayList<Integer>();
+
           for (Integer c : reversePath[i].values()) {
             counts[i - 1].add(c - 1);
           }
+
           Collections.sort(counts[i - 1], Collections.reverseOrder());
+
           int total = 0;
           for (int j = 0; j < counts[i - 1].size(); j++) {
             total += counts[i - 1].get(j);
           }
+
           int sum = 0;
           for (int j = 0; j < counts[i - 1].size(); j++) {
             sum += counts[i - 1].get(j);
             if (total * 0.8 <= sum) {
-              myWriter.write(String.format("%d %d\n", j + 1, counts[i - 1].size()));
+              if (useNewOutput) {
+                myWriter.write(String.format("%s %d %d\n", "PAR", j + 1, counts[i - 1].size()));
+              } else {
+                myWriter.write(String.format("%d %d\n", j + 1, counts[i - 1].size()));
+              }
               break;
             }
           }
-          sum = 0;
-          int j;
-          for (j = 0; j < counts[i - 1].size(); j++) {
-            sum += counts[i - 1].get(j);
-            if (j == 0 || j == 4 || j == 9) {
-              myWriter.write(String.format("%d %d\n", sum, total));
-            }
+
+          if (useNewOutput) {
+            newWriter(counts, myWriter, (i - 1), total);
+          } else {
+            oldWriter(counts, myWriter, (i - 1), total);
           }
-          if (j <= 4) {
-            myWriter.write(String.format("%d %d\n", total, total));
-          }
-          if (j <= 9) {
-            myWriter.write(String.format("%d %d\n", total, total));
-          }
-          myWriter.write("\n");
         }
         myWriter.write("The file was written until the end.\n");
         myWriter.close();
@@ -538,6 +552,40 @@ public class TrafficGenerator implements Control {
   // System.exit(0);
   // return false;
   // }
+
+  public void newWriter(ArrayList<Integer>[] counts, FileWriter myWriter, int i, int total) throws IOException {
+    // 1%, 20%, 40%, 60%, 80% e 100%
+    float[] percentages = { 1, 20, 40, 60, 80, 100 };
+    myWriter.write(String.format("%s %d\n", "TOTAL", total));
+
+    for (int z = 0; z < percentages.length; z++) {
+      int finalIndex = (int) (Math.ceil(counts[i].size() * (percentages[z] / 100)));
+
+      int sum = 0;
+      for (int p = 0; p < finalIndex; p++) {
+        sum += counts[i].get(p);
+      }
+
+      myWriter.write(String.format("%s %d %d\n", "PER", (int) percentages[z], sum));
+    }
+
+    myWriter.write("\n");
+  }
+
+  public void oldWriter(ArrayList<Integer>[] counts, FileWriter myWriter, int i, int total) throws IOException {
+    int sum = 0;
+    int j;
+    for (j = 0; j < counts[i].size(); j++) {
+      sum += counts[i].get(j);
+      if (j == 0 || j == 4 || j == 9) {
+        myWriter.write(String.format("%d %d\n", sum, total));
+      }
+    }
+    if (j <= 4 || j <= 9) {
+      myWriter.write(String.format("%d %d\n", total, total));
+    }
+    myWriter.write("\n");
+  }
 
   public <T> List<T> intersection(List<T> list1, List<T> list2) {
     List<T> list = new ArrayList<T>();

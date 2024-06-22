@@ -16,9 +16,9 @@ class Stats:
 def extract_data(size, length):
     stats = Stats()
     if length == None:
-        filename = get_keys() + "/amount_" + str(size) + ".txt"
+        filename = get_keys() + "/amount_ruby_" + str(size) + ".txt"
     else:
-        filename = get_keys() + "/amount_" + str(size) + "_" + str(length) + ".txt"
+        filename = get_keys() + "/amount_ruby_" + str(size) + "_" + str(length) + ".txt"
     input_file = open(filename, "r", 1)
     lines_list = input_file.readlines()
 

@@ -88,7 +88,7 @@ def calc_mean(sim_list, max_sim_size, length_filter):
 def calc_std_dev(sim_list, sims_mean, max_sim_size, length_filter):
     std_dev = Sim()
     for i in range(max_sim_size):
-        counter = 0;
+        counter = 0
         std_dev.append(0)
         for sim in sim_list:
             sim_size = len(sim.m1)

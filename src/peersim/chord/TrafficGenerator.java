@@ -13,6 +13,7 @@ import java.io.IOException; // Import the IOException class to handle errors
 import java.io.PrintWriter;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import peersim.core.*;
@@ -554,20 +555,44 @@ public class TrafficGenerator implements Control {
   // return false;
   // }
 
+  public ArrayList<Integer> fixedPercentages() {
+    ArrayList<Integer> percentages = new ArrayList<>(Arrays.asList(1, 20, 40, 60, 80, 100));
+    return percentages;
+  }
+
+  public ArrayList<Integer> dynamicPercentages(int start, int end, int step) {
+    ArrayList<Integer> percentages = new ArrayList<>();
+
+    if (start == 0) {
+      start += step;
+    }
+
+    for (int i = start; i <= end; i += step) {
+      percentages.add(i);
+    }
+
+    if (percentages.get(percentages.size() - 1) != end) {
+      percentages.add(end);
+    }
+
+    return percentages;
+  }
+
   public void newWriter(ArrayList<Integer>[] counts, FileWriter myWriter, int i, int total) throws IOException {
-    // Insira as porcentagens:
-    float[] percentages = { 1, 20, 30, 40, 60, 80, 100 };
+    // ArrayList<Integer> percentages = fixedPercentages();
+    ArrayList<Integer> percentages = dynamicPercentages(0, 100, 15);
+
     myWriter.write(String.format("%s %d\n", "TOTAL", total));
 
-    for (int z = 0; z < percentages.length; z++) {
-      int finalIndex = (int) (Math.ceil(counts[i].size() * (percentages[z] / 100)));
+    for (int z = 0; z < percentages.size(); z++) {
+      int finalIndex = (int) (Math.ceil(counts[i].size() * ((float) percentages.get(z) / 100)));
 
       int sum = 0;
       for (int p = 0; p < finalIndex; p++) {
         sum += counts[i].get(p);
       }
 
-      myWriter.write(String.format("%s %d %d\n", "PER", (int) percentages[z], sum));
+      myWriter.write(String.format("%s %d %d\n", "PER", percentages.get(z), sum));
     }
 
     myWriter.write("\n");

@@ -69,7 +69,7 @@ def save_charts(stats, length)
 
   next_number = ((y1.min / 10).ceil) * 10
 
-  ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.3], fancybox: false, shadow: false, ncols: 6)
+  ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.3], fancybox: false, shadow: false, ncols: 3)
   ax.set_xlim(1, x1.size)
   ax.set_ylim(y1.min - 5, 100)
 
@@ -78,7 +78,7 @@ def save_charts(stats, length)
 
   plt.grid(axis: 'both')
 
-  plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i}\n(#{stats.total[i-1].round(1)})" }, rotation: 30)
+  plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i} (#{stats.total[i-1].round(1)})" }, rotation: 45)
   plt.yticks((next_number-10..100).step(10).to_a)
 
   name = if length.nil?

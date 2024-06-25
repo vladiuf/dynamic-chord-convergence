@@ -7,13 +7,14 @@ require 'numpy'
 require_relative 'get_keys'
 
 class Stats
-  attr_accessor :pareto, :size, :total, :percentages
+  attr_accessor :pareto, :size, :total, :percentages, :nodes
 
   def initialize
     @size = 0
     @pareto = []
     @percentages = {}
     @total = []
+    @nodes = []
   end
 end
 
@@ -35,11 +36,13 @@ def extract_data(size, length)
       stats.pareto << line[1].to_f
     when "PAR2"
       stats.pareto[-1] *= 100 / line[1].to_f
+    when "NODES"
+      stats.nodes << line[1].to_f
     when 'PER'
       stats.percentages[line[1]] ||= []
       stats.percentages[line[1]] << line[2].to_f
     when 'TOTAL'
-      stats.percentages.each do |k, array|
+      stats.percentages.each do |k, _|
         stats.percentages[k][-1] *= 100 / line[1].to_f
       end
 
@@ -67,7 +70,7 @@ def save_charts(stats, length)
     ax.plot(x, y, label: "#{k}%", marker: '.' )
   end
 
-  next_number = ((y1.min / 10).ceil) * 10
+  next_number = ((y1.min / 10.0).ceil) * 10
 
   ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.3], fancybox: false, shadow: false, ncols: 3)
   ax.set_xlim(1, x1.size)
@@ -78,7 +81,7 @@ def save_charts(stats, length)
 
   plt.grid(axis: 'both')
 
-  plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i} (#{stats.total[i-1].round(1)})" }, rotation: 45)
+  plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i} (#{stats.nodes[i-1].round(1)})" }, rotation: 45)
   plt.yticks((next_number-10..100).step(10).to_a)
 
   name = if length.nil?
@@ -126,6 +129,19 @@ def save_pareto(stats, length)
   Matplotlib::Pyplot.show
 end
 
+def save_teste(stats)
+  _, ax = Matplotlib::Pyplot.subplots
+  ax.set_xlabel('nível')
+  ax.set_ylabel('caminhos')
+
+  name = "#{get_keys}/network_distribution_#{stats.size}_#{get_keys}"
+
+  Matplotlib::Pyplot.grid(axis: 'both')
+  ax.plot((1..stats.total.size).to_a, stats.total, marker: '.' )
+  Matplotlib::Pyplot.savefig(name, dpi: 120, bbox_inches: 'tight')
+  Matplotlib::Pyplot.show
+end
+
 if __FILE__ == $PROGRAM_NAME
   options = {}
   OptionParser.new do |opts|
@@ -150,6 +166,7 @@ if __FILE__ == $PROGRAM_NAME
     puts "Computing data for network size: #{size}"
     stats = extract_data(size, options[:length_filter])
     save_charts(stats, options[:length_filter])
-    save_pareto(stats, options[:length_filter])
+    # save_pareto(stats, options[:length_filter])
+    save_teste(stats)
   end
 end

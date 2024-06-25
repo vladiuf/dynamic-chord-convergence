@@ -2,13 +2,14 @@ require 'fileutils'
 require 'optparse'
 
 class Sim
-  attr_accessor :pareto1, :pareto2, :percentages, :total
+  attr_accessor :pareto1, :pareto2, :percentages, :total, :nodes
 
   def initialize
     @pareto1 = []
     @pareto2 = []
     @percentages = {}
     @total = []
+    @nodes = []
   end
 end
 
@@ -19,18 +20,21 @@ def extract_data(folder)
   sim_list = []
   dir_list.each do |dir|
     sim = Sim.new
-    input_file = File.open("#{dir}/new_output6.txt", "r")
+    # input_file = File.open("#{dir}/new_output6.txt", "r")
+    input_file = File.open("#{dir}/generated_output6.txt", "r")
     lines_list = input_file.readlines
 
     lines_list.each_with_index do |line|
       line = line.split
 
       case line[0]
-      when "PAR"
-        sim.pareto1 << line[1].to_f
-        sim.pareto2 << line[2].to_f
+      # when "PAR"
+      #   sim.pareto1 << line[1].to_f
+      #   sim.pareto2 << line[2].to_f
       when "TOTAL"
         sim.total << line[1].to_f
+      when "NODES"
+        sim.nodes << line[1].to_f
       when "PER"
         sim.percentages[line[1]] ||= []
         sim.percentages[line[1]] << line[2].to_f
@@ -59,9 +63,10 @@ def calc_mean(sim_list, max_sim_size, length_filter)
 
   max_sim_size.times do |i|
     _sim_in_hop_counter = 0
-    sims_mean.pareto1[i] = 0
-    sims_mean.pareto2[i] = 0
+    # sims_mean.pareto1[i] = 0
+    # sims_mean.pareto2[i] = 0
     sims_mean.total[i] = 0
+    sims_mean.nodes[i] = 0
 
     sim_list.each do |sim|
       sim_size = sim.percentages.first.last.size
@@ -69,8 +74,8 @@ def calc_mean(sim_list, max_sim_size, length_filter)
       next if length_filter && max_sim_size != sim_size
 
       if i < sim_size
-        sims_mean.pareto1[i] += sim.pareto1[i]
-        sims_mean.pareto2[i] += sim.pareto2[i]
+        # sims_mean.pareto1[i] += sim.pareto1[i]
+        # sims_mean.pareto2[i] += sim.pareto2[i]
 
         sim.percentages.each do |k, array|
           sims_mean.percentages[k][i] ||= 0
@@ -78,17 +83,19 @@ def calc_mean(sim_list, max_sim_size, length_filter)
         end
 
         sims_mean.total[i] += sim.total[i]
+        sims_mean.nodes[i] += sim.nodes[i]
       end
     end
 
-    sims_mean.pareto1[i] /= sim_amount.to_f
-    sims_mean.pareto2[i] /= sim_amount.to_f
+    # sims_mean.pareto1[i] /= sim_amount.to_f
+    # sims_mean.pareto2[i] /= sim_amount.to_f
 
     sims_mean.percentages.each do |k, _|
       sims_mean.percentages[k][i] /= sim_amount.to_f
     end
 
     sims_mean.total[i] /= sim_amount.to_f
+    sims_mean.nodes[i] /= sim_amount.to_f
   end
 
   sims_mean
@@ -104,16 +111,16 @@ def save_data(size, sims_mean, max_sim_size, is_filtered)
 
   File.open(filename, "w") do |f|
     max_sim_size.times do |i|
-      f.puts "hop: #{i + 1}"
-      f.puts "PAR1 #{sims_mean.pareto1[i]}"
-      f.puts "PAR2 #{sims_mean.pareto2[i]}"
+      # f.puts "hop: #{i + 1}"
+      # f.puts "PAR1 #{sims_mean.pareto1[i]}"
+      # f.puts "PAR2 #{sims_mean.pareto2[i]}"
 
       sims_mean.percentages.each do |k, array|
         f.puts "PER #{k} #{array[i]}"
       end
-
+      f.puts "NODES #{sims_mean.nodes[i]}"
       f.puts "TOTAL #{sims_mean.total[i]}"
-      f.puts "\n"
+      f.puts
     end
   end
 end

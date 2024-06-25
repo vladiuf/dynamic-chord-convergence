@@ -194,16 +194,18 @@ public class TrafficGenerator implements Control {
 
         myWriter.write("\n");
 
-        for (int i = 0; i < maxPathLength; i++) {
+        // for (int i = 0; i < maxPathLength; i++) {
+        for (int i = 1; i < maxPathLength - 1; i++) {
           myWriter.write("hop: " + i + "\n");
           // for(int j = 0; j < reversePath[i].size(); j++) {
           // myWriter.write(reversePath[i].get(j) + " " + +"\n");
           // }
           // https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
           for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
-            myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue()));
+            myWriter.write(String.format("NODE %s\n", pair.getValue()));
+            // myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue()));
           }
-          myWriter.write("\n");
+          myWriter.write("END_HOP " + i + "\n");
         }
         myWriter.write("The file was written until the end.\n");
         myWriter.close();
@@ -263,7 +265,8 @@ public class TrafficGenerator implements Control {
               + intermediateCounter + "\n");
         }
         myWriter.write("\n");
-        for (int i = 0; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
+        // for (int i = 0; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
+        for (int i = 1; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
           myWriter.write("hop: " + i + "\n");
           // for(int j = 0; j < reversePath[i].size(); j++) {
           // myWriter.write(reversePath[i].get(j) + " " + +"\n");
@@ -271,9 +274,11 @@ public class TrafficGenerator implements Control {
           // https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
           for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
             if (pair.getValue() > 1) {
-              myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue() - 1));
+              myWriter.write(String.format("NODE %s\n", pair.getValue() - 1));
+              // myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue() - 1));
             }
           }
+          myWriter.write("END_HOP " + i + "\n");
           myWriter.write("\n");
         }
         myWriter.write("The file was written until the end.\n");
@@ -492,18 +497,18 @@ public class TrafficGenerator implements Control {
             total += counts[i - 1].get(j);
           }
 
-          int sum = 0;
-          for (int j = 0; j < counts[i - 1].size(); j++) {
-            sum += counts[i - 1].get(j);
-            if (total * 0.8 <= sum) {
-              if (useNewOutput) {
-                myWriter.write(String.format("%s %d %d\n", "PAR", j + 1, counts[i - 1].size()));
-              } else {
-                myWriter.write(String.format("%d %d\n", j + 1, counts[i - 1].size()));
-              }
-              break;
-            }
-          }
+          // int sum = 0;
+          // for (int j = 0; j < counts[i - 1].size(); j++) {
+          //   sum += counts[i - 1].get(j);
+          //   if (total * 0.8 <= sum) {
+          //     if (useNewOutput) {
+          //       myWriter.write(String.format("%s %d %d\n", "PAR", j + 1, counts[i - 1].size()));
+          //     } else {
+          //       myWriter.write(String.format("%d %d\n", j + 1, counts[i - 1].size()));
+          //     }
+          //     break;
+          //   }
+          // }
 
           // Seleciona entre os tipos de output
           if (useNewOutput) {
@@ -580,9 +585,10 @@ public class TrafficGenerator implements Control {
 
   public void newWriter(ArrayList<Integer>[] counts, FileWriter myWriter, int i, int total) throws IOException {
     // ArrayList<Integer> percentages = fixedPercentages();
-    ArrayList<Integer> percentages = dynamicPercentages(0, 100, 15);
+    ArrayList<Integer> percentages = dynamicPercentages(5, 20, 4);
 
     myWriter.write(String.format("%s %d\n", "TOTAL", total));
+    // System.out.println("SIZE: " + counts[i].size() + "\n" + "HOP: " + counts[i] + "\n");
 
     for (int z = 0; z < percentages.size(); z++) {
       int finalIndex = (int) (Math.ceil(counts[i].size() * ((float) percentages.get(z) / 100)));

@@ -13,8 +13,8 @@ run:
 run_chord:
 	make compile && make run
 
-run_all:
-	make compile && make run && ruby amount.rb && ruby gen_charts.rb
-
 run_generate_charts:
-	ruby amount.rb && ruby gen_charts.rb
+	ruby gen_percentages.rb && ruby amount.rb && ruby gen_charts.rb
+
+run_all:
+	make run_chord && make run_generate_charts

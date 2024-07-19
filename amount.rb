@@ -134,12 +134,12 @@ if __FILE__ == $PROGRAM_NAME
   OptionParser.new do |opts|
     opts.banner = "Usage: example.rb [options]"
 
-    opts.on("-l", "--length_filter LENGTH", Integer, "Length filter") do |v|
-      options[:length_filter] = v
+    opts.on('-lLENGTH', '--length_filter=LENGTH', 'Length Filter') do |v|
+      options[:length_filter] = v.to_i
     end
 
-    opts.on("-n", "--network_filter NETWORK", Integer, "Network filter") do |v|
-      options[:network_filter] = v
+    opts.on('-nNETWORK', '--network_filter=NETWORK', 'Network Filter') do |v|
+      options[:network_filter] = v.to_i
     end
   end.parse!
 

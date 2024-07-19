@@ -10,11 +10,17 @@ compile:
 run:
 	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/PGC.cfg
 
-run_chord:
+exp:
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
+
+chord:
 	make compile && make run
 
-run_generate_charts:
+generate_charts:
 	ruby gen_percentages.rb && ruby amount.rb && ruby gen_charts.rb
 
-run_all:
+generate_charts_filtered:
+	ruby gen_percentages.rb -n$(network) && ruby amount.rb -n$(network) && ruby gen_charts.rb -n$(network)
+
+all:
 	make run_chord && make run_generate_charts

@@ -11,15 +11,14 @@ def generate_percentages(hops, input_file)
   hops = hops.sort { |a, b| b <=> a }
   size_percentage = hops.size / 100.0
 
-  # puts "SIZE: #{hops.size}\nHOP: #{hops.inspect}\n\n"
-
   input_file.write("TOTAL #{hops.sum}\n")
   input_file.write("NODES #{hops.size}\n")
 
   percentage_ranges.each do |percentage|
-    partial_sum = hops.take((size_percentage * percentage).ceil).sum
+    nodes = hops.take((size_percentage * percentage).ceil)
+    partial_sum = nodes.sum
 
-    input_file.write("PER #{percentage} #{partial_sum}\n")
+    input_file.write("PER #{percentage} #{partial_sum} #{nodes.count}\n")
   end
 end
 

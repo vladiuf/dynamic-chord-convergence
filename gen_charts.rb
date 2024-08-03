@@ -4,6 +4,8 @@ require 'bigdecimal'
 require 'bigdecimal/util'
 require 'matplotlib/pyplot'
 require 'numpy'
+require 'pry'
+require 'terminal-table'
 require_relative 'get_keys'
 
 class Stats
@@ -53,12 +55,26 @@ def extract_data(size, length)
   stats
 end
 
+def sanitize_stats(stats)
+  stats.nodes.each_with_index do |node, i|
+    if node < 2
+      stats.percentages.each do |k, v|
+        v.delete_at(i)
+      end
+
+      stats.total.delete_at(i)
+    end
+  end
+end
+
 def save_charts(stats, length)
   plt = Matplotlib::Pyplot
 
   _, ax = plt.subplots
   ax.set_xlabel('nível (n° médio de nós)')
   ax.set_ylabel('%')
+
+  sanitize_stats(stats)
 
   x1 = Numpy.arange(1, stats.percentages.first.last.size + 1)
   y1 = stats.percentages.first.last
@@ -94,52 +110,44 @@ def save_charts(stats, length)
   plt.show
 end
 
-def save_pareto(stats, length)
-  x1 = Numpy.arange(1, stats.pareto.size + 1)
-  y1 = Numpy.array(stats.pareto)
-
-  _, ax = Matplotlib::Pyplot.subplots
-  ax.set_xlabel('nível')
-  ax.set_ylabel('%')
-
-  ax.plot(x1, y1, label: 'pareto (80% subcaminhos)', marker: '.')
-
-  box = ax.get_position
-  ax.set_position([box.x0, box.y0 + box.height * 0.15, box.width, box.height * 0.85])
-
-  ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.15], fancybox: false, shadow: false, ncols: 1)
-  ax.set_xlim(1, x1.size)
-  ax.set_ylim(0, 100)
-
-  ax.set_xmargin(0)
-  ax.set_ymargin(0)
-
-  Matplotlib::Pyplot.grid(axis: 'both')
-
-  Matplotlib::Pyplot.xticks(Numpy.arange(1, x1.size + 1))
-  Matplotlib::Pyplot.yticks(Numpy.arange(0, 101, 10))
-
-  name = if length.nil?
-           "#{get_keys}/pareto_#{stats.size}_#{get_keys}"
-         else
-           "#{get_keys}/pareto_#{stats.size}_#{get_keys}_#{length}"
-         end
-
-  Matplotlib::Pyplot.savefig(name, dpi: 100)
-  Matplotlib::Pyplot.show
-end
-
 def save_teste(stats)
   _, ax = Matplotlib::Pyplot.subplots
   ax.set_xlabel('nível')
-  ax.set_ylabel('caminhos')
+  ax.set_ylabel('quantidade')
 
   name = "#{get_keys}/network_distribution_#{stats.size}_#{get_keys}"
 
   Matplotlib::Pyplot.grid(axis: 'both')
-  ax.plot((1..stats.total.size).to_a, stats.total, marker: '.' )
+  ax.plot((1..stats.total.size).to_a, stats.total, label: "Caminhos", marker: '.' )
+  ax.plot((1..stats.nodes.size).to_a, stats.nodes, label: "Nós", marker: '.' )
+  ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.15], fancybox: false, shadow: false, ncols: 3)
+
   Matplotlib::Pyplot.savefig(name, dpi: 120, bbox_inches: 'tight')
   Matplotlib::Pyplot.show
+end
+
+def print_table(stats)
+  rows = []
+  stats.percentages.each_with_index do |hash, i|
+    rows << ["#{hash[0]}"] +
+      hash[1].each_with_index.map do |e, j|
+        "#{((e/100.0) * stats.total[j]).round(2)} (#{e.round(2)}%)"
+      end
+  end
+
+  aux = stats.total.each_with_index.map do |total, i|
+    "Nível: #{i+1}\n(Nós: #{stats.nodes[i].round(2)}, Caminhos: #{total.round(2)})"
+  end
+
+  table = Terminal::Table.new(
+    title: "Percentagens em Relação ao TOTAL",
+    headings: ['%'] + aux + ['Total'],
+    rows: rows
+  )
+
+  File.open("#{get_keys}/percentages_table_#{stats.size}.txt", "w") do |file|
+    file.puts table
+  end
 end
 
 if __FILE__ == $PROGRAM_NAME
@@ -154,6 +162,10 @@ if __FILE__ == $PROGRAM_NAME
     opts.on('-nNETWORK', '--network_filter=NETWORK', 'Network Filter') do |v|
       options[:network_filter] = v.to_i
     end
+
+    opts.on('-t', '--table', 'Prints table') do |v|
+      options[:table] = v
+    end
   end.parse!
 
   sizes = if options[:network_filter].nil?
@@ -165,8 +177,13 @@ if __FILE__ == $PROGRAM_NAME
   sizes.each do |size|
     puts "Computing data for network size: #{size}"
     stats = extract_data(size, options[:length_filter])
-    save_charts(stats, options[:length_filter])
-    # save_pareto(stats, options[:length_filter])
-    save_teste(stats)
+
+    if options[:table]
+      print_table(stats)
+    else
+      print_table(stats)
+      save_charts(stats, options[:length_filter])
+      save_teste(stats)
+    end
   end
 end

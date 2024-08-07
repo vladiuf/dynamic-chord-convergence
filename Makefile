@@ -17,10 +17,10 @@ chord:
 	make compile && make run
 
 generate_charts:
-	ruby gen_percentages.rb && ruby amount.rb && ruby gen_charts.rb
+	bundle exec ruby gen_percentages.rb && bundle exec ruby amount.rb && bundle exec ruby gen_charts.rb
 
 generate_charts_filtered:
-	ruby gen_percentages.rb -n$(network) && ruby amount.rb -n$(network) && ruby gen_charts.rb -n$(network)
+	bundle exec ruby gen_percentages.rb -n$(network) && bundle exec ruby amount.rb -n$(network) && bundle exec ruby gen_charts.rb -n$(network)
 
 all:
 	make run_chord && make run_generate_charts

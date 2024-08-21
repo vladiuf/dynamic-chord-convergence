@@ -77,6 +77,7 @@ public class TrafficGenerator implements Control {
         // sender = Network.get(CommonState.r.nextInt(size));
         target = Network.get(CommonState.r.nextInt(size));
       } while (target == null || target.isUp() == false);
+
       for (int i = 0; i < Network.size(); i++) {
         do {
           // i++;
@@ -84,13 +85,15 @@ public class TrafficGenerator implements Control {
           sender = Network.get(i);
           // target = Network.get(CommonState.r.nextInt(size));
         } while (sender == null || sender.isUp() == false);
-        LookUpMessage message = new LookUpMessage(sender,
-            ((ChordProtocol) target.getProtocol(pid)).chordId, i);
+
+        LookUpMessage message = new LookUpMessage(sender, ((ChordProtocol) target.getProtocol(pid)).chordId, i);
         EDSimulator.add(10, message, sender, pid);
 
         Node targetP = target;
         Node targetS = target;
+
         final int bidirectionalKeys = ChordProtocol.bidirectionalKeys;
+
         for (int j = 0; j < bidirectionalKeys; j++) {
           int msgIdxP = size * (1 + j) + i;
           targetP = ((ChordProtocol) targetP.getProtocol(pid)).predecessor;
@@ -105,34 +108,10 @@ public class TrafficGenerator implements Control {
           EDSimulator.add(10, messageS, sender, pid);
         }
       }
+
       return false;
     } else if (1 == executou) {
       executou = 2;
-
-      // //partial output - paths
-      // //file1
-      //
-      // try {
-      // int size = ChordProtocol.path.length;
-      // String filename = folder + "output1.txt";
-      // FileWriter myWriter = new FileWriter(filename);
-      //
-      // for(int i = 0; i < size; i++) {
-      // myWriter.write("node: " + i + "\n");
-      // for(int j = 0; j < ChordProtocol.path[i].size(); j++) {
-      // myWriter.write(ChordProtocol.path[i].get(j) + " ");
-      // }
-      // myWriter.write("\n");
-      // }
-      // myWriter.write("\nThe file was written until the end.\n");
-      // myWriter.close();
-      // System.out.println("Successfully wrote to the file 1.");
-      // }
-      // catch(IOException e) {
-      // System.out.println("An error occurred.");
-      // e.printStackTrace();
-      // }
-      //
       // processing and output - convergence
       // file2
       try {
@@ -144,7 +123,6 @@ public class TrafficGenerator implements Control {
         // for (int i = 0; i < size; i++) {
         // System.out.println(ChordProtocol.path[i].size());
         // }
-
         int maxPathLength = 0;
         for (int i = 0; i < size; i++) {
           // System.out.println(i);
@@ -164,7 +142,6 @@ public class TrafficGenerator implements Control {
           reversePath[i] = new HashMap<BigInteger, Integer>();
 
           // System.out.println(reversePath[i]);
-
           int counter = 0;
           for (int j = 0; j < size; j++) {
             if (ChordProtocol.path[j] == null) {
@@ -179,7 +156,6 @@ public class TrafficGenerator implements Control {
               BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
 
               // System.out.println(reversePath[i]);
-
               if (reversePath[i].containsKey(peer)) {
                 int currTimes = reversePath[i].get(peer);
                 reversePath[i].replace(peer, currTimes + 1);
@@ -217,312 +193,173 @@ public class TrafficGenerator implements Control {
 
       // removed self node from hop counting
       // file3
-      try {
-        int size = ChordProtocol.path.length;
-        String filename = folder + "output3.txt";
-        FileWriter myWriter = new FileWriter(filename);
+      // executou != 2 -> desligado
+      // executou == 2 -> ligado
+      if (executou != 2) {
+        try {
+          int size = ChordProtocol.path.length;
+          String filename = folder + "output3.txt";
+          FileWriter myWriter = new FileWriter(filename);
 
-        int maxPathLength = 0;
-        for (int i = 0; i < size; i++) {
-          if (ChordProtocol.path[i] == null) {
-            continue;
-          }
-
-          if (maxPathLength < ChordProtocol.path[i].size()) {
-            maxPathLength = ChordProtocol.path[i].size();
-          }
-        }
-        HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
-        for (int i = 0; i < maxPathLength; i++) {
-          reversePath[i] = new HashMap<BigInteger, Integer>();
-
-          int counter = 0;
-          for (int j = 0; j < size; j++) {
-            if (ChordProtocol.path[j] == null) {
+          int maxPathLength = 0;
+          for (int i = 0; i < size; i++) {
+            if (ChordProtocol.path[i] == null) {
               continue;
             }
 
-            int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
-            if (currPeerIdx >= 0) {
-              counter++;
-              BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
-              if (reversePath[i].containsKey(peer)) {
-                int currTimes = reversePath[i].get(peer);
-                reversePath[i].replace(peer, currTimes + 1);
-              } else {
-                reversePath[i].put(peer, 1);
+            if (maxPathLength < ChordProtocol.path[i].size()) {
+              maxPathLength = ChordProtocol.path[i].size();
+            }
+          }
+          HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
+          for (int i = 0; i < maxPathLength; i++) {
+            reversePath[i] = new HashMap<BigInteger, Integer>();
+
+            int counter = 0;
+            for (int j = 0; j < size; j++) {
+              if (ChordProtocol.path[j] == null) {
+                continue;
+              }
+
+              int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
+              if (currPeerIdx >= 0) {
+                counter++;
+                BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
+                if (reversePath[i].containsKey(peer)) {
+                  int currTimes = reversePath[i].get(peer);
+                  reversePath[i].replace(peer, currTimes + 1);
+                } else {
+                  reversePath[i].put(peer, 1);
+                }
               }
             }
-          }
-          int intermediateCounter = 0;
-          for (Integer value : reversePath[i].values()) {
-            if (value > 1) {
-              intermediateCounter++;
+            int intermediateCounter = 0;
+            for (Integer value : reversePath[i].values()) {
+              if (value > 1) {
+                intermediateCounter++;
+              }
             }
+            myWriter.write("hop " + i + ":\n\ttotal peers that pass through hop (excluding self): "
+                + (counter - reversePath[i].size()) + "\n\t# of different peers in hop that are intermediate: "
+                + intermediateCounter + "\n");
           }
-          myWriter.write("hop " + i + ":\n\ttotal peers that pass through hop (excluding self): "
-              + (counter - reversePath[i].size()) + "\n\t# of different peers in hop that are intermediate: "
-              + intermediateCounter + "\n");
-        }
-        myWriter.write("\n");
-        // for (int i = 0; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
-        for (int i = 1; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
-          myWriter.write("hop: " + i + "\n");
-          // for(int j = 0; j < reversePath[i].size(); j++) {
-          // myWriter.write(reversePath[i].get(j) + " " + +"\n");
-          // }
-          // https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
-          for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
-            if (pair.getValue() > 1) {
-              myWriter.write(String.format("NODE %s\n", pair.getValue() - 1));
-              // myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue() - 1));
-            }
-          }
-          myWriter.write("END_HOP " + i + "\n");
           myWriter.write("\n");
+          // for (int i = 0; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
+          for (int i = 1; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
+            myWriter.write("hop: " + i + "\n");
+            // for(int j = 0; j < reversePath[i].size(); j++) {
+            // myWriter.write(reversePath[i].get(j) + " " + +"\n");
+            // }
+            // https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
+            for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
+              if (pair.getValue() > 1) {
+                myWriter.write(String.format("NODE %s\n", pair.getValue() - 1));
+                // myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue() - 1));
+              }
+            }
+            myWriter.write("END_HOP " + i + "\n");
+            myWriter.write("\n");
+          }
+          myWriter.write("The file was written until the end.\n");
+          myWriter.close();
+          System.out.println("Successfully wrote to the file 3.");
+        } catch (IOException e) {
+          System.out.println("An error occurred.");
+          e.printStackTrace();
         }
-        myWriter.write("The file was written until the end.\n");
-        myWriter.close();
-        System.out.println("Successfully wrote to the file 3.");
-      } catch (IOException e) {
-        System.out.println("An error occurred.");
-        e.printStackTrace();
       }
-
-      // //data file for chart generation
-      // //file4
-      // try {
-      // int size = ChordProtocol.path.length;
-      // String filename = folder + "output4.txt";
-      // FileWriter myWriter = new FileWriter(filename);
-      //
-      // int maxPathLength = 0;
-      // for(int i = 0; i < size; i++) {
-      // if(maxPathLength < ChordProtocol.path[i].size()) {
-      // maxPathLength = ChordProtocol.path[i].size();
-      // }
-      // }
-      // HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
-      // for(int i = 0; i < maxPathLength; i++) {
-      // reversePath[i] = new HashMap<BigInteger, Integer>();
-      //
-      // int counter = 0;
-      // for(int j = 0; j < size; j++) {
-      // int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
-      // if(currPeerIdx >= 0) {
-      // counter++;
-      // BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
-      // if(reversePath[i].containsKey(peer)) {
-      // int currTimes = reversePath[i].get(peer);
-      // reversePath[i].replace(peer, currTimes + 1);
-      // }
-      // else {
-      // reversePath[i].put(peer, 1);
-      // }
-      // }
-      // }
-      // }
-      // for(int i = 1; i < maxPathLength - 1; i++) { // first and last files don't
-      // have useful data
-      // //for(int j = 0; j < reversePath[i].size(); j++) {
-      // // myWriter.write(reversePath[i].get(j) + " " + +"\n");
-      // //}
-      // Map<Integer, Integer> counts = new HashMap<Integer, Integer>();
-      // for (Integer c : reversePath[i].values()) {
-      // int value = counts.get(c) == null ? 0 : counts.get(c);
-      // counts.put(c, value + 1);
-      // }
-      // Map<Integer, Integer> treeMap = new TreeMap<>(counts);
-      // //System.out.println(counts);
-      // //https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
-      // for (Map.Entry<Integer, Integer> pair : treeMap.entrySet()) {
-      // myWriter.write(String.format("%s %s\n", pair.getKey() - 1, pair.getValue()));
-      // }
-      // myWriter.write("\n");
-      //
-      // }
-      // myWriter.write("The file was written until the end.\n");
-      // myWriter.close();
-      // System.out.println("Successfully wrote to the file 4.");
-      // }
-      // catch(IOException e) {
-      // System.out.println("An error occurred.");
-      // e.printStackTrace();
-      // }
-      //
-      // //statistics
-      // //file5
-      // try {
-      // int size = ChordProtocol.path.length;
-      // String filename = folder + "output5.txt";
-      // FileWriter myWriter = new FileWriter(filename);
-      //
-      // int maxPathLength = 0;
-      // for(int i = 0; i < size; i++) {
-      // if(maxPathLength < ChordProtocol.path[i].size()) {
-      // maxPathLength = ChordProtocol.path[i].size();
-      // }
-      // }
-      // HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
-      // for(int i = 0; i < maxPathLength; i++) {
-      // reversePath[i] = new HashMap<BigInteger, Integer>();
-      //
-      // int counter = 0;
-      // for(int j = 0; j < size; j++) {
-      // int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
-      // if(currPeerIdx >= 0) {
-      // counter++;
-      // BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
-      // if(reversePath[i].containsKey(peer)) {
-      // int currTimes = reversePath[i].get(peer);
-      // reversePath[i].replace(peer, currTimes + 1);
-      // }
-      // else {
-      // reversePath[i].put(peer, 1);
-      // }
-      // }
-      // }
-      // }
-      // //int count = 0;
-      // //int total = 0;
-      // ArrayList<Integer>[] counts = (ArrayList<Integer>[]) new
-      // ArrayList[maxPathLength - 2];
-      // for(int i = 1; i < maxPathLength - 1; i++) { // first and last files don't
-      // have useful data
-      // //for(int j = 0; j < reversePath[i].size(); j++) {
-      // // myWriter.write(reversePath[i].get(j) + " " + +"\n");
-      // //
-      // // total += reversePath[i].get();
-      // // count++;
-      // //}
-      // counts[i - 1] = new ArrayList<Integer>();
-      // for (Integer c : reversePath[i].values()) {
-      // counts[i - 1].add(c);
-      // }
-      // Collections.sort(counts[i - 1], Collections.reverseOrder());
-      // int total = 0;
-      // for (int j = 0; j < counts[i - 1].size(); j++) {
-      // total += counts[i - 1].get(j);
-      // }
-      // myWriter.write("hop " + i + ":");
-      // int sum = 0;
-      // for (int j = 0; j < counts[i - 1].size(); j++) {
-      // sum += counts[i - 1].get(j);
-      // if(total * 0.8 <= sum) {
-      // myWriter.write(String.format("\n\t80%% reqs passam por %d nos que representam
-      // %.2f%% dos nos desse hop", j + 1, 100.0 * (j + 1) / counts[i - 1].size()));
-      // //exact % (at least 80) //myWriter.write(String.format("\n\t%.2f%% reqs
-      // passam por %d nos que representam %.2f%% dos nos desse hop", 100.0 * sum /
-      // total, j + 1, 100 * (j + 1) / (double) counts[i - 1].size()));
-      // break;
-      // }
-      // }
-      // sum = 0;
-      // for (int j = 0; j < counts[i - 1].size(); j++) {
-      // sum += counts[i - 1].get(j);
-      // if(j == 0 || j == 4 || j == 9) {
-      // myWriter.write(String.format("\n\t%.2f%% reqs sao registradas por %d nos",
-      // 100.0 * sum / total, j + 1));
-      // }
-      // }
-      // myWriter.write("\n\n");
-      // }
-      // myWriter.write("The file was written until the end.\n");
-      // myWriter.close();
-      // System.out.println("Successfully wrote to the file 5.");
-      // }
-      // catch(IOException e) {
-      // System.out.println("An error occurred.");
-      // e.printStackTrace();
-      // }
 
       // raw statistics for python average
       // file6
-      try {
-        boolean useNewOutput = true;
+      // executou != 2 -> desligado
+      // executou == 2 -> ligado
+      if (executou != 2) {
+        try {
+          boolean useNewOutput = true;
 
-        int size = ChordProtocol.path.length;
-        String filename = useNewOutput ? (folder + "new_output6.txt") : (folder + "output6.txt");
-        FileWriter myWriter = new FileWriter(filename);
+          int size = ChordProtocol.path.length;
+          String filename = useNewOutput ? (folder + "new_output6.txt") : (folder + "output6.txt");
+          FileWriter myWriter = new FileWriter(filename);
 
-        int maxPathLength = 0;
-        for (int i = 0; i < size; i++) {
-          if (ChordProtocol.path[i] == null) {
-            continue;
-          }
-
-          if (maxPathLength < ChordProtocol.path[i].size()) {
-            maxPathLength = ChordProtocol.path[i].size();
-          }
-        }
-
-        HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
-        for (int i = 0; i < maxPathLength; i++) {
-          reversePath[i] = new HashMap<BigInteger, Integer>();
-
-          int counter = 0;
-
-          for (int j = 0; j < size; j++) {
-            if (ChordProtocol.path[j] == null) {
+          int maxPathLength = 0;
+          for (int i = 0; i < size; i++) {
+            if (ChordProtocol.path[i] == null) {
               continue;
             }
 
-            int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
-            if (currPeerIdx >= 0) {
-              counter++;
-              BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
-              if (reversePath[i].containsKey(peer)) {
-                int currTimes = reversePath[i].get(peer);
-                reversePath[i].replace(peer, currTimes + 1);
-              } else {
-                reversePath[i].put(peer, 1);
+            if (maxPathLength < ChordProtocol.path[i].size()) {
+              maxPathLength = ChordProtocol.path[i].size();
+            }
+          }
+
+          HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
+          for (int i = 0; i < maxPathLength; i++) {
+            reversePath[i] = new HashMap<BigInteger, Integer>();
+
+            int counter = 0;
+
+            for (int j = 0; j < size; j++) {
+              if (ChordProtocol.path[j] == null) {
+                continue;
+              }
+
+              int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
+              if (currPeerIdx >= 0) {
+                counter++;
+                BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
+                if (reversePath[i].containsKey(peer)) {
+                  int currTimes = reversePath[i].get(peer);
+                  reversePath[i].replace(peer, currTimes + 1);
+                } else {
+                  reversePath[i].put(peer, 1);
+                }
               }
             }
           }
+
+          ArrayList<Integer>[] counts = (ArrayList<Integer>[]) new ArrayList[maxPathLength - 2];
+
+          for (int i = 1; i < maxPathLength - 1; i++) { // first and last hops don't have useful data
+            counts[i - 1] = new ArrayList<Integer>();
+
+            for (Integer c : reversePath[i].values()) {
+              counts[i - 1].add(c - 1);
+            }
+
+            Collections.sort(counts[i - 1], Collections.reverseOrder());
+
+            int total = 0;
+            for (int j = 0; j < counts[i - 1].size(); j++) {
+              total += counts[i - 1].get(j);
+            }
+
+            // int sum = 0;
+            // for (int j = 0; j < counts[i - 1].size(); j++) {
+            // sum += counts[i - 1].get(j);
+            // if (total * 0.8 <= sum) {
+            // if (useNewOutput) {
+            // myWriter.write(String.format("%s %d %d\n", "PAR", j + 1, counts[i -
+            // 1].size()));
+            // } else {
+            // myWriter.write(String.format("%d %d\n", j + 1, counts[i - 1].size()));
+            // }
+            // break;
+            // }
+            // }
+            // Seleciona entre os tipos de output
+            if (useNewOutput) {
+              newWriter(counts, myWriter, (i - 1), total);
+            } else {
+              oldWriter(counts, myWriter, (i - 1), total);
+            }
+          }
+          myWriter.write("The file was written until the end.\n");
+          myWriter.close();
+          System.out.println("Successfully wrote to the file 6.");
+        } catch (IOException e) {
+          System.out.println("An error occurred.");
+          e.printStackTrace();
         }
-
-        ArrayList<Integer>[] counts = (ArrayList<Integer>[]) new ArrayList[maxPathLength - 2];
-
-        for (int i = 1; i < maxPathLength - 1; i++) { // first and last hops don't have useful data
-          counts[i - 1] = new ArrayList<Integer>();
-
-          for (Integer c : reversePath[i].values()) {
-            counts[i - 1].add(c - 1);
-          }
-
-          Collections.sort(counts[i - 1], Collections.reverseOrder());
-
-          int total = 0;
-          for (int j = 0; j < counts[i - 1].size(); j++) {
-            total += counts[i - 1].get(j);
-          }
-
-          // int sum = 0;
-          // for (int j = 0; j < counts[i - 1].size(); j++) {
-          //   sum += counts[i - 1].get(j);
-          //   if (total * 0.8 <= sum) {
-          //     if (useNewOutput) {
-          //       myWriter.write(String.format("%s %d %d\n", "PAR", j + 1, counts[i - 1].size()));
-          //     } else {
-          //       myWriter.write(String.format("%d %d\n", j + 1, counts[i - 1].size()));
-          //     }
-          //     break;
-          //   }
-          // }
-
-          // Seleciona entre os tipos de output
-          if (useNewOutput) {
-            newWriter(counts, myWriter, (i - 1), total);
-          } else {
-            oldWriter(counts, myWriter, (i - 1), total);
-          }
-        }
-        myWriter.write("The file was written until the end.\n");
-        myWriter.close();
-        System.out.println("Successfully wrote to the file 6.");
-      } catch (IOException e) {
-        System.out.println("An error occurred.");
-        e.printStackTrace();
       }
 
       return false;
@@ -559,7 +396,6 @@ public class TrafficGenerator implements Control {
   // System.exit(0);
   // return false;
   // }
-
   public ArrayList<Integer> fixedPercentages() {
     ArrayList<Integer> percentages = new ArrayList<>(Arrays.asList(1, 20, 40, 60, 80, 100));
     return percentages;
@@ -588,7 +424,8 @@ public class TrafficGenerator implements Control {
     ArrayList<Integer> percentages = dynamicPercentages(5, 20, 4);
 
     myWriter.write(String.format("%s %d\n", "TOTAL", total));
-    // System.out.println("SIZE: " + counts[i].size() + "\n" + "HOP: " + counts[i] + "\n");
+    // System.out.println("SIZE: " + counts[i].size() + "\n" + "HOP: " + counts[i] +
+    // "\n");
 
     for (int z = 0; z < percentages.size(); z++) {
       int finalIndex = (int) (Math.ceil(counts[i].size() * ((float) percentages.get(z) / 100)));

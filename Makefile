@@ -11,7 +11,10 @@ run:
 	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/PGC.cfg
 
 exp:
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
+	bundle exec ruby set_dynamic.rb 0 $(size) add 0 && java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
+
+dynamic_exp:
+	bundle exec ruby set_dynamic.rb 1 $(size) $(op) $(amount) && java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
 
 chord:
 	make compile && make run

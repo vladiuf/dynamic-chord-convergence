@@ -18,8 +18,14 @@ import java.util.ArrayList;
 public class ChordProtocol implements EDProtocol {
 
   private static final String PAR_TRANSPORT = "transport";
-
   private static final String PAR_BIDIRECTIONALKEYS = "bidirectionalKeys";
+  private static final String PAR_PATH_APPEND = "path_append";
+
+  // private static final String PAR_ADD = "add_nodes";
+  // private static final String PAR_REMOVE = "remove_nodes";
+
+  // private final int add_nodes;
+  // private final int remove_nodes;
 
   private Parameters p;
 
@@ -56,6 +62,8 @@ public class ChordProtocol implements EDProtocol {
 
   public static int bidirectionalKeys;
 
+  public static int path_append;
+
   public static int pathSize;
 
   public static ArrayList<BigInteger>[] path;
@@ -75,7 +83,12 @@ public class ChordProtocol implements EDProtocol {
     p.tid = Configuration.getPid(prefix + "." + PAR_TRANSPORT);
 
     bidirectionalKeys = Configuration.getInt(prefix + "." + PAR_BIDIRECTIONALKEYS);
-    pathSize = size * (2 * bidirectionalKeys + 1);
+    path_append = Configuration.getInt(prefix + "." + PAR_PATH_APPEND);
+
+    // add_nodes = Configuration.getInt(prefix + "." + PAR_ADD);
+    // remove_nodes = Configuration.getInt(prefix + "." + PAR_REMOVE);
+
+    pathSize = (size + path_append) * (2 * bidirectionalKeys + 1);
     path = new ArrayList[pathSize];
     // System.out.println(pathSize);
   }
@@ -100,7 +113,7 @@ public class ChordProtocol implements EDProtocol {
       Node n = message.getSender();
 
       BigInteger thisChordID = ((ChordProtocol) node.getProtocol(pid)).chordId;
-      BigInteger predChordID = ((ChordProtocol) predecessor.getProtocol(pid)).chordId;
+      // BigInteger predChordID = ((ChordProtocol) predecessor.getProtocol(pid)).chordId;
 
       if (target == thisChordID) {
         // if (isSearchEndNode(target, node)) {

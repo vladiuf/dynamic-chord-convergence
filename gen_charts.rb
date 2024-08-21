@@ -59,10 +59,11 @@ def sanitize_stats(stats)
   stats.nodes.each_with_index do |node, i|
     if node < 2
       stats.percentages.each do |k, v|
-        v.delete_at(i)
+        v[i] = nil
       end
 
-      stats.total.delete_at(i)
+      stats.total[i] = nil
+      stats.nodes[i] = nil
     end
   end
 end
@@ -76,10 +77,12 @@ def save_charts(stats, length)
 
   sanitize_stats(stats)
 
-  x1 = Numpy.arange(1, stats.percentages.first.last.size + 1)
-  y1 = stats.percentages.first.last
+  x1 = Numpy.arange(1, stats.percentages.first.last.compact.size + 1)
+  y1 = stats.percentages.first.last.compact
 
   stats.percentages.each do |k, array|
+    array = array.compact
+
     x = Numpy.arange(1, array.size + 1)
     y = Numpy.array(array)
 

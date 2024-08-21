@@ -11,16 +11,18 @@ unless File.exist?(path)
   exit 1
 end
 
+offset = (exp * (amount / 100.0)).to_i
+
 if dynamic == 1
   lines = File.readlines(path).map do |line|
     if line.include?('add')
-      op == 'add' ? "  add #{amount}\n" : "  add -#{amount}\n"
+      op == 'add' ? "  add #{offset}\n" : "  add -#{offset}\n"
     elsif line.include?('minsize')
       "  minsize 1\n"
     elsif line.include?('maxsize')
-      op == 'add' ? "  maxsize #{exp + amount + 1}\n" : "  maxsize #{exp}\n"
+      op == 'add' ? "  maxsize #{exp + offset + 1}\n" : "  maxsize #{exp}\n"
     elsif line.include?('path_append') && op == 'add'
-      "  path_append #{amount}\n"
+      "  path_append #{offset}\n"
     else
       line
     end

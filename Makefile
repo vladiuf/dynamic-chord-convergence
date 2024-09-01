@@ -14,6 +14,26 @@ exp:
 dynamic_exp:
 	bundle exec ruby set_dynamic.rb 1 $(size) $(op) $(amount) && \
 	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
+# fixed_dynamic_exp:
+# 	bundle exec ruby set_dynamic.rb 1 $(size) $(op) 10 && \
+# 	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
+# 	bundle exec ruby set_dynamic.rb 1 $(size) $(op) 20 && \
+# 	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
+# 	bundle exec ruby set_dynamic.rb 1 $(size) $(op) 30 && \
+# 	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
+fixed_dynamic_exp:
+	bundle exec ruby set_dynamic.rb 1 $(size) add 10 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(size) add 20 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(size) add 30 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(size) remove 10 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(size) remove 20 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(size) remove 30 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
 chord:
 	make compile && make run
 generate_charts:

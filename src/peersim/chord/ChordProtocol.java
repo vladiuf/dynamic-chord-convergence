@@ -113,7 +113,8 @@ public class ChordProtocol implements EDProtocol {
       Node n = message.getSender();
 
       BigInteger thisChordID = ((ChordProtocol) node.getProtocol(pid)).chordId;
-      // BigInteger predChordID = ((ChordProtocol) predecessor.getProtocol(pid)).chordId;
+      // BigInteger predChordID = ((ChordProtocol)
+      // predecessor.getProtocol(pid)).chordId;
 
       if (target == thisChordID) {
         // if (isSearchEndNode(target, node)) {
@@ -140,14 +141,13 @@ public class ChordProtocol implements EDProtocol {
         // funcao de pesquisa na tabela do dedo
         Node dest = find_successor(target);
         if (dest.isUp() == false) {
-          System.out.println(
-            "[Stabilization]\n"
-            + "isUP?: " + dest.isUp() + "\n"
-            + "Dest ID: " + dest.getID() + "\n"
-            + "First Succ ID: " + successorList[0].getID() + "\n"
-            + "Target chordID: " + target + "\n"
-            + "Dest chordID: " + ((ChordProtocol) dest.getProtocol(p.pid)).chordId + "\n"
-          );
+          // System.out.println(
+          //     "[Stabilization]\n"
+          //       + "isUP?: " + dest.isUp() + "\n"
+          //       + "Dest ID: " + dest.getID() + "\n"
+          //       + "First Succ ID: " + successorList[0].getID() + "\n"
+          //       + "Target chordID: " + target + "\n"
+          //       + "Dest chordID: " + ((ChordProtocol) dest.getProtocol(p.pid)).chordId + "\n");
           do {
             varSuccList = 0;
             stabilize(node);
@@ -156,9 +156,10 @@ public class ChordProtocol implements EDProtocol {
             dest = find_successor(target);
           } while (dest.isUp() == false);
         }
-        if (dest.getID() == successorList[0].getID() && (target.compareTo(((ChordProtocol) dest.getProtocol(p.pid)).chordId) < 0)) {
+        if (dest.getID() == successorList[0].getID()
+            && (target.compareTo(((ChordProtocol) dest.getProtocol(p.pid)).chordId) < 0)) {
           fails++;
-          System.out.println("failed");
+          // System.out.println("failed");
         } else {
           ArrayList<BigInteger> messagePath = message.getPath();
           messagePath.add(thisChordID);
@@ -268,10 +269,7 @@ public class ChordProtocol implements EDProtocol {
   }
 
   private boolean idInab(BigInteger id, BigInteger a, BigInteger b) {
-    if ((a.compareTo(id) == -1) && (id.compareTo(b) == -1)) {
-      return true;
-    }
-    return false;
+    return (a.compareTo(id) == -1) && (id.compareTo(b) == -1);
   }
 
   public Node find_successor(BigInteger id) {

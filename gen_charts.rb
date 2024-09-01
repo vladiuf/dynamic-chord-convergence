@@ -91,9 +91,19 @@ def save_charts(stats, length)
 
   next_number = ((y1.min / 10.0).ceil) * 10
 
+  min_number = if y1.min > 50
+    50
+  else
+    45
+  end
+
   ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.3], fancybox: false, shadow: false, ncols: 3)
   ax.set_xlim(1, x1.size)
-  ax.set_ylim(y1.min - 5, 100)
+  # ESCALA VARIÁVEL
+  # ax.set_ylim(y1.min - 5, 100)
+
+  # ESCALA FIXA
+  ax.set_ylim(min_number, 100)
 
   ax.set_xmargin(0)
   ax.set_ymargin(0)
@@ -101,7 +111,11 @@ def save_charts(stats, length)
   plt.grid(axis: 'both')
 
   plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i} (#{stats.nodes[i-1].round(1)})" }, rotation: 45)
-  plt.yticks((next_number-10..100).step(10).to_a)
+  # ESCALA VARIÁVEL
+  # plt.yticks((next_number-10..100).step(10).to_a)
+
+  # ESCALA FIXA
+  plt.yticks((min_number..100).step(5).to_a.append(100).uniq)
 
   name = if length.nil?
            "#{get_keys}/metrics_amount_ruby_#{stats.size}_#{get_keys}"
@@ -110,23 +124,22 @@ def save_charts(stats, length)
          end
 
   plt.savefig(name, dpi: 120, bbox_inches: 'tight')
-  plt.show
 end
 
 def save_teste(stats)
-  _, ax = Matplotlib::Pyplot.subplots
+  plt = Matplotlib::Pyplot
+  _, ax = plt.subplots
   ax.set_xlabel('nível')
   ax.set_ylabel('quantidade')
 
   name = "#{get_keys}/network_distribution_#{stats.size}_#{get_keys}"
 
-  Matplotlib::Pyplot.grid(axis: 'both')
+  plt.grid(axis: 'both')
   ax.plot((1..stats.total.size).to_a, stats.total, label: "Caminhos", marker: '.' )
   ax.plot((1..stats.nodes.size).to_a, stats.nodes, label: "Nós", marker: '.' )
   ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.15], fancybox: false, shadow: false, ncols: 3)
 
-  Matplotlib::Pyplot.savefig(name, dpi: 120, bbox_inches: 'tight')
-  Matplotlib::Pyplot.show
+  plt.savefig(name, dpi: 120, bbox_inches: 'tight')
 end
 
 def print_table(stats)

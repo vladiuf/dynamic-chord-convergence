@@ -1,10 +1,8 @@
-# Recebe os argumentos
 dynamic = ARGV[0].to_i
 exp = ARGV[1].to_i
 op = ARGV[2]
 amount = ARGV[3].to_i
 
-# Verifica se o arquivo existe
 path = "example/test_#{exp}_nodes_30_exp.cfg"
 unless File.exist?(path)
   puts "Erro: O arquivo '#{path}' não existe."

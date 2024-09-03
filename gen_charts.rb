@@ -117,6 +117,8 @@ def save_charts(stats, length)
   # ESCALA FIXA
   plt.yticks((min_number..100).step(5).to_a.append(100).uniq)
 
+  plt.title("Simulação com #{stats.size} nós")
+
   name = if length.nil?
            "#{get_keys}/metrics_amount_ruby_#{stats.size}_#{get_keys}"
          else

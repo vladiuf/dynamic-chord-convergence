@@ -1,5 +1,6 @@
 require 'fileutils'
 require 'optparse'
+require_relative 'get_keys'
 
 class Sim
   attr_accessor :pareto1, :pareto2, :percentages, :total, :nodes
@@ -42,6 +43,8 @@ def extract_data(folder)
 
       sim_list << sim
     end
+  rescue => e
+    puts e.message
   end
 
   sim_list
@@ -123,10 +126,6 @@ def save_data(size, sims_mean, max_sim_size, is_filtered)
       f.puts
     end
   end
-end
-
-def get_keys
-  "1"
 end
 
 if __FILE__ == $PROGRAM_NAME

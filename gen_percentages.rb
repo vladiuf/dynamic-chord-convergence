@@ -44,6 +44,8 @@ def input_data(size)
         hops_aux = []
       end
     end
+  rescue => e
+    puts e.message
   end
 end
 

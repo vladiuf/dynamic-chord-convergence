@@ -2,43 +2,52 @@
 
 Projeto de Graduação em Computação pela UFABC sob orientação do Prof. Dr. Vladimir E. M. Rocha
 
-O foco do projeto é analisar a convergência de buscas baseada em saltos no protocolo Chord utilizando o simulador PeerSim. Adaptado de https://peersim.sourceforge.net/code/chord.tar.gz
+O foco do projeto é analisar a convergência de buscas e replicação de nós baseada em saltos no protocolo Chord utilizando o simulador PeerSim. Adaptado de https://peersim.sourceforge.net/code/chord.tar.gz
 
-### Como usar
+## Requisitos
 
-Utilizar arquivo de configuração, conforme especificação do PeerSim.
+- Java
+- Ruby
+- Bundle para gerenciar gems Ruby
+- PeerSim JARs e bibliotecas na pasta `lib/`
 
-### Geração de dados
+## Comandos
 
-**Argumentos da linha de comandos**
-
-Todos os scripts utilizam o módulo "argparse" do python. Para verificar possíveis argumentos chamar um script com a opção "-h". Todos os scripts podem ser chamados sem argumentos.
-
-```bash
-python <scriptname>.py -h
-```
-
-**Arquivo de dados**
-
-O script verifica todos os subdiretórios para o diretório indicado pelo arquivo "keys.cfg" e gera um arquivo de dados (maiores nós e pareto) para cada subdiretório.
+### Compilar o Projeto
 
 ```bash
-python amount.py
+make compile
 ```
 
-**Geração de gráficos**
-
-O script verifica os arquivo de dados gerado no passo anterior e cria dois gráficos (% maiores nós e % pareto) para cada arquivo de dados.
-
+### Executar Experimento Dinâmico
 ```bash
-python gen_charts.py
+make exp size=<tamanho_da_rede>
 ```
+Este comando executa um experimento onde a rede é configurada com `set_dynamic.rb` e simula utilizando o arquivo de configuração correspondente.
 
-**Demais scripts**
+### Experimento Dinâmico Personalizado
+```bash
+make dynamic_exp size=<tamanho_da_rede> op=<operação> amount=<quantidade>
+```
+Este comando permite personalizar a operação dinâmica da rede. Os parâmetros são:
+- size: Tamanho da rede.
+- op: Operação a ser realizada (add ou remove).
+- amount: Quantidade de nós a serem adicionados ou removidos, em porcentagem.
 
-counter.py - mostra a distribuição de simulações por tamanho da árvore de convergência\
-getkeys.py - utilitário para ler "keys.cfg"\
-high_level.py - tentativa de mostrar uma relação entre ser um nível alto e algum dado\
-low_level.py - tentativa de mostrar uma relação entre ser um nível baixo e algum dado\
-stats.py - converte os dados gerados por "amount.py" em %\
-subpath.py - quantidade de nós com ou sem subcaminhos em cada nível, e total de subcaminhos
+### Experimento Dinâmico Fixo
+```bash
+make fixed_dynamic_exp size=<tamanho_da_rede>
+```
+Este comando executa um experimento dinâmico fixo, onde uma série de operações de adição e remoção de nós é realizada na rede, utilizando o arquivo de configuração correspondente.
+
+### Gerar Gráficos
+```bash
+make generate_charts
+```
+Este comando gera gráficos a partir dos resultados das simulações utilizando scripts Ruby.
+
+### Gerar Gráficos Filtrados
+```bash
+make generate_charts_filtered network=<nome_da_rede>
+```
+Este comando gera gráficos filtrados por uma rede específica.

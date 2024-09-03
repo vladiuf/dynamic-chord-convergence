@@ -124,6 +124,7 @@ def save_charts(stats, length)
          end
 
   plt.savefig(name, dpi: 120, bbox_inches: 'tight')
+  plt.close
 end
 
 def save_teste(stats)
@@ -140,6 +141,7 @@ def save_teste(stats)
   ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.15], fancybox: false, shadow: false, ncols: 3)
 
   plt.savefig(name, dpi: 120, bbox_inches: 'tight')
+  plt.close
 end
 
 def print_table(stats)

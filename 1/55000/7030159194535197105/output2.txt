@@ -1,0 +1,27 @@
+hop 0:
+	total peers that pass through hop (including self): 16
+	# of different peers in hop: 1
+hop 1:
+	total peers that pass through hop (including self): 15
+	# of different peers in hop: 3
+hop 2:
+	total peers that pass through hop (including self): 12
+	# of different peers in hop: 6
+hop 3:
+	total peers that pass through hop (including self): 6
+	# of different peers in hop: 6
+
+hop: 1
+NODE 12
+NODE 2
+NODE 1
+END_HOP 1
+hop: 2
+NODE 1
+NODE 1
+NODE 2
+NODE 3
+NODE 1
+NODE 4
+END_HOP 2
+The file was written until the end.

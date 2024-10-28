@@ -86,7 +86,8 @@ def save_charts(stats, length)
     x = Numpy.arange(1, array.size + 1)
     y = Numpy.array(array)
 
-    ax.plot(x, y, label: "#{k}%", marker: '.' )
+    # ax.plot(x, y, label: "#{k}%", marker: '.' )
+    ax.plot(x, y, label: "#{k}", marker: '.' )
   end
 
   next_number = ((y1.min / 10.0).ceil) * 10
@@ -100,10 +101,10 @@ def save_charts(stats, length)
   ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.3], fancybox: false, shadow: false, ncols: 3)
   ax.set_xlim(1, x1.size)
   # ESCALA VARIÁVEL
-  # ax.set_ylim(y1.min - 5, 100)
+  ax.set_ylim(y1.min - 5, 100)
 
   # ESCALA FIXA
-  ax.set_ylim(min_number, 100)
+  # ax.set_ylim(min_number, 100)
 
   ax.set_xmargin(0)
   ax.set_ymargin(0)
@@ -112,10 +113,10 @@ def save_charts(stats, length)
 
   plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i} (#{stats.nodes[i-1].round(1)})" }, rotation: 45)
   # ESCALA VARIÁVEL
-  # plt.yticks((next_number-10..100).step(10).to_a)
+  plt.yticks((next_number-10..100).step(10).to_a)
 
   # ESCALA FIXA
-  plt.yticks((min_number..100).step(5).to_a.append(100).uniq)
+  # plt.yticks((min_number..100).step(5).to_a.append(100).uniq)
 
   plt.title("Simulação com #{stats.size} nós")
 

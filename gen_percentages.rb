@@ -22,6 +22,23 @@ def generate_percentages(hops, input_file)
   end
 end
 
+def generate_fixed_amounts(hops, input_file)
+  amounts = (1..10).to_a
+
+  hops = hops.map { |e| e - 1 }
+  hops = hops.sort { |a, b| b <=> a }
+
+  input_file.write("TOTAL #{hops.sum}\n")
+  input_file.write("NODES #{hops.size}\n")
+
+  amounts.each do |amount|
+    nodes = hops.take(amount)
+    partial_sum = nodes.sum
+
+    input_file.write("PER #{amount} #{partial_sum} #{nodes.count}\n")
+  end
+end
+
 def input_data(size)
   dir_list = Dir.glob("./#{get_keys}/#{size}/**/").reject { |f| f == "./#{get_keys}/#{size}/" }
 
@@ -39,7 +56,8 @@ def input_data(size)
       if line[0] == 'NODE'
         hops_aux << line[1].to_i
       elsif line[0] == 'END_HOP'
-        generate_percentages(hops_aux, input_file)
+        # generate_percentages(hops_aux, input_file)
+        generate_fixed_amounts(hops_aux, input_file)
         input_file.write("\n")
         hops_aux = []
       end

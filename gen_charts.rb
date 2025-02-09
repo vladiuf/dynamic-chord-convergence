@@ -34,10 +34,10 @@ def extract_data(size, length)
     line = line.split
 
     case line[0]
-    when "PAR1"
-      stats.pareto << line[1].to_f
-    when "PAR2"
-      stats.pareto[-1] *= 100 / line[1].to_f
+    # when "PAR1"
+    #   stats.pareto << line[1].to_f
+    # when "PAR2"
+    #   stats.pareto[-1] *= 100 / line[1].to_f
     when "NODES"
       stats.nodes << line[1].to_f
     when 'PER'
@@ -118,15 +118,15 @@ def save_charts(stats, length)
   # ESCALA FIXA
   # plt.yticks((min_number..100).step(5).to_a.append(100).uniq)
 
-  plt.title("Simulação com #{stats.size} nós")
+  # plt.title("Simulação com #{stats.size} nós")
 
   name = if length.nil?
-           "#{get_keys}/metrics_amount_ruby_#{stats.size}_#{get_keys}"
-         else
-           "#{get_keys}/metrics_amount_ruby_#{stats.size}_#{get_keys}_#{length}"
-         end
+    "#{get_keys}/metrics_amount_ruby_#{stats.size}_#{get_keys}.pdf"
+  else
+    "#{get_keys}/metrics_amount_ruby_#{stats.size}_#{get_keys}_#{length}.pdf"
+  end
 
-  plt.savefig(name, dpi: 120, bbox_inches: 'tight')
+  plt.savefig(name, format: 'pdf', dpi: 120, bbox_inches: 'tight')
   plt.close
 end
 
@@ -136,14 +136,14 @@ def save_teste(stats)
   ax.set_xlabel('nível')
   ax.set_ylabel('quantidade')
 
-  name = "#{get_keys}/network_distribution_#{stats.size}_#{get_keys}"
+  name = "#{get_keys}/network_distribution_#{stats.size}_#{get_keys}.pdf"
 
   plt.grid(axis: 'both')
   ax.plot((1..stats.total.size).to_a, stats.total, label: "Caminhos", marker: '.' )
   ax.plot((1..stats.nodes.size).to_a, stats.nodes, label: "Nós", marker: '.' )
   ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.15], fancybox: false, shadow: false, ncols: 3)
 
-  plt.savefig(name, dpi: 120, bbox_inches: 'tight')
+  plt.savefig(name, format: 'pdf', dpi: 120, bbox_inches: 'tight')
   plt.close
 end
 
@@ -204,7 +204,7 @@ if __FILE__ == $PROGRAM_NAME
     else
       print_table(stats)
       save_charts(stats, options[:length_filter])
-      save_teste(stats)
+      # save_teste(stats)
     end
   end
 end

@@ -34,10 +34,6 @@ def extract_data(size, length)
     line = line.split
 
     case line[0]
-    # when "PAR1"
-    #   stats.pareto << line[1].to_f
-    # when "PAR2"
-    #   stats.pareto[-1] *= 100 / line[1].to_f
     when "NODES"
       stats.nodes << line[1].to_f
     when 'PER'
@@ -147,6 +143,43 @@ def save_teste(stats)
   plt.close
 end
 
+def plot_percentages_regression(stats, start_level, end_level)
+  plt = Matplotlib::Pyplot
+  _, ax = plt.subplots
+  ax.set_xlabel('Nível')
+  ax.set_ylabel('Convergência (%)')
+
+  name = "#{get_keys}/lin_regression_#{start_level}-#{end_level}_#{stats.size}_#{get_keys}.pdf"
+
+  # plt.grid(axis: 'both')
+  ax.set_ylim(0, 100)
+
+  stats.percentages.each do |key, values|
+    next unless key == "5"
+
+    levels = (1..values.size).to_a[start_level-1..end_level-1]
+    percentages = values[start_level-1..end_level-1]
+
+    next if levels.nil? || percentages.nil? || levels.empty? || percentages.empty?
+
+    x = Numpy.array(levels)
+    y = Numpy.array(percentages)
+    coef = Numpy.polyfit(x, y, 1)
+    fit_line = coef[0] * x + coef[1]
+
+    ax.plot(levels, percentages, marker: '.', linestyle: '', label: 'Data')
+    ax.plot(levels, fit_line, color: 'red', linestyle: '-', label: 'Trend')
+
+    equation = sprintf("y = %.2fx + %.2f", coef[0], coef[1])
+    ax.set_title("#{equation}")
+  end
+
+  ax.legend(loc: 'upper right')
+
+  plt.savefig(name, format: 'pdf', dpi: 120, bbox_inches: 'tight')
+  plt.close
+end
+
 def print_table(stats)
   rows = []
   stats.percentages.each_with_index do |hash, i|
@@ -184,6 +217,14 @@ if __FILE__ == $PROGRAM_NAME
       options[:network_filter] = v.to_i
     end
 
+    opts.on('-startSTART', '--start_level=START', 'Start regression filter') do |v|
+      options[:start_level] = v.to_i
+    end
+
+    opts.on('-endEND', '--end_level=END', 'End regression filter') do |v|
+      options[:end_level] = v.to_i
+    end
+
     opts.on('-t', '--table', 'Prints table') do |v|
       options[:table] = v
     end
@@ -201,6 +242,8 @@ if __FILE__ == $PROGRAM_NAME
 
     if options[:table]
       print_table(stats)
+    elsif options[:start_level]
+      plot_percentages_regression(stats, options[:start_level], options[:end_level])
     else
       print_table(stats)
       save_charts(stats, options[:length_filter])

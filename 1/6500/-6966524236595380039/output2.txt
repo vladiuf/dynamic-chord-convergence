@@ -1,8 +1,0 @@
-hop 0:
-	total peers that pass through hop (including self): 3
-	# of different peers in hop: 1
-hop 1:
-	total peers that pass through hop (including self): 2
-	# of different peers in hop: 2
-
-The file was written until the end.

@@ -37,5 +37,7 @@ generate_charts_filtered:
 	bundle exec ruby gen_percentages.rb -n$(network) && \
 	bundle exec ruby amount.rb -n$(network) && \
 	bundle exec ruby gen_charts.rb -n$(network)
+generate_regression:
+	bundle exec ruby gen_charts.rb -n$(network) --start_level=$(start_level) --end_level=$(end_level)
 all:
 	make chord && make generate_charts

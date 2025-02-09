@@ -48,6 +48,12 @@ Este comando gera gráficos a partir dos resultados das simulações utilizando 
 
 ### Gerar Gráficos Filtrados
 ```bash
-make generate_charts_filtered network=<nome_da_rede>
+make generate_charts_filtered network=<tamanho_da_rede>
 ```
 Este comando gera gráficos filtrados por uma rede específica.
+
+### Gerar Gráfico de Regressão de um Range
+```bash
+make generate_regression network=<tamanho_da_rede> start_level=<nível_inicial> end_level=<nível_final>
+```
+Este comando gera o gráfico da regressão linear dentro do range informado

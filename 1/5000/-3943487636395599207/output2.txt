@@ -32,7 +32,7 @@ hop 10:
 	total peers that pass through hop (including self): 7
 	# of different peers in hop: 7
 
-HOP: 1
+hop: 1
 NODE 1
 NODE 1
 NODE 8
@@ -47,7 +47,7 @@ NODE 1050
 NODE 3
 NODE 1
 END_HOP 1
-HOP: 2
+hop: 2
 NODE 16
 NODE 1
 NODE 11
@@ -172,7 +172,7 @@ NODE 1
 NODE 1
 NODE 9
 END_HOP 2
-HOP: 3
+hop: 3
 NODE 1
 NODE 1
 NODE 1
@@ -548,7 +548,7 @@ NODE 68
 NODE 35
 NODE 1
 END_HOP 3
-HOP: 4
+hop: 4
 NODE 1
 NODE 3
 NODE 1
@@ -1310,7 +1310,7 @@ NODE 28
 NODE 1
 NODE 1
 END_HOP 4
-HOP: 5
+hop: 5
 NODE 1
 NODE 1
 NODE 10
@@ -2509,7 +2509,7 @@ NODE 1
 NODE 2
 NODE 2
 END_HOP 5
-HOP: 6
+hop: 6
 NODE 1
 NODE 1
 NODE 1
@@ -3783,7 +3783,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 6
-HOP: 7
+hop: 7
 NODE 1
 NODE 1
 NODE 1
@@ -4614,7 +4614,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 7
-HOP: 8
+hop: 8
 NODE 1
 NODE 1
 NODE 2
@@ -4957,7 +4957,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 8
-HOP: 9
+hop: 9
 NODE 1
 NODE 1
 NODE 1

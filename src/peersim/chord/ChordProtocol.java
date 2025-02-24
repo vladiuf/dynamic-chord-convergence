@@ -20,6 +20,7 @@ public class ChordProtocol implements EDProtocol {
   private static final String PAR_TRANSPORT = "transport";
   private static final String PAR_BIDIRECTIONALKEYS = "bidirectionalKeys";
   private static final String PAR_PATH_APPEND = "path_append";
+  private static final String PAR_RANDOM_TARGETS = "random_targets";
 
   // private static final String PAR_ADD = "add_nodes";
   // private static final String PAR_REMOVE = "remove_nodes";
@@ -66,6 +67,8 @@ public class ChordProtocol implements EDProtocol {
 
   public static int pathSize;
 
+  public static int random_targets;
+
   public static ArrayList<BigInteger>[] path;
 
   // public static int pathIndex = 0;
@@ -84,13 +87,18 @@ public class ChordProtocol implements EDProtocol {
 
     bidirectionalKeys = Configuration.getInt(prefix + "." + PAR_BIDIRECTIONALKEYS);
     path_append = Configuration.getInt(prefix + "." + PAR_PATH_APPEND);
+    random_targets = Configuration.getInt(prefix + "." + PAR_RANDOM_TARGETS);
 
     // add_nodes = Configuration.getInt(prefix + "." + PAR_ADD);
     // remove_nodes = Configuration.getInt(prefix + "." + PAR_REMOVE);
 
-    pathSize = (size + path_append) * (2 * bidirectionalKeys + 1);
+    if (random_targets > 0) {
+      pathSize = (size + path_append);
+    } else {
+      pathSize = (size + path_append) * (2 * bidirectionalKeys + 1);
+    }
+
     path = new ArrayList[pathSize];
-    // System.out.println(pathSize);
   }
 
   /*

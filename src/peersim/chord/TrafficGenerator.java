@@ -52,17 +52,21 @@ public class TrafficGenerator implements Control {
 
       int size = Network.size();
       String keys = String.valueOf(1 + 2 * ChordProtocol.bidirectionalKeys);
+      String random_keys = String.valueOf(ChordProtocol.random_targets);
+
+      if (ChordProtocol.random_targets > 0) {
+        keys = random_keys;
+      }
 
       PrintWriter writer;
+
       try {
         writer = new PrintWriter("keys.cfg", "ASCII");
         writer.println(keys);
         writer.close();
       } catch (FileNotFoundException e) {
-        // TODO Auto-generated catch block
         e.printStackTrace();
       } catch (UnsupportedEncodingException e) {
-        // TODO Auto-generated catch block
         e.printStackTrace();
       }
 
@@ -71,63 +75,72 @@ public class TrafficGenerator implements Control {
       createFolder.mkdirs();
 
       Node sender, target;
-      // int i = 0;
-      do {
-        // i++;
-        // sender = Network.get(CommonState.r.nextInt(size));
-        target = Network.get(CommonState.r.nextInt(size));
-      } while (target == null || target.isUp() == false);
 
-      for (int i = 0; i < Network.size(); i++) {
+      if (ChordProtocol.random_targets > 0) {
+        List<Node> targets = new ArrayList<>();
+
+        for (int i = 0; i < ChordProtocol.random_targets; i++) {
+          do {
+            target = Network.get(CommonState.r.nextInt(size));
+          } while (target == null || !target.isUp() || targets.contains(target));
+          targets.add(target);
+        }
+
+        for (int i = 0; i < Network.size(); i++) {
+          do {
+            sender = Network.get(i);
+          } while (sender == null || !sender.isUp());
+
+          Node randomTarget = targets.get(CommonState.r.nextInt(targets.size()));
+
+          LookUpMessage message = new LookUpMessage(sender, ((ChordProtocol) randomTarget.getProtocol(pid)).chordId, i);
+
+          EDSimulator.add(10, message, sender, pid);
+        }
+      } else {
         do {
-          // i++;
-          // sender = Network.get(CommonState.r.nextInt(size));
-          sender = Network.get(i);
-          // target = Network.get(CommonState.r.nextInt(size));
-        } while (sender == null || sender.isUp() == false);
+          target = Network.get(CommonState.r.nextInt(size));
+        } while (target == null || !target.isUp());
 
-        LookUpMessage message = new LookUpMessage(sender, ((ChordProtocol) target.getProtocol(pid)).chordId, i);
-        EDSimulator.add(10, message, sender, pid);
+        for (int i = 0; i < Network.size(); i++) {
+          do {
+            sender = Network.get(i);
+          } while (sender == null || !sender.isUp());
 
-        Node targetP = target;
-        Node targetS = target;
+          LookUpMessage message = new LookUpMessage(sender, ((ChordProtocol) target.getProtocol(pid)).chordId, i);
+          EDSimulator.add(10, message, sender, pid);
 
-        final int bidirectionalKeys = ChordProtocol.bidirectionalKeys;
+          Node targetP = target;
+          Node targetS = target;
 
-        for (int j = 0; j < bidirectionalKeys; j++) {
-          int msgIdxP = size * (1 + j) + i;
-          targetP = ((ChordProtocol) targetP.getProtocol(pid)).predecessor;
-          LookUpMessage messageP = new LookUpMessage(sender,
-              ((ChordProtocol) targetP.getProtocol(pid)).chordId, msgIdxP);
-          EDSimulator.add(10, messageP, sender, pid);
+          final int bidirectionalKeys = ChordProtocol.bidirectionalKeys;
 
-          int msgIdxS = size * (bidirectionalKeys + 1 + j) + i;
-          targetS = ((ChordProtocol) targetS.getProtocol(pid)).successorList[0];
-          LookUpMessage messageS = new LookUpMessage(sender,
-              ((ChordProtocol) targetS.getProtocol(pid)).chordId, msgIdxS);
-          EDSimulator.add(10, messageS, sender, pid);
+          for (int j = 0; j < bidirectionalKeys; j++) {
+            int msgIdxP = size * (1 + j) + i;
+            targetP = ((ChordProtocol) targetP.getProtocol(pid)).predecessor;
+            LookUpMessage messageP = new LookUpMessage(sender,
+                ((ChordProtocol) targetP.getProtocol(pid)).chordId, msgIdxP);
+            EDSimulator.add(10, messageP, sender, pid);
+
+            int msgIdxS = size * (bidirectionalKeys + 1 + j) + i;
+            targetS = ((ChordProtocol) targetS.getProtocol(pid)).successorList[0];
+            LookUpMessage messageS = new LookUpMessage(sender,
+                ((ChordProtocol) targetS.getProtocol(pid)).chordId, msgIdxS);
+            EDSimulator.add(10, messageS, sender, pid);
+          }
         }
       }
 
       return false;
     } else if (1 == executou) {
       executou = 2;
-      // processing and output - convergence
-      // file2
       try {
         int size = ChordProtocol.path.length;
         String filename = folder + "output2.txt";
         FileWriter myWriter = new FileWriter(filename);
 
-        // System.out.println(size);
-        // for (int i = 0; i < size; i++) {
-        // System.out.println(ChordProtocol.path[i].size());
-        // }
         int maxPathLength = 0;
         for (int i = 0; i < size; i++) {
-          // System.out.println(i);
-          // System.out.println("Path size: " + size + "; i: " + i);
-
           if (ChordProtocol.path[i] == null) {
             continue;
           }
@@ -141,7 +154,6 @@ public class TrafficGenerator implements Control {
         for (int i = 0; i < maxPathLength; i++) {
           reversePath[i] = new HashMap<BigInteger, Integer>();
 
-          // System.out.println(reversePath[i]);
           int counter = 0;
           for (int j = 0; j < size; j++) {
             if (ChordProtocol.path[j] == null) {
@@ -155,7 +167,6 @@ public class TrafficGenerator implements Control {
 
               BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
 
-              // System.out.println(reversePath[i]);
               if (reversePath[i].containsKey(peer)) {
                 int currTimes = reversePath[i].get(peer);
                 reversePath[i].replace(peer, currTimes + 1);

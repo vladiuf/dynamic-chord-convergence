@@ -92,7 +92,6 @@ public class TrafficGenerator implements Control {
           } while (sender == null || !sender.isUp());
 
           Node randomTarget = targets.get(CommonState.r.nextInt(targets.size()));
-
           LookUpMessage message = new LookUpMessage(sender, ((ChordProtocol) randomTarget.getProtocol(pid)).chordId, i);
 
           EDSimulator.add(10, message, sender, pid);
@@ -378,35 +377,6 @@ public class TrafficGenerator implements Control {
     return false;
   }
 
-  /*
-   * public boolean execute() {
-   * int size = Network.size();
-   * Node sender;
-   * //for(int i = 0; i < size; i++) {
-   * //sender = Network.get(i);
-   * sender = Network.get(CommonState.r.nextInt(size));
-   * LookUpMessage message;
-   * try {
-   * message = new LookUpMessage(sender,
-   * new BigInteger(MessageDigest.getInstance("MD5").
-   * digest("a.mp4".getBytes("UTF-8"))));
-   * EDSimulator.add(10, message, sender, pid);
-   * } catch (NoSuchAlgorithmException | UnsupportedEncodingException e) {
-   * // TODO Auto-generated catch block
-   * e.printStackTrace();
-   * }
-   * //}
-   * //TODO: file transfer
-   * /*for(int i = 0; i < Network.size(); i++) {
-   * for(int j = 0; j < ChordProtocol.path[i].size(); j++) {
-   * System.out.print(ChordProtocol.path[i].get(j) + " ");
-   * }
-   * System.out.println();
-   * }
-   */
-  // System.exit(0);
-  // return false;
-  // }
   public ArrayList<Integer> fixedPercentages() {
     ArrayList<Integer> percentages = new ArrayList<>(Arrays.asList(1, 20, 40, 60, 80, 100));
     return percentages;

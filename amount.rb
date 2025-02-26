@@ -114,7 +114,7 @@ def save_data(size, sims_mean, max_sim_size, is_filtered)
 
   File.open(filename, "w") do |f|
     max_sim_size.times do |i|
-      # f.puts "hop: #{i + 1}"
+      # f.puts "HOP: #{i + 1}"
       # f.puts "PAR1 #{sims_mean.pareto1[i]}"
       # f.puts "PAR2 #{sims_mean.pareto2[i]}"
 

@@ -21,11 +21,11 @@ def extract_data(size, length):
         filename = get_keys() + "\\amount_" + str(size) + "_" + str(length) + ".txt"
     input_file = open(filename, "r", 1)
     lines_list = input_file.readlines()
-    
+
     for i in range(len(lines_list)):
         if i % 7 == 0:
             continue
-        
+
         line = lines_list[i]
         amount = float(line)
         if i % 7 == 3:
@@ -36,7 +36,7 @@ def extract_data(size, length):
             stats.m10.append(amount)
         if i % 7 == 6:
             stats.total.append(amount)
-    
+
     return stats
 
 # save data
@@ -47,17 +47,17 @@ def save_data(stats, length):
         name = get_keys() + "\\" + "amount_low_level_" + str(size) + "_" + get_keys() + "_" + str(length) + ".txt"
     f = open(name, "w")
     for i in range(len(stats.m1)-1):
-        f.write("hop: " + str(i+1) + "\n")
+        f.write("HOP: " + str(i+1) + "\n")
         f.write(str( ((stats.m1[i] + stats.m5[i] + stats.m10[i]) / stats.total[i]) / ((stats.m1[i+1] + stats.m5[i+1] + stats.m10[i+1]) / stats.total[i+1]) ) + "\n")
-    
+
 if __name__ == "__main__":
     parser = ArgumentParser()
-    
+
     parser.add_argument("-l","--length_filter", type=int)
     parser.add_argument("-n","--network_filter", type=int)
-    
+
     args = parser.parse_args()
-    
+
     if args.network_filter == None:
         sizes = [f.name for f in os.scandir(get_keys()) if f.is_dir()]
     else:

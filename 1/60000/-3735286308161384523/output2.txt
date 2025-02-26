@@ -1,59 +1,59 @@
 hop 0:
 	total peers that pass through hop (including self): 55497
-	# of different peers in hop: 1
+	# of different peers in HOP: 1
 hop 1:
 	total peers that pass through hop (including self): 55496
-	# of different peers in hop: 1
+	# of different peers in HOP: 1
 hop 2:
 	total peers that pass through hop (including self): 55495
-	# of different peers in hop: 17
+	# of different peers in HOP: 17
 hop 3:
 	total peers that pass through hop (including self): 55478
-	# of different peers in hop: 114
+	# of different peers in HOP: 114
 hop 4:
 	total peers that pass through hop (including self): 55364
-	# of different peers in hop: 442
+	# of different peers in HOP: 442
 hop 5:
 	total peers that pass through hop (including self): 54922
-	# of different peers in hop: 1276
+	# of different peers in HOP: 1276
 hop 6:
 	total peers that pass through hop (including self): 53646
-	# of different peers in hop: 3124
+	# of different peers in HOP: 3124
 hop 7:
 	total peers that pass through hop (including self): 50522
-	# of different peers in hop: 10044
+	# of different peers in HOP: 10044
 hop 8:
 	total peers that pass through hop (including self): 40478
-	# of different peers in hop: 7737
+	# of different peers in HOP: 7737
 hop 9:
 	total peers that pass through hop (including self): 32741
-	# of different peers in hop: 9452
+	# of different peers in HOP: 9452
 hop 10:
 	total peers that pass through hop (including self): 23289
-	# of different peers in hop: 9428
+	# of different peers in HOP: 9428
 hop 11:
 	total peers that pass through hop (including self): 13861
-	# of different peers in hop: 7246
+	# of different peers in HOP: 7246
 hop 12:
 	total peers that pass through hop (including self): 6615
-	# of different peers in hop: 4188
+	# of different peers in HOP: 4188
 hop 13:
 	total peers that pass through hop (including self): 2427
-	# of different peers in hop: 1747
+	# of different peers in HOP: 1747
 hop 14:
 	total peers that pass through hop (including self): 680
-	# of different peers in hop: 552
+	# of different peers in HOP: 552
 hop 15:
 	total peers that pass through hop (including self): 128
-	# of different peers in hop: 123
+	# of different peers in HOP: 123
 hop 16:
 	total peers that pass through hop (including self): 5
-	# of different peers in hop: 5
+	# of different peers in HOP: 5
 
-hop: 1
+HOP: 1
 NODE 55496
 END_HOP 1
-hop: 2
+HOP: 2
 NODE 1
 NODE 9
 NODE 1
@@ -72,7 +72,7 @@ NODE 179
 NODE 11
 NODE 31
 END_HOP 2
-hop: 3
+HOP: 3
 NODE 9
 NODE 8
 NODE 1
@@ -188,7 +188,7 @@ NODE 1
 NODE 30
 NODE 759
 END_HOP 3
-hop: 4
+HOP: 4
 NODE 16
 NODE 8
 NODE 5
@@ -632,7 +632,7 @@ NODE 48
 NODE 2
 NODE 299
 END_HOP 4
-hop: 5
+HOP: 5
 NODE 6
 NODE 1
 NODE 1
@@ -1910,7 +1910,7 @@ NODE 3
 NODE 1
 NODE 2
 END_HOP 5
-hop: 6
+HOP: 6
 NODE 2
 NODE 6
 NODE 2
@@ -5036,7 +5036,7 @@ NODE 6
 NODE 1
 NODE 2
 END_HOP 6
-hop: 7
+HOP: 7
 NODE 2
 NODE 1
 NODE 2
@@ -15082,7 +15082,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 7
-hop: 8
+HOP: 8
 NODE 1
 NODE 2
 NODE 2
@@ -22821,7 +22821,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 8
-hop: 9
+HOP: 9
 NODE 8
 NODE 1
 NODE 24
@@ -32275,7 +32275,7 @@ NODE 1
 NODE 1
 NODE 3
 END_HOP 9
-hop: 10
+HOP: 10
 NODE 1
 NODE 1
 NODE 2
@@ -41705,7 +41705,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 10
-hop: 11
+HOP: 11
 NODE 1
 NODE 1
 NODE 1
@@ -48953,7 +48953,7 @@ NODE 2
 NODE 2
 NODE 1
 END_HOP 11
-hop: 12
+HOP: 12
 NODE 1
 NODE 1
 NODE 1
@@ -53143,7 +53143,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 12
-hop: 13
+HOP: 13
 NODE 1
 NODE 1
 NODE 1
@@ -54892,7 +54892,7 @@ NODE 1
 NODE 2
 NODE 1
 END_HOP 13
-hop: 14
+HOP: 14
 NODE 1
 NODE 1
 NODE 1
@@ -55446,7 +55446,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 14
-hop: 15
+HOP: 15
 NODE 1
 NODE 1
 NODE 1

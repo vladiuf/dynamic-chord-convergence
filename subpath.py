@@ -18,32 +18,32 @@ def extract_data(folder):
         sim = Sim()
         input_file1 = open(dir_list[i] + "\\" + "output2.txt", "r", 1)
         input_file2 = open(dir_list[i] + "\\" + "output3.txt", "r", 1)
-        
+
         def get_file_data(input_file):
             data = []
             i = 0
             line_len = 0;
             while line_len != 1:
                 line = input_file.readline()
-                line_len = len(line)    
-                
+                line_len = len(line)
+
                 if i % 3 == 2:
                     data.append(int(line.split()[-1]))
-                
+
                 i += 1
             return data
-        
-        
+
+
         data1 = get_file_data(input_file1)
         data2 = get_file_data(input_file2)
         input_file1.close()
         input_file2.close()
-        
+
         for j in range(len(data1)):
             sim.subpath_amount.append(data2[j])
             sim.no_subpath_amount.append(data1[j]-data2[j])
             sim.total.append(data1[j])
-        
+
         sim_list.append(sim)
     return sim_list
 
@@ -78,7 +78,7 @@ def calc_mean(sim_list, max_sim_size, length_filter):
     return sims_mean
 
 # calc std_dev
-def calc_std_dev(sim_list, sims_mean, max_sim_size, length_filter): 
+def calc_std_dev(sim_list, sims_mean, max_sim_size, length_filter):
     std_dev = Hop()
     for i in range(max_sim_size):
         counter = 0;
@@ -109,7 +109,7 @@ def save_data(size, sims_mean, max_sim_size, is_filtered):
         filename = get_keys() + "\\" + "subpath_" + str(size) + "_" + str(max_sim_size) + ".txt"
     f = open(filename, "w")
     for i in range(max_sim_size):
-        f.write("hop: " + str(i) + "\n")
+        f.write("HOP: " + str(i) + "\n")
         f.write(str(sims_mean.subpath_amount[i]) + "\n")
         #f.write(str(std_dev.subpath_amount[i]) + "\n")
         f.write(str(sims_mean.no_subpath_amount[i]) + "\n")
@@ -119,15 +119,15 @@ def save_data(size, sims_mean, max_sim_size, is_filtered):
 
 if __name__ == "__main__":
     parser = ArgumentParser()
-    
+
     parser.add_argument("-l","--length_filter", type=int)
     parser.add_argument("-n","--network_filter", type=int)
-    
+
     args = parser.parse_args()
     #using output 2 instead of 6
     #if args.length_filter != None:
     #   args.length_filter -= 2 #output 6 lacks first and last hop
-    
+
     if args.network_filter == None:
         sizes = [f.name for f in os.scandir(get_keys()) if f.is_dir()]
     else:
@@ -149,7 +149,7 @@ if __name__ == "__main__":
             #std_dev = calc_std_dev(sim_list, mean, args.length_filter, True)
             #save_data(size, mean, std_dev, args.length_filter)
             save_data(size, mean, args.length_filter, True)
-        
+
         #max_sim_size = calc_max_sim_size(sim_list)
         #mean = calc_mean(sim_list, max_sim_size)
         ##print(mean.m1)

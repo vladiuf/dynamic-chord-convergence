@@ -174,22 +174,22 @@ public class TrafficGenerator implements Control {
               }
             }
           }
-          myWriter.write("hop " + i + ":\n\ttotal peers that pass through hop (including self): " + counter
-              + "\n\t# of different peers in hop: " + reversePath[i].size() + "\n");
+          // myWriter.write("hop " + i + ":\n\ttotal peers that pass through hop (including self): " + counter
+          //     + "\n\t# of different peers in HOP: " + reversePath[i].size() + "\n");
         }
 
         myWriter.write("\n");
 
         // for (int i = 0; i < maxPathLength; i++) {
         for (int i = 1; i < maxPathLength - 1; i++) {
-          myWriter.write("hop: " + i + "\n");
+          myWriter.write("HOP: " + i + "\n");
           // for(int j = 0; j < reversePath[i].size(); j++) {
           // myWriter.write(reversePath[i].get(j) + " " + +"\n");
           // }
           // https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
           for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
-            myWriter.write(String.format("NODE %s\n", pair.getValue()));
-            // myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue()));
+            // myWriter.write(String.format("NODE %s\n", pair.getValue()));
+            myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue()));
           }
           myWriter.write("END_HOP " + i + "\n");
         }
@@ -256,7 +256,7 @@ public class TrafficGenerator implements Control {
           myWriter.write("\n");
           // for (int i = 0; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
           for (int i = 1; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
-            myWriter.write("hop: " + i + "\n");
+            myWriter.write("HOP: " + i + "\n");
             // for(int j = 0; j < reversePath[i].size(); j++) {
             // myWriter.write(reversePath[i].get(j) + " " + +"\n");
             // }

@@ -41,7 +41,7 @@ hop 13:
 	total peers that pass through hop (excluding self): 0
 	# of different peers in hop that are intermediate: 0
 
-hop: 1
+HOP: 1
 NODE 53
 NODE 20
 NODE 163
@@ -71,7 +71,7 @@ NODE 1
 NODE 1
 END_HOP 1
 
-hop: 2
+HOP: 2
 NODE 6478
 NODE 3
 NODE 6
@@ -200,7 +200,7 @@ NODE 31
 NODE 1
 END_HOP 2
 
-hop: 3
+HOP: 3
 NODE 5
 NODE 67
 NODE 3
@@ -692,7 +692,7 @@ NODE 54
 NODE 2
 END_HOP 3
 
-hop: 4
+HOP: 4
 NODE 15
 NODE 1
 NODE 309
@@ -1946,7 +1946,7 @@ NODE 654
 NODE 1
 END_HOP 4
 
-hop: 5
+HOP: 5
 NODE 12
 NODE 1
 NODE 1
@@ -4297,7 +4297,7 @@ NODE 4
 NODE 1
 END_HOP 5
 
-hop: 6
+HOP: 6
 NODE 13
 NODE 15
 NODE 1
@@ -7465,7 +7465,7 @@ NODE 7
 NODE 1
 END_HOP 6
 
-hop: 7
+HOP: 7
 NODE 3
 NODE 2
 NODE 1
@@ -10731,7 +10731,7 @@ NODE 20
 NODE 2
 END_HOP 7
 
-hop: 8
+HOP: 8
 NODE 2
 NODE 2
 NODE 9
@@ -13288,7 +13288,7 @@ NODE 1
 NODE 3
 END_HOP 8
 
-hop: 9
+HOP: 9
 NODE 4
 NODE 2
 NODE 2
@@ -14745,7 +14745,7 @@ NODE 4
 NODE 1
 END_HOP 9
 
-hop: 10
+HOP: 10
 NODE 2
 NODE 1
 NODE 3
@@ -15278,7 +15278,7 @@ NODE 1
 NODE 1
 END_HOP 10
 
-hop: 11
+HOP: 11
 NODE 13
 NODE 6
 NODE 2
@@ -15393,7 +15393,7 @@ NODE 2
 NODE 2
 END_HOP 11
 
-hop: 12
+HOP: 12
 NODE 3
 NODE 6
 NODE 1

@@ -125,7 +125,7 @@ def save_data(size, sims_mean, max_sim_size, is_filtered):
         filename = get_keys() + "/" + "amount_" + str(size) + "_" + str(max_sim_size) + ".txt"
     f = open(filename, "w")
     for i in range(max_sim_size):
-        f.write("hop: " + str(i+1) + "\n")
+        f.write("HOP: " + str(i+1) + "\n")
         f.write(str(sims_mean.pareto1[i]) + "\n")
         #f.write(str(std_dev.pareto1[i]) + "\n")
         f.write(str(sims_mean.pareto2[i]) + "\n")

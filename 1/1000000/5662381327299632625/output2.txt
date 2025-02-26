@@ -1,65 +1,65 @@
 hop 0:
 	total peers that pass through hop (including self): 1000000
-	# of different peers in hop: 1
+	# of different peers in HOP: 1
 hop 1:
 	total peers that pass through hop (including self): 999999
-	# of different peers in hop: 12
+	# of different peers in HOP: 12
 hop 2:
 	total peers that pass through hop (including self): 999987
-	# of different peers in hop: 107
+	# of different peers in HOP: 107
 hop 3:
 	total peers that pass through hop (including self): 999880
-	# of different peers in hop: 808
+	# of different peers in HOP: 808
 hop 4:
 	total peers that pass through hop (including self): 999072
-	# of different peers in hop: 3682
+	# of different peers in HOP: 3682
 hop 5:
 	total peers that pass through hop (including self): 995390
-	# of different peers in hop: 12947
+	# of different peers in HOP: 12947
 hop 6:
 	total peers that pass through hop (including self): 982443
-	# of different peers in hop: 34138
+	# of different peers in HOP: 34138
 hop 7:
 	total peers that pass through hop (including self): 948305
-	# of different peers in hop: 71705
+	# of different peers in HOP: 71705
 hop 8:
 	total peers that pass through hop (including self): 876600
-	# of different peers in hop: 120271
+	# of different peers in HOP: 120271
 hop 9:
 	total peers that pass through hop (including self): 756329
-	# of different peers in hop: 164099
+	# of different peers in HOP: 164099
 hop 10:
 	total peers that pass through hop (including self): 592230
-	# of different peers in hop: 181382
+	# of different peers in HOP: 181382
 hop 11:
 	total peers that pass through hop (including self): 410848
-	# of different peers in hop: 164446
+	# of different peers in HOP: 164446
 hop 12:
 	total peers that pass through hop (including self): 246402
-	# of different peers in hop: 121294
+	# of different peers in HOP: 121294
 hop 13:
 	total peers that pass through hop (including self): 125108
-	# of different peers in hop: 72259
+	# of different peers in HOP: 72259
 hop 14:
 	total peers that pass through hop (including self): 52849
-	# of different peers in hop: 34625
+	# of different peers in HOP: 34625
 hop 15:
 	total peers that pass through hop (including self): 18224
-	# of different peers in hop: 13263
+	# of different peers in HOP: 13263
 hop 16:
 	total peers that pass through hop (including self): 4961
-	# of different peers in hop: 3916
+	# of different peers in HOP: 3916
 hop 17:
 	total peers that pass through hop (including self): 1045
-	# of different peers in hop: 909
+	# of different peers in HOP: 909
 hop 18:
 	total peers that pass through hop (including self): 136
-	# of different peers in hop: 129
+	# of different peers in HOP: 129
 hop 19:
 	total peers that pass through hop (including self): 7
-	# of different peers in hop: 7
+	# of different peers in HOP: 7
 
-hop: 1
+HOP: 1
 NODE 1
 NODE 514
 NODE 2644
@@ -73,7 +73,7 @@ NODE 347353
 NODE 46918
 NODE 346
 END_HOP 1
-hop: 2
+HOP: 2
 NODE 1
 NODE 165
 NODE 9
@@ -182,7 +182,7 @@ NODE 45
 NODE 3
 NODE 8657
 END_HOP 2
-hop: 3
+HOP: 3
 NODE 1
 NODE 1
 NODE 1
@@ -992,7 +992,7 @@ NODE 6308
 NODE 4
 NODE 139
 END_HOP 3
-hop: 4
+HOP: 4
 NODE 49
 NODE 7
 NODE 37
@@ -4676,7 +4676,7 @@ NODE 11694
 NODE 994
 NODE 1
 END_HOP 4
-hop: 5
+HOP: 5
 NODE 9
 NODE 1
 NODE 1
@@ -17625,7 +17625,7 @@ NODE 13
 NODE 4
 NODE 1
 END_HOP 5
-hop: 6
+HOP: 6
 NODE 2
 NODE 1
 NODE 1
@@ -51765,7 +51765,7 @@ NODE 2
 NODE 3
 NODE 1
 END_HOP 6
-hop: 7
+HOP: 7
 NODE 1
 NODE 1
 NODE 3
@@ -123472,7 +123472,7 @@ NODE 3
 NODE 1
 NODE 1
 END_HOP 7
-hop: 8
+HOP: 8
 NODE 1
 NODE 1
 NODE 2
@@ -243745,7 +243745,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 8
-hop: 9
+HOP: 9
 NODE 3
 NODE 1
 NODE 3
@@ -407846,7 +407846,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 9
-hop: 10
+HOP: 10
 NODE 1
 NODE 1
 NODE 1
@@ -589230,7 +589230,7 @@ NODE 1
 NODE 2
 NODE 1
 END_HOP 10
-hop: 11
+HOP: 11
 NODE 5
 NODE 1
 NODE 1
@@ -753678,7 +753678,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 11
-hop: 12
+HOP: 12
 NODE 1
 NODE 1
 NODE 2
@@ -874974,7 +874974,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 12
-hop: 13
+HOP: 13
 NODE 2
 NODE 1
 NODE 1
@@ -947235,7 +947235,7 @@ NODE 1
 NODE 2
 NODE 1
 END_HOP 13
-hop: 14
+HOP: 14
 NODE 1
 NODE 1
 NODE 1
@@ -981862,7 +981862,7 @@ NODE 5
 NODE 3
 NODE 1
 END_HOP 14
-hop: 15
+HOP: 15
 NODE 1
 NODE 1
 NODE 1
@@ -995127,7 +995127,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 15
-hop: 16
+HOP: 16
 NODE 1
 NODE 3
 NODE 1
@@ -999045,7 +999045,7 @@ NODE 1
 NODE 1
 NODE 1
 END_HOP 16
-hop: 17
+HOP: 17
 NODE 1
 NODE 1
 NODE 1
@@ -999956,7 +999956,7 @@ NODE 1
 NODE 3
 NODE 1
 END_HOP 17
-hop: 18
+HOP: 18
 NODE 1
 NODE 1
 NODE 1

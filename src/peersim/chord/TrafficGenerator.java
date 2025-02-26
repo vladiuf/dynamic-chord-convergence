@@ -189,7 +189,7 @@ public class TrafficGenerator implements Control {
           // https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
           for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
             // myWriter.write(String.format("NODE %s\n", pair.getValue()));
-            myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue()));
+            myWriter.write(String.format("NODE %s %s\n", pair.getKey(), pair.getValue()));
           }
           myWriter.write("END_HOP " + i + "\n");
         }

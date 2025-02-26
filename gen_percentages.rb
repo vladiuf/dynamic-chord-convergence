@@ -1,5 +1,6 @@
 require 'optparse'
 require_relative 'get_keys'
+require 'pry'
 
 def generate_percentages(hops, input_file)
   start, finish, step = [3, 10, 1]
@@ -54,7 +55,7 @@ def input_data(size)
       line = line.split
 
       if line[0] == 'NODE'
-        hops_aux << line[1].to_i
+        hops_aux << (line[2] || line[1]).to_i
       elsif line[0] == 'END_HOP'
         # generate_percentages(hops_aux, input_file)
         generate_fixed_amounts(hops_aux, input_file)

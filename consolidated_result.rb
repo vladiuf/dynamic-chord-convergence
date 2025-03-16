@@ -74,3 +74,6 @@ visits_by_hop.each do |hop, visits|
     puts "    Comparação: #{comparison}"
   end
 end
+
+puts "\nCount Original: #{nodes_500k.count}"
+puts "Count Add: #{nodes_600k.count}"

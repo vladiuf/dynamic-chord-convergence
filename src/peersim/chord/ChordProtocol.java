@@ -21,6 +21,7 @@ public class ChordProtocol implements EDProtocol {
   private static final String PAR_BIDIRECTIONALKEYS = "bidirectionalKeys";
   private static final String PAR_PATH_APPEND = "path_append";
   private static final String PAR_RANDOM_TARGETS = "random_targets";
+  private static final String PAR_MIN_INDEX = "min_index";
 
   // private static final String PAR_ADD = "add_nodes";
   // private static final String PAR_REMOVE = "remove_nodes";
@@ -69,6 +70,8 @@ public class ChordProtocol implements EDProtocol {
 
   public static int random_targets;
 
+  public static int min_index;
+
   public static ArrayList<BigInteger>[] path;
 
   // public static int pathIndex = 0;
@@ -88,6 +91,7 @@ public class ChordProtocol implements EDProtocol {
     bidirectionalKeys = Configuration.getInt(prefix + "." + PAR_BIDIRECTIONALKEYS);
     path_append = Configuration.getInt(prefix + "." + PAR_PATH_APPEND);
     random_targets = Configuration.getInt(prefix + "." + PAR_RANDOM_TARGETS);
+    min_index = Configuration.getInt(prefix + "." + PAR_MIN_INDEX);
 
     // add_nodes = Configuration.getInt(prefix + "." + PAR_ADD);
     // remove_nodes = Configuration.getInt(prefix + "." + PAR_REMOVE);
@@ -129,7 +133,8 @@ public class ChordProtocol implements EDProtocol {
         // mandare mess di tipo final
         // enviar mensagem final
         ArrayList<BigInteger> messagePath = message.getPath();
-        messagePath.add(thisChordID);
+        // messagePath.add(thisChordID);
+        messagePath.add(BigInteger.valueOf(node.getIndex()));
         t.send(node, n, new FinalMessage(message.getHopCounter()), pid);
 
         // target (key) is this node's ID
@@ -170,7 +175,8 @@ public class ChordProtocol implements EDProtocol {
           // System.out.println("failed");
         } else {
           ArrayList<BigInteger> messagePath = message.getPath();
-          messagePath.add(thisChordID);
+          // messagePath.add(thisChordID);
+          messagePath.add(BigInteger.valueOf(node.getIndex()));
           t.send(message.getSender(), dest, message, pid);
 
           // dest is key's sucessor

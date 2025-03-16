@@ -74,7 +74,7 @@ if __FILE__ == $PROGRAM_NAME
     opts.banner = 'Usage: example.rb [options]'
 
     opts.on('-nNETWORK', '--network_filter=NETWORK', 'Network Filter') do |v|
-      options[:network_filter] = v.to_i
+      options[:network_filter] = v.to_s
     end
   end.parse!
 

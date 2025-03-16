@@ -214,7 +214,7 @@ if __FILE__ == $PROGRAM_NAME
     end
 
     opts.on('-nNETWORK', '--network_filter=NETWORK', 'Network Filter') do |v|
-      options[:network_filter] = v.to_i
+      options[:network_filter] = v
     end
 
     opts.on('-startSTART', '--start_level=START', 'Start regression filter') do |v|

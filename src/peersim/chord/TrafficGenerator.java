@@ -144,7 +144,21 @@ public class TrafficGenerator implements Control {
             continue;
           }
 
-          if (maxPathLength < ChordProtocol.path[i].size()) {
+          boolean containsValidNode = false;
+
+          if (ChordProtocol.min_index > 0) {
+            for (BigInteger peer : ChordProtocol.path[i]) {
+              int nodeIndex = peer.intValue();
+              if (nodeIndex >= ChordProtocol.min_index) {
+                containsValidNode = true;
+                break;
+              }
+            }
+          } else {
+            containsValidNode = true;
+          }
+
+          if (containsValidNode && maxPathLength < ChordProtocol.path[i].size()) {
             maxPathLength = ChordProtocol.path[i].size();
           }
         }
@@ -159,10 +173,27 @@ public class TrafficGenerator implements Control {
               continue;
             }
 
+            boolean containsValidNode = false;
+            if (ChordProtocol.min_index > 0) {
+              for (BigInteger peer : ChordProtocol.path[j]) {
+                int nodeIndex = peer.intValue();
+                if (nodeIndex >= ChordProtocol.min_index) {
+                  containsValidNode = true;
+                  break;
+                }
+              }
+            } else {
+              containsValidNode = true;
+            }
+
+            if (!containsValidNode) {
+              continue;
+            }
+
             int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
 
             if (currPeerIdx >= 0) {
-              counter++;
+              counter = counter + 1;
 
               BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
 
@@ -174,8 +205,6 @@ public class TrafficGenerator implements Control {
               }
             }
           }
-          // myWriter.write("hop " + i + ":\n\ttotal peers that pass through hop (including self): " + counter
-          //     + "\n\t# of different peers in HOP: " + reversePath[i].size() + "\n");
         }
 
         myWriter.write("\n");
@@ -183,16 +212,12 @@ public class TrafficGenerator implements Control {
         // for (int i = 0; i < maxPathLength; i++) {
         for (int i = 1; i < maxPathLength - 1; i++) {
           myWriter.write("HOP: " + i + "\n");
-          // for(int j = 0; j < reversePath[i].size(); j++) {
-          // myWriter.write(reversePath[i].get(j) + " " + +"\n");
-          // }
-          // https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
           for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
-            // myWriter.write(String.format("NODE %s\n", pair.getValue()));
             myWriter.write(String.format("NODE %s %s\n", pair.getKey(), pair.getValue()));
           }
           myWriter.write("END_HOP " + i + "\n");
         }
+
         myWriter.write("The file was written until the end.\n");
         myWriter.close();
         System.out.println("Successfully wrote to the file 2.");

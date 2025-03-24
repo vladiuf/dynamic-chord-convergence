@@ -12,6 +12,8 @@ import java.io.FileWriter; // Import the FileWriter class
 import java.io.IOException; // Import the IOException class to handle errors
 import java.io.PrintWriter;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -162,6 +164,34 @@ public class TrafficGenerator implements Control {
             maxPathLength = ChordProtocol.path[i].size();
           }
         }
+
+        // =====================================================================
+        Map<Integer, Integer> sizeDistribution = new TreeMap<>();
+        for (int i = 0; i < size; i++) {
+          if (ChordProtocol.path[i] == null) {
+            continue;
+          }
+
+          boolean isValid = false;
+          for (BigInteger peer : ChordProtocol.path[i]) {
+            if (peer.intValue() >= ChordProtocol.min_index) {
+              isValid = true;
+              break;
+            }
+          }
+
+          if (isValid) {
+            int pathSize = ChordProtocol.path[i].size();
+            sizeDistribution.put(pathSize, sizeDistribution.getOrDefault(pathSize, 0) + 1);
+          }
+        }
+
+        myWriter.write("Distribuição de Caminhos:\n");
+        for (Map.Entry<Integer, Integer> entry : sizeDistribution.entrySet()) {
+          myWriter.write(String.format("Tamanho %d - %d\n", entry.getKey(), entry.getValue()));
+        }
+        myWriter.write("\n");
+        // =====================================================================
 
         HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
         for (int i = 0; i < maxPathLength; i++) {

@@ -1,7 +1,22 @@
+Distribuição de Caminhos:
+Tamanho 1 - 1
+Tamanho 2 - 29
+Tamanho 3 - 215
+Tamanho 4 - 895
+Tamanho 5 - 2677
+Tamanho 6 - 5223
+Tamanho 7 - 8174
+Tamanho 8 - 9348
+Tamanho 9 - 8622
+Tamanho 10 - 6690
+Tamanho 11 - 4460
+Tamanho 12 - 2332
+Tamanho 13 - 944
+Tamanho 14 - 288
+Tamanho 15 - 97
+Tamanho 16 - 5
 
-HOP: 0
-NODE 15090 50000
-END_HOP 0
+
 HOP: 1
 NODE 15040 1135
 NODE 13507 6
@@ -50024,11 +50039,4 @@ NODE 15101 1
 NODE 15102 1
 NODE 15103 1
 END_HOP 14
-HOP: 15
-NODE 15093 1
-NODE 15094 1
-NODE 15095 1
-NODE 15096 1
-NODE 15097 1
-END_HOP 15
 The file was written until the end.

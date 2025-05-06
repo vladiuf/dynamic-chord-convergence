@@ -1,1 +1,38 @@
-O remove 30% para 50.000 nós foi rodado com a seed: 1111111111
+1. Tentar encontrar um tamanho de rede pequeno que mostre o pico quando há crescimento da rede. Por exemplo, imagine que com 100 nós fixos + 5% de crescimento mostra o pico. Isso permitirá analisar melhor os resultados, pois teríamos menos nós para identificar nos itens abaixo.
+
+2. Nos picos da rede com crescimento, procure quais são os nós Y que têm mais convergência, em outras palavras, os identificadores deles (pelo visto, pode ser que os nós em Y não sejam nós novos e sim antigos).
+
+3. Verifique se os nós em Y são nós novos ou antigos. Se forem antigos, compare com a versão fixa da rede. Aqui, a hipótese é que na rede fixa a convergência desses Y era muito pequena (por isso não tinha picos). Em outras palavras, quantos caminhos passavam por cada nó em Y na rede fixa e quantos caminhos passam na rede com crescimento? Note que seria bom não consolidar a informação de todos os nós em Y e sim saber para cada nó em Y (você tem os identificadores pelo item 2).
+
+4. Tome um nó W de Y cuja convergência aumentou muito. Aqui, alguma coisa está acontecendo com os nós em geral (novos e antigos), cujos caminhos estão passando por W. Algumas dicas:
+
+   a) Muitos fingers dos nós em geral estão apontando diretamente para W? Isso acontece nos novos nós (ao fazer o join) ou nos nós antigos (ao fazer o fixfinger) ou em ambos?
+
+   b) Como você tem todos os caminhos, talvez seria interessante fazer uma árvore de caminhos cujo destino seja W. Note que se trata de usar os traces já obtidos da simulação do item 1 e não fazer uma simulação onde o destino seja W. Com esse ponto saberíamos exatamente que os fingers foram atualizados (no join ou no fixfinger) para apontar diretamente ou indiretamente a W. Só faltaria saber se é no join ou no fixfinger, mas essa seria a próxima etapa.
+
+
+Next Successor: 540
+Next Successor: 500
+Next Successor: 547
+Next Successor: 509
+Next Successor: 525
+Next Successor: 505
+Next Successor: 507
+Next Successor: 536
+Next Successor: 549
+Next Successor: 542
+Next Successor: 548
+Next Successor: 533
+Next Successor: 532
+Next Successor: 539
+Next Successor: 521
+Next Successor: 512
+Next Successor: 506
+Next Successor: 520
+Next Successor: 508
+Next Successor: 543
+Next Successor: 516
+Next Successor: 546
+Next Successor: 535
+Next Successor: 534
+Next Successor: 518

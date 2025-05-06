@@ -111,24 +111,27 @@ public class TrafficGenerator implements Control {
           LookUpMessage message = new LookUpMessage(sender, ((ChordProtocol) target.getProtocol(pid)).chordId, i);
           EDSimulator.add(10, message, sender, pid);
 
-          Node targetP = target;
-          Node targetS = target;
-
           final int bidirectionalKeys = ChordProtocol.bidirectionalKeys;
 
-          for (int j = 0; j < bidirectionalKeys; j++) {
-            int msgIdxP = size * (1 + j) + i;
-            targetP = ((ChordProtocol) targetP.getProtocol(pid)).predecessor;
-            LookUpMessage messageP = new LookUpMessage(sender,
-                ((ChordProtocol) targetP.getProtocol(pid)).chordId, msgIdxP);
-            EDSimulator.add(10, messageP, sender, pid);
+          if (bidirectionalKeys > 0) {
+            Node targetP = target;
+            Node targetS = target;
 
-            int msgIdxS = size * (bidirectionalKeys + 1 + j) + i;
-            targetS = ((ChordProtocol) targetS.getProtocol(pid)).successorList[0];
-            LookUpMessage messageS = new LookUpMessage(sender,
-                ((ChordProtocol) targetS.getProtocol(pid)).chordId, msgIdxS);
-            EDSimulator.add(10, messageS, sender, pid);
+            for (int j = 0; j < bidirectionalKeys; j++) {
+              int msgIdxP = size * (1 + j) + i;
+              targetP = ((ChordProtocol) targetP.getProtocol(pid)).predecessor;
+              LookUpMessage messageP = new LookUpMessage(sender,
+                  ((ChordProtocol) targetP.getProtocol(pid)).chordId, msgIdxP);
+              EDSimulator.add(10, messageP, sender, pid);
+
+              int msgIdxS = size * (bidirectionalKeys + 1 + j) + i;
+              targetS = ((ChordProtocol) targetS.getProtocol(pid)).successorList[0];
+              LookUpMessage messageS = new LookUpMessage(sender,
+                  ((ChordProtocol) targetS.getProtocol(pid)).chordId, msgIdxS);
+              EDSimulator.add(10, messageS, sender, pid);
+            }
           }
+
         }
       }
 
@@ -192,6 +195,8 @@ public class TrafficGenerator implements Control {
         }
         myWriter.write("\n");
         // =====================================================================
+
+        TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder);
 
         HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
         for (int i = 0; i < maxPathLength; i++) {

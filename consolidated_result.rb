@@ -22,9 +22,9 @@ end
 
 def node_origin(node_id, nodes_500k, nodes_600k)
   if nodes_500k.key?(node_id)
-    "Original (500k)"
+    "Original"
   elsif nodes_600k.key?(node_id)
-    "Adição (600k)"
+    "Adição"
   else
     "Desconhecido"
   end
@@ -47,8 +47,8 @@ def compare_visits(node_id, hop, nodes_500k, nodes_600k)
   end
 end
 
-nodes_500k = load_nodes_and_visits("1/500000/1234567890/output2.txt")
-nodes_600k = load_nodes_and_visits("1/600000/1234567890/output2.txt")
+nodes_500k = load_nodes_and_visits("1/500/1234567890/output2.txt")
+nodes_600k = load_nodes_and_visits("1/600/1234567890/output2.txt")
 
 visits_by_hop = Hash.new { |hash, key| hash[key] = [] }
 

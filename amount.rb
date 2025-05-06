@@ -15,8 +15,8 @@ class Sim
 end
 
 # read files and store the data
-def extract_data(folder)
-  dir_list = Dir.glob("./#{get_keys}/#{folder}/**/").reject { |f| f == "./#{get_keys}/#{folder}/" }
+def extract_data(folder, seed_filter)
+  dir_list = Dir.glob("./#{get_keys}/#{folder}/#{(seed_filter == 'all' ? '**' : seed_filter)}/").reject { |f| f == "./#{get_keys}/#{folder}/" }
 
   sim_list = []
   dir_list.each do |dir|
@@ -140,6 +140,10 @@ if __FILE__ == $PROGRAM_NAME
     opts.on('-nNETWORK', '--network_filter=NETWORK', 'Network Filter') do |v|
       options[:network_filter] = v.to_s
     end
+
+    opts.on('-sSEED', '--seed_filter=SEED', 'Seed Filter') do |v|
+      options[:seed_filter] = v.to_s
+    end
   end.parse!
 
   sizes = if options[:network_filter].nil?
@@ -150,7 +154,7 @@ if __FILE__ == $PROGRAM_NAME
 
   sizes.each do |size|
     puts "Computing data for network size: #{size}"
-    sim_list = extract_data(size)
+    sim_list = extract_data(size, options[:seed_filter])
     if options[:length_filter].nil?
       max_sim_size = calc_max_sim_size(sim_list)
       mean = calc_mean(sim_list, max_sim_size, false)

@@ -107,7 +107,10 @@ def save_charts(stats, length)
 
   plt.grid(axis: 'both')
 
-  plt.xticks(Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i} (#{stats.nodes[i-1].round(1)})" }, rotation: 45)
+  plt.xticks(
+    Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i} (#{stats.nodes[i-1]&.round(1)})" },
+    rotation: 45
+  )
   # ESCALA VARIÁVEL
   plt.yticks((next_number-10..100).step(10).to_a)
 

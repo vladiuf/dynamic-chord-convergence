@@ -10,6 +10,8 @@ import peersim.edsim.EDProtocol;
 import peersim.transport.Transport;
 import java.math.*;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Objects;
 
 /**
  * @author Andrea
@@ -74,6 +76,8 @@ public class ChordProtocol implements EDProtocol {
 
   public static ArrayList<BigInteger>[] path;
 
+  // public int nextSuccessorCount = 0;
+
   // public static int pathIndex = 0;
 
   // public static ArrayList<BigInteger> currPath = new ArrayList();
@@ -117,6 +121,7 @@ public class ChordProtocol implements EDProtocol {
     // processar solicitacoes de acordo com a tabela de roteamento do no
     p.pid = pid;
     currentNode = node.getIndex();
+    // printFingers(currentNode);
     if (event.getClass() == LookUpMessage.class) {
       LookUpMessage message = (LookUpMessage) event;
       message.increaseHopCounter();
@@ -342,29 +347,35 @@ public class ChordProtocol implements EDProtocol {
         e.printStackTrace();
       }
     }
-    if (fingerTable[m - 1] == null)
+    if (fingerTable[m - 1] == null) {
+      // System.out.println(String.format("Next Successor: %s", currentNode));
       return successorList[0];
+    }
     return successorList[0];
   }
 
   // debug function
-  private void printFingers() {
+  private void printFingers(int node) {
+    // if (Arrays.stream(fingerTable).allMatch(Objects::isNull)) {
+    //   System.out.println("Node [" + node + "] " + "Fingers is null");
+    //   // continue;
+    // }
     for (int i = fingerTable.length - 1; i > 0; i--) {
       if (fingerTable[i] == null) {
-        System.out.println("Finger " + i + " is null");
+        System.out.println("Node [" + node + "] " + "Finger " + i + " is null");
         continue;
       }
-      if ((((ChordProtocol) fingerTable[i].getProtocol(p.pid)).chordId)
-          .compareTo(this.chordId) == 0)
-        break;
-      System.out
-          .println("Finger["
-              + i
-              + "] = "
-              + fingerTable[i].getIndex()
-              + " chordId "
-              + ((ChordProtocol) fingerTable[i]
-                  .getProtocol(p.pid)).chordId);
+      // if ((((ChordProtocol) fingerTable[i].getProtocol(p.pid)).chordId)
+      //     .compareTo(this.chordId) == 0)
+      //   break;
+      // System.out
+      //     .println("Node [" + node + "] " + "Finger["
+      //         + i
+      //         + "] = "
+      //         + fingerTable[i].getIndex()
+      //         + " chordId "
+      //         + ((ChordProtocol) fingerTable[i]
+      //             .getProtocol(p.pid)).chordId);
     }
   }
 

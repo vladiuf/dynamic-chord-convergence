@@ -1,0 +1,179 @@
+
+HOP 1:
+  1. NODE 389:
+    Visitas: 513
+    Origem: Original
+    Comparação: Aumentou (450 -> 513)
+  2. NODE 386:
+    Visitas: 59
+    Origem: Original
+    Comparação: Aumentou (29 -> 59)
+  3. NODE 327:
+    Visitas: 18
+    Origem: Original
+    Comparação: Aumentou (16 -> 18)
+  4. NODE 132:
+    Visitas: 3
+    Origem: Original
+    Comparação: Manteve (3)
+  5. NODE 326:
+    Visitas: 1
+    Origem: Original
+    Comparação: Manteve (1)
+
+HOP 2:
+  1. NODE 383:
+    Visitas: 153
+    Origem: Original
+    Comparação: Aumentou (135 -> 153)
+  2. NODE 387:
+    Visitas: 122
+    Origem: Original
+    Comparação: Aumentou (114 -> 122)
+  3. NODE 388:
+    Visitas: 95
+    Origem: Original
+    Comparação: Aumentou (81 -> 95)
+  4. NODE 385:
+    Visitas: 76
+    Origem: Original
+    Comparação: Aumentou (57 -> 76)
+  5. NODE 378:
+    Visitas: 49
+    Origem: Original
+    Comparação: Aumentou (20 -> 49)
+
+HOP 3:
+  1. NODE 365:
+    Visitas: 119
+    Origem: Original
+    Comparação: Aumentou (107 -> 119)
+  2. NODE 384:
+    Visitas: 115
+    Origem: Original
+    Comparação: Aumentou (107 -> 115)
+  3. NODE 380:
+    Visitas: 69
+    Origem: Original
+    Comparação: Aumentou (56 -> 69)
+  4. NODE 254:
+    Visitas: 38
+    Origem: Original
+    Comparação: Aumentou (10 -> 38)
+  5. NODE 376:
+    Visitas: 18
+    Origem: Original
+    Comparação: Aumentou (11 -> 18)
+
+HOP 4:
+  1. NODE 374:
+    Visitas: 92
+    Origem: Original
+    Comparação: Aumentou (88 -> 92)
+  2. NODE 340:
+    Visitas: 55
+    Origem: Original
+    Comparação: Aumentou (48 -> 55)
+  3. NODE 350:
+    Visitas: 29
+    Origem: Original
+    Comparação: Aumentou (28 -> 29)
+  4. NODE 0:
+    Visitas: 28
+    Origem: Original
+    Comparação: Aumentou (1 -> 28)
+  5. NODE 312:
+    Visitas: 20
+    Origem: Original
+    Comparação: Aumentou (19 -> 20)
+
+HOP 5:
+  1. NODE 362:
+    Visitas: 80
+    Origem: Original
+    Comparação: Aumentou (76 -> 80)
+  2. NODE 282:
+    Visitas: 22
+    Origem: Original
+    Comparação: Manteve (22)
+  3. NODE 289:
+    Visitas: 17
+    Origem: Original
+    Comparação: Manteve (17)
+  4. NODE 311:
+    Visitas: 13
+    Origem: Original
+    Comparação: Aumentou (11 -> 13)
+  5. NODE 286:
+    Visitas: 10
+    Origem: Original
+    Comparação: Aumentou (4 -> 10)
+
+HOP 6:
+  1. NODE 334:
+    Visitas: 21
+    Origem: Original
+    Comparação: Aumentou (20 -> 21)
+  2. NODE 331:
+    Visitas: 11
+    Origem: Original
+    Comparação: Manteve (11)
+  3. NODE 335:
+    Visitas: 11
+    Origem: Original
+    Comparação: Manteve (11)
+  4. NODE 159:
+    Visitas: 10
+    Origem: Original
+    Comparação: Manteve (10)
+  5. NODE 33:
+    Visitas: 7
+    Origem: Original
+    Comparação: Aumentou (1 -> 7)
+
+HOP 7:
+  1. NODE 274:
+    Visitas: 14
+    Origem: Original
+    Comparação: Aumentou (13 -> 14)
+  2. NODE 266:
+    Visitas: 4
+    Origem: Original
+    Comparação: Aumentou (3 -> 4)
+  3. NODE 203:
+    Visitas: 4
+    Origem: Original
+    Comparação: Manteve (4)
+  4. NODE 269:
+    Visitas: 3
+    Origem: Original
+    Comparação: Manteve (3)
+  5. NODE 271:
+    Visitas: 3
+    Origem: Original
+    Comparação: Aumentou (2 -> 3)
+
+HOP 8:
+  1. NODE 141:
+    Visitas: 4
+    Origem: Original
+    Comparação: Manteve (4)
+  2. NODE 142:
+    Visitas: 3
+    Origem: Original
+    Comparação: Manteve (3)
+  3. NODE 135:
+    Visitas: 2
+    Origem: Original
+    Comparação: Aumentou (1 -> 2)
+  4. NODE 25:
+    Visitas: 2
+    Origem: Original
+    Comparação: Aumentou (1 -> 2)
+  5. NODE 136:
+    Visitas: 1
+    Origem: Original
+    Comparação: Manteve (1)
+
+Count Original: 494
+Count Add: 587

@@ -10,8 +10,6 @@ import peersim.edsim.EDProtocol;
 import peersim.transport.Transport;
 import java.math.*;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Objects;
 
 /**
  * @author Andrea
@@ -126,6 +124,7 @@ public class ChordProtocol implements EDProtocol {
       LookUpMessage message = (LookUpMessage) event;
       message.increaseHopCounter();
       BigInteger target = message.getTarget();
+      // System.out.println("[LookUp] " + target);
       Transport t = (Transport) node.getProtocol(p.tid);
       Node n = message.getSender();
 

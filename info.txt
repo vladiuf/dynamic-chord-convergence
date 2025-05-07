@@ -9,30 +9,3 @@
    a) Muitos fingers dos nós em geral estão apontando diretamente para W? Isso acontece nos novos nós (ao fazer o join) ou nos nós antigos (ao fazer o fixfinger) ou em ambos?
 
    b) Como você tem todos os caminhos, talvez seria interessante fazer uma árvore de caminhos cujo destino seja W. Note que se trata de usar os traces já obtidos da simulação do item 1 e não fazer uma simulação onde o destino seja W. Com esse ponto saberíamos exatamente que os fingers foram atualizados (no join ou no fixfinger) para apontar diretamente ou indiretamente a W. Só faltaria saber se é no join ou no fixfinger, mas essa seria a próxima etapa.
-
-
-Next Successor: 540
-Next Successor: 500
-Next Successor: 547
-Next Successor: 509
-Next Successor: 525
-Next Successor: 505
-Next Successor: 507
-Next Successor: 536
-Next Successor: 549
-Next Successor: 542
-Next Successor: 548
-Next Successor: 533
-Next Successor: 532
-Next Successor: 539
-Next Successor: 521
-Next Successor: 512
-Next Successor: 506
-Next Successor: 520
-Next Successor: 508
-Next Successor: 543
-Next Successor: 516
-Next Successor: 546
-Next Successor: 535
-Next Successor: 534
-Next Successor: 518

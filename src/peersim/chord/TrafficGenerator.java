@@ -100,8 +100,12 @@ public class TrafficGenerator implements Control {
         }
       } else {
         do {
-          target = Network.get(CommonState.r.nextInt(size));
+          // target = Network.get(CommonState.r.nextInt(size));
+          target = Network.get(Configuration.getInt("random.seed") % Configuration.getInt("network.size"));
         } while (target == null || !target.isUp());
+
+        System.out.println(target);
+        System.out.println("Send to: " + ((ChordProtocol) target.getProtocol(pid)).chordId);
 
         for (int i = 0; i < Network.size(); i++) {
           do {
@@ -196,7 +200,9 @@ public class TrafficGenerator implements Control {
         myWriter.write("\n");
         // =====================================================================
 
-        TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder);
+        // =============== TREE EXPORTER ===========================================================================
+        // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder, null);
+        // =============== TREE EXPORTER ===========================================================================
 
         HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
         for (int i = 0; i < maxPathLength; i++) {
@@ -249,6 +255,10 @@ public class TrafficGenerator implements Control {
           myWriter.write("HOP: " + i + "\n");
           for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
             myWriter.write(String.format("NODE %s %s\n", pair.getKey(), pair.getValue()));
+            // =============== TREE EXPORTER ===========================================================================
+            // TreeExporter.exportPathsFromNode(maxPathLength, size, pair.getKey(), folder);
+            // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder, pair.getKey());
+            // =============== TREE EXPORTER ===========================================================================
           }
           myWriter.write("END_HOP " + i + "\n");
         }
@@ -265,7 +275,7 @@ public class TrafficGenerator implements Control {
       // file3
       // executou != 2 -> desligado
       // executou == 2 -> ligado
-      if (executou != 2) {
+      if (executou == 2) {
         try {
           int size = ChordProtocol.path.length;
           String filename = folder + "output3.txt";
@@ -314,18 +324,16 @@ public class TrafficGenerator implements Control {
                 + intermediateCounter + "\n");
           }
           myWriter.write("\n");
-          // for (int i = 0; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
-          for (int i = 1; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
+          for (int i = 0; i < maxPathLength; i++) { // last hop only has leaf nodes
+          // for (int i = 1; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
             myWriter.write("HOP: " + i + "\n");
             // for(int j = 0; j < reversePath[i].size(); j++) {
             // myWriter.write(reversePath[i].get(j) + " " + +"\n");
             // }
             // https://stackabuse.com/java-how-to-get-keys-and-values-from-a-map
             for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
-              if (pair.getValue() > 1) {
-                myWriter.write(String.format("NODE %s\n", pair.getValue() - 1));
-                // myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue() - 1));
-              }
+              myWriter.write(String.format("NODE %s %s\n", pair.getKey(), pair.getValue()));
+              // myWriter.write(String.format("%s %s\n", pair.getKey(), pair.getValue() - 1));
             }
             myWriter.write("END_HOP " + i + "\n");
             myWriter.write("\n");

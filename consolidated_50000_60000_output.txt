@@ -1,0 +1,333 @@
+
+HOP 1:
+  1. NODE 17887:
+    Visitas: 33861
+    Origem: Original
+    Comparação: Aumentou (31945 -> 33861)
+  2. NODE 17889:
+    Visitas: 16001
+    Origem: Original
+    Comparação: Aumentou (10491 -> 16001)
+  3. NODE 17884:
+    Visitas: 7786
+    Origem: Original
+    Comparação: Aumentou (7272 -> 7786)
+  4. NODE 17838:
+    Visitas: 311
+    Origem: Original
+    Comparação: Aumentou (290 -> 311)
+  5. NODE 5209:
+    Visitas: 1
+    Origem: Original
+    Comparação: Manteve (1)
+
+HOP 2:
+  1. NODE 17886:
+    Visitas: 33851
+    Origem: Original
+    Comparação: Aumentou (31935 -> 33851)
+  2. NODE 17888:
+    Visitas: 15995
+    Origem: Original
+    Comparação: Aumentou (10486 -> 15995)
+  3. NODE 17872:
+    Visitas: 6014
+    Origem: Original
+    Comparação: Aumentou (5681 -> 6014)
+  4. NODE 17876:
+    Visitas: 1055
+    Origem: Original
+    Comparação: Aumentou (1000 -> 1055)
+  5. NODE 17793:
+    Visitas: 664
+    Origem: Original
+    Comparação: Aumentou (544 -> 664)
+
+HOP 3:
+  1. NODE 17881:
+    Visitas: 15757
+    Origem: Original
+    Comparação: Aumentou (10255 -> 15757)
+  2. NODE 17874:
+    Visitas: 14613
+    Origem: Original
+    Comparação: Aumentou (13800 -> 14613)
+  3. NODE 17885:
+    Visitas: 10399
+    Origem: Original
+    Comparação: Aumentou (9776 -> 10399)
+  4. NODE 17883:
+    Visitas: 5305
+    Origem: Original
+    Comparação: Aumentou (5028 -> 5305)
+  5. NODE 17845:
+    Visitas: 3861
+    Origem: Original
+    Comparação: Aumentou (3630 -> 3861)
+
+HOP 4:
+  1. NODE 17879:
+    Visitas: 6964
+    Origem: Original
+    Comparação: Aumentou (6527 -> 6964)
+  2. NODE 17846:
+    Visitas: 4350
+    Origem: Original
+    Comparação: Aumentou (4091 -> 4350)
+  3. NODE 17696:
+    Visitas: 3960
+    Origem: Original
+    Comparação: Aumentou (294 -> 3960)
+  4. NODE 17860:
+    Visitas: 3047
+    Origem: Original
+    Comparação: Aumentou (2870 -> 3047)
+  5. NODE 17848:
+    Visitas: 2911
+    Origem: Original
+    Comparação: Aumentou (2772 -> 2911)
+
+HOP 5:
+  1. NODE 17279:
+    Visitas: 3503
+    Origem: Original
+    Comparação: Aumentou (70 -> 3503)
+  2. NODE 17863:
+    Visitas: 3434
+    Origem: Original
+    Comparação: Aumentou (3193 -> 3434)
+  3. NODE 17811:
+    Visitas: 2627
+    Origem: Original
+    Comparação: Aumentou (2473 -> 2627)
+  4. NODE 17840:
+    Visitas: 2447
+    Origem: Original
+    Comparação: Aumentou (2300 -> 2447)
+  5. NODE 17819:
+    Visitas: 2162
+    Origem: Original
+    Comparação: Aumentou (2048 -> 2162)
+
+HOP 6:
+  1. NODE 15723:
+    Visitas: 3475
+    Origem: Original
+    Comparação: Aumentou (44 -> 3475)
+  2. NODE 17841:
+    Visitas: 2874
+    Origem: Original
+    Comparação: Aumentou (2678 -> 2874)
+  3. NODE 17823:
+    Visitas: 1373
+    Origem: Original
+    Comparação: Aumentou (1302 -> 1373)
+  4. NODE 17749:
+    Visitas: 1023
+    Origem: Original
+    Comparação: Aumentou (957 -> 1023)
+  5. NODE 17710:
+    Visitas: 930
+    Origem: Original
+    Comparação: Aumentou (884 -> 930)
+
+HOP 7:
+  1. NODE 17801:
+    Visitas: 1577
+    Origem: Original
+    Comparação: Aumentou (1485 -> 1577)
+  2. NODE 12549:
+    Visitas: 1335
+    Origem: Original
+    Comparação: Aumentou (6 -> 1335)
+  3. NODE 12547:
+    Visitas: 1157
+    Origem: Original
+    Comparação: Aumentou (7 -> 1157)
+  4. NODE 3073:
+    Visitas: 955
+    Origem: Original
+    Comparação: Aumentou (5 -> 955)
+  5. NODE 1513:
+    Visitas: 660
+    Origem: Original
+    Comparação: Aumentou (1 -> 660)
+
+HOP 8:
+  1. NODE 6217:
+    Visitas: 1156
+    Origem: Original
+    Comparação: Aumentou (6 -> 1156)
+  2. NODE 17705:
+    Visitas: 720
+    Origem: Original
+    Comparação: Aumentou (687 -> 720)
+  3. NODE 0:
+    Visitas: 649
+    Origem: Original
+    Comparação: Aumentou (4 -> 649)
+  4. NODE 762:
+    Visitas: 406
+    Origem: Original
+    Comparação: Aumentou (4 -> 406)
+  5. NODE 17601:
+    Visitas: 327
+    Origem: Original
+    Comparação: Aumentou (300 -> 327)
+
+HOP 9:
+  1. NODE 17501:
+    Visitas: 375
+    Origem: Original
+    Comparação: Aumentou (358 -> 375)
+  2. NODE 17500:
+    Visitas: 271
+    Origem: Original
+    Comparação: Aumentou (254 -> 271)
+  3. NODE 17290:
+    Visitas: 186
+    Origem: Original
+    Comparação: Aumentou (160 -> 186)
+  4. NODE 16527:
+    Visitas: 179
+    Origem: Original
+    Comparação: Aumentou (173 -> 179)
+  5. NODE 17180:
+    Visitas: 152
+    Origem: Original
+    Comparação: Aumentou (138 -> 152)
+
+HOP 10:
+  1. NODE 17094:
+    Visitas: 225
+    Origem: Original
+    Comparação: Aumentou (215 -> 225)
+  2. NODE 17089:
+    Visitas: 115
+    Origem: Original
+    Comparação: Aumentou (108 -> 115)
+  3. NODE 16496:
+    Visitas: 89
+    Origem: Original
+    Comparação: Aumentou (85 -> 89)
+  4. NODE 16402:
+    Visitas: 83
+    Origem: Original
+    Comparação: Aumentou (77 -> 83)
+  5. NODE 14766:
+    Visitas: 79
+    Origem: Original
+    Comparação: Manteve (79)
+
+HOP 11:
+  1. NODE 16302:
+    Visitas: 143
+    Origem: Original
+    Comparação: Aumentou (136 -> 143)
+  2. NODE 14956:
+    Visitas: 56
+    Origem: Original
+    Comparação: Aumentou (54 -> 56)
+  3. NODE 11572:
+    Visitas: 46
+    Origem: Original
+    Comparação: Manteve (46)
+  4. NODE 14953:
+    Visitas: 41
+    Origem: Original
+    Comparação: Aumentou (38 -> 41)
+  5. NODE 11625:
+    Visitas: 39
+    Origem: Original
+    Comparação: Aumentou (38 -> 39)
+
+HOP 12:
+  1. NODE 11756:
+    Visitas: 36
+    Origem: Original
+    Comparação: Aumentou (34 -> 36)
+  2. NODE 14752:
+    Visitas: 34
+    Origem: Original
+    Comparação: Aumentou (30 -> 34)
+  3. NODE 14755:
+    Visitas: 21
+    Origem: Original
+    Comparação: Aumentou (20 -> 21)
+  4. NODE 14753:
+    Visitas: 20
+    Origem: Original
+    Comparação: Manteve (20)
+  5. NODE 12361:
+    Visitas: 19
+    Origem: Original
+    Comparação: Manteve (19)
+
+HOP 13:
+  1. NODE 11560:
+    Visitas: 31
+    Origem: Original
+    Comparação: Aumentou (27 -> 31)
+  2. NODE 8320:
+    Visitas: 11
+    Origem: Original
+    Comparação: Manteve (11)
+  3. NODE 6818:
+    Visitas: 10
+    Origem: Original
+    Comparação: Aumentou (9 -> 10)
+  4. NODE 5419:
+    Visitas: 10
+    Origem: Original
+    Comparação: Aumentou (9 -> 10)
+  5. NODE 6043:
+    Visitas: 9
+    Origem: Original
+    Comparação: Manteve (9)
+
+HOP 14:
+  1. NODE 5227:
+    Visitas: 13
+    Origem: Original
+    Comparação: Aumentou (11 -> 13)
+  2. NODE 44398:
+    Visitas: 8
+    Origem: Original
+    Comparação: Manteve (8)
+  3. NODE 43631:
+    Visitas: 5
+    Origem: Original
+    Comparação: Manteve (5)
+  4. NODE 42890:
+    Visitas: 5
+    Origem: Original
+    Comparação: Manteve (5)
+  5. NODE 43062:
+    Visitas: 4
+    Origem: Original
+    Comparação: Aumentou (3 -> 4)
+
+HOP 15:
+  1. NODE 42873:
+    Visitas: 6
+    Origem: Original
+    Comparação: Aumentou (5 -> 6)
+  2. NODE 42871:
+    Visitas: 3
+    Origem: Original
+    Comparação: Manteve (3)
+  3. NODE 19456:
+    Visitas: 1
+    Origem: Original
+    Comparação: Manteve (1)
+  4. NODE 19457:
+    Visitas: 1
+    Origem: Original
+    Comparação: Manteve (1)
+  5. NODE 19458:
+    Visitas: 1
+    Origem: Original
+    Comparação: Manteve (1)
+
+Count Original: 49993
+Count Add: 57953

@@ -20,60 +20,61 @@ def load_nodes_and_visits(file_path)
   nodes
 end
 
-def node_origin(node_id, nodes_500k, nodes_600k)
-  if nodes_500k.key?(node_id)
+def node_origin(node_id, nodes_original, nodes_dynamic)
+  if nodes_original.key?(node_id)
     "Original"
-  elsif nodes_600k.key?(node_id)
+  elsif nodes_dynamic.key?(node_id)
     "Adição"
   else
     "Desconhecido"
   end
 end
 
-def compare_visits(node_id, hop, nodes_500k, nodes_600k)
-  visits_in_500k = nodes_500k[node_id]&.find { |h| h[:hop] == hop }&.fetch(:visits, 0) || 0
-  visits_in_600k = nodes_600k[node_id]&.find { |h| h[:hop] == hop }&.fetch(:visits, 0) || 0
-
-  if nodes_500k.key?(node_id)
-    if visits_in_600k > visits_in_500k
-      "Aumentou (#{visits_in_500k} -> #{visits_in_600k})"
-    elsif visits_in_600k < visits_in_500k
-      "Diminuiu (#{visits_in_500k} -> #{visits_in_600k})"
-    else
-      "Manteve (#{visits_in_500k})"
-    end
-  else
-    "N/A (nó novo)"
-  end
+if ARGV.length != 2
+  puts "Uso: ruby script.rb <tamanho_original> <tamanho_alterado>"
+  exit
 end
 
-nodes_500k = load_nodes_and_visits("1/500/1234567890/output2.txt")
-nodes_600k = load_nodes_and_visits("1/600/1234567890/output2.txt")
+size_original = ARGV[0]
+size_dynamic = ARGV[1]
+
+output_file = "consolidated_#{size_original}_#{size_dynamic}_increase_output.txt"
+
+nodes_original = load_nodes_and_visits("1/#{size_original}/1234567890/output2.txt")
+nodes_dynamic = load_nodes_and_visits("1/#{size_dynamic}/1234567890/output2.txt")
 
 visits_by_hop = Hash.new { |hash, key| hash[key] = [] }
 
-nodes_600k.each do |node_id, visits|
+nodes_dynamic.each do |node_id, visits|
   visits.each do |visit|
     hop = visit[:hop]
-    visits_by_hop[hop] << { node_id: node_id, visits: visit[:visits] }
+    visits_in_original = nodes_original[node_id]&.find { |h| h[:hop] == hop }&.fetch(:visits, 0) || 0
+    diff = visit[:visits] - visits_in_original
+
+    visits_by_hop[hop] << { node_id: node_id, diff: diff, original_visits: visits_in_original, new_visits: visit[:visits] }
   end
 end
 
-visits_by_hop.each do |hop, visits|
-  top_nodes = visits.sort_by { |v| -v[:visits] }.first(5)
+File.open(output_file, 'w') do |file|
+  visits_by_hop.each do |hop, visits|
+    top_increases = visits.sort_by { |v| -v[:diff] }.first(5)
 
-  puts "\nHOP #{hop}:"
-  top_nodes.each_with_index do |node, index|
-    node_id = node[:node_id]
-    count = node[:visits]
-    origin = node_origin(node_id, nodes_500k, nodes_600k)
-    comparison = compare_visits(node_id, hop, nodes_500k, nodes_600k)
-    puts "  #{index + 1}. NODE #{node_id}:"
-    puts "    Visitas: #{count}"
-    puts "    Origem: #{origin}"
-    puts "    Comparação: #{comparison}"
+    file.puts "\nHOP #{hop}:"
+    top_increases.each_with_index do |node, index|
+      node_id = node[:node_id]
+      diff = node[:diff]
+      origin = node_origin(node_id, nodes_original, nodes_dynamic)
+
+      file.puts "  #{index + 1}. NODE #{node_id}:"
+      file.puts "    Aumento: #{diff}"
+      file.puts "    Visitas Original: #{node[:original_visits]}"
+      file.puts "    Visitas Novo: #{node[:new_visits]}"
+      file.puts "    Origem: #{origin}"
+    end
   end
+
+  file.puts "\nCount Original: #{nodes_original.count}"
+  file.puts "Count Add: #{nodes_dynamic.count}"
 end
 
-puts "\nCount Original: #{nodes_500k.count}"
-puts "Count Add: #{nodes_600k.count}"
+puts "Resultado salvo em #{output_file}"

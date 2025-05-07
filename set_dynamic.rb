@@ -10,6 +10,7 @@ unless File.exist?(path)
 end
 
 offset = (exp * (amount / 100.0)).to_i
+# offset = 99999
 
 if dynamic == 1
   lines = File.readlines(path).map do |line|

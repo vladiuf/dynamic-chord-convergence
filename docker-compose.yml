@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+      - bundle_data:/app/vendor/bundle
+    tty: true
+    stdin_open: true
+
+volumes:
+  bundle_data:

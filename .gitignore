@@ -3,3 +3,4 @@ classes/
 __pycache__/
 .vscode
 /*/*/*/trees
+vendor

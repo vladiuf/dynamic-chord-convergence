@@ -3,11 +3,12 @@
 PEERSIM_JARS=""
 LIB_JARS=`find -L lib/ -name "*.jar" | tr [:space:] :`
 
+bash:
+	docker compose down --remove-orphans && docker compose run app
+
 compile:
 	mkdir -p classes
-	javac -sourcepath src -classpath $(LIB_JARS):$(PEERSIM_JARS) -d classes `find -L -name "*.java"`
-run:
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/PGC.cfg
+	javac -sourcepath src -classpath $(LIB_JARS):$(PEERSIM_JARS) -d classes -encoding UTF-8 `find -L -name "*.java"`
 exp:
 	bundle exec ruby set_dynamic.rb 1 $(size) add 0 && \
 	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg

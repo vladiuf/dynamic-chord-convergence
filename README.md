@@ -1,4 +1,4 @@
-### PGC_Chord
+### PGC Chord DHT
 
 Projeto de Graduação em Computação pela UFABC sob orientação do Prof. Dr. Vladimir E. M. Rocha
 
@@ -10,6 +10,20 @@ O foco do projeto é analisar a convergência de buscas e replicação de nós b
 - Ruby
 - Bundle para gerenciar gems Ruby
 - PeerSim JARs e bibliotecas na pasta `lib/`
+
+## Utilizando Docker:
+
+Construir a imagem:
+```bash
+docker compose build
+```
+Entrar no bash:
+```bash
+make bash
+```
+| docker compose down --remove-orphans && docker compose run app
+
+Dentro do bash é possível utilizar todos os comando abaixo:
 
 ## Comandos
 
@@ -36,7 +50,7 @@ Este comando permite personalizar a operação dinâmica da rede. Os parâmetros
 
 ### Experimento Dinâmico Fixo
 ```bash
-make fixed_dynamic_exp size=<tamanho_da_rede>
+make fixed_dynamic_exp network=<tamanho_da_rede>
 ```
 Este comando executa um experimento dinâmico fixo, onde uma série de operações de adição e remoção de nós é realizada na rede, utilizando o arquivo de configuração correspondente.
 
@@ -48,12 +62,12 @@ Este comando gera gráficos a partir dos resultados das simulações utilizando 
 
 ### Gerar Gráficos Filtrados
 ```bash
-make generate_charts_filtered network=<tamanho_da_rede>
+make generate_charts_filtered network=<tamanho_da_rede> seed=<número_da_seed>
 ```
-Este comando gera gráficos filtrados por uma rede específica.
+Este comando gera gráficos filtrados por uma rede específica. No atributo `seed` é possível passar tanto o número da seed, por exemplo `seed=1234567890`, ou `seed=all` para gerar o gráfico com todas as seeds disponíveis para aquele tamanho de rede.
 
 ### Gerar Gráfico de Regressão de um Range
 ```bash
 make generate_regression network=<tamanho_da_rede> start_level=<nível_inicial> end_level=<nível_final>
 ```
-Este comando gera o gráfico da regressão linear dentro do range informado
+Este comando gera o gráfico da regressão linear dentro do range informado.

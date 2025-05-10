@@ -10,24 +10,24 @@ compile:
 	mkdir -p classes
 	javac -sourcepath src -classpath $(LIB_JARS):$(PEERSIM_JARS) -d classes -encoding UTF-8 `find -L -name "*.java"`
 exp:
-	bundle exec ruby set_dynamic.rb 1 $(size) add 0 && \
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
+	bundle exec ruby set_dynamic.rb 1 $(network) add 0 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg
 dynamic_exp:
-	bundle exec ruby set_dynamic.rb 1 $(size) $(op) $(amount) && \
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
+	bundle exec ruby set_dynamic.rb 1 $(network) $(op) $(amount) && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg
 fixed_dynamic_exp:
-	bundle exec ruby set_dynamic.rb 1 $(size) add 10 && \
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
-	bundle exec ruby set_dynamic.rb 1 $(size) add 20 && \
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
-	bundle exec ruby set_dynamic.rb 1 $(size) add 30 && \
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
-	bundle exec ruby set_dynamic.rb 1 $(size) remove 10 && \
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
-	bundle exec ruby set_dynamic.rb 1 $(size) remove 20 && \
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg && \
-	bundle exec ruby set_dynamic.rb 1 $(size) remove 30 && \
-	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(size)_nodes_30_exp.cfg
+	bundle exec ruby set_dynamic.rb 1 $(network) add 10 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(network) add 20 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(network) add 30 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(network) remove 10 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(network) remove 20 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg && \
+	bundle exec ruby set_dynamic.rb 1 $(network) remove 30 && \
+	java -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg
 chord:
 	make compile && make run
 generate_charts:

@@ -141,6 +141,8 @@ public class TrafficGenerator implements Control {
 
       return false;
     } else if (1 == executou) {
+      // System.out.println(Arrays.toString(ChordProtocol.path));
+
       executou = 2;
       try {
         int size = ChordProtocol.path.length;
@@ -200,9 +202,27 @@ public class TrafficGenerator implements Control {
         myWriter.write("\n");
         // =====================================================================
 
-        // =============== TREE EXPORTER ===========================================================================
-        // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder, null);
-        // =============== TREE EXPORTER ===========================================================================
+        // =============== TREE EXPORTER
+        // ===========================================================================
+        // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder,
+        // null);
+        // List<BigInteger> ids = Arrays.asList(
+        //   BigInteger.valueOf(54678),
+        //   BigInteger.valueOf(38860),
+        //   BigInteger.valueOf(7728)
+        // );
+
+        // for (BigInteger id : ids) {
+        //   TreeExporter.exportPathSizeComparison(
+        //     id,
+        //     Configuration.getInt("network.size"),
+        //     size,
+        //     folder
+        //   );
+        // }
+        // TreeExporter.exportPathSizeComparison(BigInteger.valueOf(38860), Configuration.getInt("network.size"), size, folder);
+        // =============== TREE EXPORTER
+        // ===========================================================================
 
         HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
         for (int i = 0; i < maxPathLength; i++) {
@@ -249,16 +269,20 @@ public class TrafficGenerator implements Control {
         }
 
         myWriter.write("\n");
+        // System.out.println(Arrays.deepToString(reversePath));
 
         // for (int i = 0; i < maxPathLength; i++) {
         for (int i = 1; i < maxPathLength - 1; i++) {
           myWriter.write("HOP: " + i + "\n");
           for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
             myWriter.write(String.format("NODE %s %s\n", pair.getKey(), pair.getValue()));
-            // =============== TREE EXPORTER ===========================================================================
+            // =============== TREE EXPORTER
+            // ===========================================================================
             // TreeExporter.exportPathsFromNode(maxPathLength, size, pair.getKey(), folder);
-            // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder, pair.getKey());
-            // =============== TREE EXPORTER ===========================================================================
+            // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder,
+            // pair.getKey());
+            // =============== TREE EXPORTER
+            // ===========================================================================
           }
           myWriter.write("END_HOP " + i + "\n");
         }
@@ -325,7 +349,7 @@ public class TrafficGenerator implements Control {
           }
           myWriter.write("\n");
           for (int i = 0; i < maxPathLength; i++) { // last hop only has leaf nodes
-          // for (int i = 1; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
+            // for (int i = 1; i < maxPathLength - 1; i++) { // last hop only has leaf nodes
             myWriter.write("HOP: " + i + "\n");
             // for(int j = 0; j < reversePath[i].size(); j++) {
             // myWriter.write(reversePath[i].get(j) + " " + +"\n");
@@ -341,6 +365,8 @@ public class TrafficGenerator implements Control {
           myWriter.write("The file was written until the end.\n");
           myWriter.close();
           System.out.println("Successfully wrote to the file 3.");
+
+          // RedisManager.close();
         } catch (IOException e) {
           System.out.println("An error occurred.");
           e.printStackTrace();

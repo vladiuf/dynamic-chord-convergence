@@ -1,0 +1,3 @@
+Análise de caminhos que passam pelo nó 38860
+Total de caminhos que passam pelo nó 38860: 0 | Antigos: 0; Novos: 0
+

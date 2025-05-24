@@ -1,0 +1,144 @@
+hop 0:
+	total peers that pass through hop (excluding self): 99
+	# of different peers in hop that are intermediate: 1
+hop 1:
+	total peers that pass through hop (excluding self): 98
+	# of different peers in hop that are intermediate: 1
+hop 2:
+	total peers that pass through hop (excluding self): 89
+	# of different peers in hop that are intermediate: 4
+hop 3:
+	total peers that pass through hop (excluding self): 72
+	# of different peers in hop that are intermediate: 6
+hop 4:
+	total peers that pass through hop (excluding self): 42
+	# of different peers in hop that are intermediate: 11
+hop 5:
+	total peers that pass through hop (excluding self): 11
+	# of different peers in hop that are intermediate: 5
+hop 6:
+	total peers that pass through hop (excluding self): 0
+	# of different peers in hop that are intermediate: 0
+
+HOP: 0
+NODE 90 100
+END_HOP 0
+
+HOP: 1
+NODE 89 99
+END_HOP 1
+
+HOP: 2
+NODE 80 11
+NODE 67 4
+NODE 83 1
+NODE 68 4
+NODE 38 1
+NODE 86 1
+NODE 87 74
+NODE 88 1
+NODE 79 1
+END_HOP 2
+
+HOP: 3
+NODE 66 2
+NODE 34 1
+NODE 35 1
+NODE 36 1
+NODE 69 5
+NODE 37 1
+NODE 39 3
+NODE 13 1
+NODE 14 1
+NODE 78 1
+NODE 15 1
+NODE 82 33
+NODE 84 1
+NODE 85 32
+NODE 53 1
+NODE 54 3
+NODE 24 1
+END_HOP 3
+
+HOP: 4
+NODE 64 3
+NODE 65 1
+NODE 4 1
+NODE 5 1
+NODE 70 1
+NODE 71 2
+NODE 72 3
+NODE 73 2
+NODE 74 4
+NODE 75 7
+NODE 12 1
+NODE 76 1
+NODE 77 16
+NODE 16 1
+NODE 81 9
+NODE 27 1
+NODE 91 1
+NODE 28 1
+NODE 92 1
+NODE 29 1
+NODE 30 1
+NODE 31 1
+NODE 32 1
+NODE 33 1
+NODE 40 2
+NODE 41 1
+NODE 60 1
+NODE 61 2
+NODE 62 1
+NODE 63 3
+END_HOP 4
+
+HOP: 5
+NODE 7 1
+NODE 8 1
+NODE 9 1
+NODE 10 1
+NODE 11 1
+NODE 17 1
+NODE 18 1
+NODE 19 1
+NODE 20 1
+NODE 21 1
+NODE 22 1
+NODE 23 1
+NODE 25 1
+NODE 26 1
+NODE 93 1
+NODE 42 1
+NODE 43 1
+NODE 44 1
+NODE 45 3
+NODE 46 5
+NODE 47 1
+NODE 48 1
+NODE 49 1
+NODE 50 2
+NODE 51 1
+NODE 52 4
+NODE 55 1
+NODE 56 1
+NODE 57 2
+NODE 58 1
+NODE 59 1
+END_HOP 5
+
+HOP: 6
+NODE 0 1
+NODE 96 1
+NODE 1 1
+NODE 97 1
+NODE 2 1
+NODE 98 1
+NODE 3 1
+NODE 99 1
+NODE 6 1
+NODE 94 1
+NODE 95 1
+END_HOP 6
+
+The file was written until the end.

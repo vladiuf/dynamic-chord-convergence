@@ -1,0 +1,3 @@
+Análise de caminhos que passam pelo nó 54678
+Total de caminhos que passam pelo nó 54678: 5027 | Antigos: 115; Novos: 4912
+

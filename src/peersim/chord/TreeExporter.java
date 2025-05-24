@@ -8,15 +8,19 @@ import java.util.*;
 
 public class TreeExporter {
 
-  public static void exportReversePathTreesForAllNodes(int maxPathLength, int size, String folder, BigInteger filterNode) throws IOException {
+  public static void exportReversePathTreesForAllNodes(int maxPathLength, int size, String folder,
+      BigInteger filterNode) throws IOException {
     Map<BigInteger, TreeNode> trees = new HashMap<>();
 
     for (int j = 0; j < size; j++) {
-      if (ChordProtocol.path[j] == null || ChordProtocol.path[j].isEmpty()) continue;
+      if (ChordProtocol.path[j] == null || ChordProtocol.path[j].isEmpty())
+        continue;
 
       List<BigInteger> path = ChordProtocol.path[j];
-      if (filterNode != null && !path.contains(filterNode)) continue;
-      if (path.size() < 2) continue;
+      if (filterNode != null && !path.contains(filterNode))
+        continue;
+      if (path.size() < 2)
+        continue;
 
       BigInteger leaf = path.get(path.size() - 1);
 
@@ -29,7 +33,8 @@ public class TreeExporter {
 
     String treeDir = folder + "/trees";
     File dir = new File(treeDir);
-    if (!dir.exists()) dir.mkdirs();
+    if (!dir.exists())
+      dir.mkdirs();
 
     for (Map.Entry<BigInteger, TreeNode> entry : trees.entrySet()) {
       TreeNode tree = entry.getValue();
@@ -50,23 +55,27 @@ public class TreeExporter {
     }
   }
 
-  public static void exportPathsFromNode(int maxPathLength, int size, BigInteger rootNode, String folder) throws IOException {
+  public static void exportPathsFromNode(int maxPathLength, int size, BigInteger rootNode, String folder)
+      throws IOException {
     TreeNode rootTree = new TreeNode(rootNode);
 
     for (int j = 0; j < size; j++) {
-      if (ChordProtocol.path[j] == null || ChordProtocol.path[j].isEmpty()) continue;
+      if (ChordProtocol.path[j] == null || ChordProtocol.path[j].isEmpty())
+        continue;
 
       List<BigInteger> path = ChordProtocol.path[j];
-      if (!path.get(0).equals(rootNode)) continue;
+      if (!path.get(0).equals(rootNode))
+        continue;
 
       List<BigInteger> reversedPath = new ArrayList<>(path);
-      reversedPath.remove(0); // remove a raiz
+      reversedPath.remove(0);
       rootTree.addPath(reversedPath);
     }
 
     String treeDir = folder + "/trees";
     File dir = new File(treeDir);
-    if (!dir.exists()) dir.mkdirs();
+    if (!dir.exists())
+      dir.mkdirs();
 
     String filename = String.format("%s/tree_from_%s.dot", treeDir, rootNode.toString());
     try (FileWriter writer = new FileWriter(filename)) {
@@ -76,31 +85,62 @@ public class TreeExporter {
     }
   }
 
-  // public static void exportPathsToNode(int maxPathLength, int size, BigInteger targetNode, String folder) throws IOException {
-  //   TreeNode targetTree = new TreeNode(targetNode);
+  public static void exportPathSizeComparison(
+      BigInteger filterNode,
+      int ogSize,
+      int size,
+      String folder) throws IOException {
+    int smallerCount = 0;
+    int greaterOrEqualCount = 0;
 
-  //   for (int j = 0; j < size; j++) {
-  //     if (ChordProtocol.path[j] == null || ChordProtocol.path[j].isEmpty()) continue;
+    for (int j = 0; j < size; j++) {
+      if (ChordProtocol.path[j] == null || ChordProtocol.path[j].isEmpty())
+        continue;
 
-  //     List<BigInteger> path = ChordProtocol.path[j];
-  //     if (!path.contains(targetNode)) continue;
+      List<BigInteger> path = ChordProtocol.path[j];
 
-  //     List<BigInteger> reversedPath = new ArrayList<>(path);
-  //     Collections.reverse(reversedPath);
+      if (filterNode != null && !path.contains(filterNode))
+        continue;
 
-  //     targetTree.addPath(reversedPath);
-  //   }
+      BigInteger firstNodeId = path.get(0);
 
-  //   File dir = new File(folder);
-  //   if (!dir.exists()) dir.mkdirs();
+      if (firstNodeId.compareTo(BigInteger.valueOf(ogSize)) < 0) {
+        smallerCount++;
+      } else {
+        greaterOrEqualCount++;
+      }
+    }
 
-  //   String filename = String.format("%s/tree_to_%s.dot", folder, targetNode.toString());
-  //   try (FileWriter writer = new FileWriter(filename)) {
-  //     writer.write("digraph G {\n");
-  //     targetTree.toDot(writer, null);
-  //     writer.write("}\n");
-  //   }
-  // }
+    String outputDir = folder + "/analysis";
+    File dir = new File(outputDir);
+    if (!dir.exists())
+      dir.mkdirs();
+
+    String filename;
+    if (filterNode != null) {
+      filename = String.format("%s/path_size_comparison_through_%s.txt", outputDir, filterNode.toString());
+    } else {
+      filename = String.format("%s/path_size_comparison_all_nodes.txt", outputDir);
+    }
+
+    try (FileWriter writer = new FileWriter(filename)) {
+      if (filterNode != null) {
+        writer.write(String.format("Análise de caminhos que passam pelo nó %s\n", filterNode));
+      } else {
+        writer.write("Análise de todos os caminhos\n");
+      }
+      writer.write(String.format(
+          "Total de caminhos que passam pelo nó %s: %d | Antigos: %d; Novos: %d\n\n",
+          filterNode,
+          (smallerCount + greaterOrEqualCount),
+          smallerCount,
+          greaterOrEqualCount
+        )
+      );
+    }
+
+    System.out.println("Arquivo gerado em: " + filename);
+  }
 
   public static class TreeNode {
     BigInteger id;
@@ -112,7 +152,8 @@ public class TreeExporter {
 
     public TreeNode getOrCreateChild(BigInteger childId) {
       for (TreeNode child : children) {
-        if (child.id.equals(childId)) return child;
+        if (child.id.equals(childId))
+          return child;
       }
       TreeNode newChild = new TreeNode(childId);
       children.add(newChild);

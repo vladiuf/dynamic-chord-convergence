@@ -118,7 +118,7 @@ public class ChordProtocol implements EDProtocol {
     // processare le richieste a seconda della routing table del nodo
     // processar solicitacoes de acordo com a tabela de roteamento do no
     p.pid = pid;
-    currentNode = node.getIndex();
+    // currentNode = node.getIndex();
     // printFingers(currentNode);
     if (event.getClass() == LookUpMessage.class) {
       LookUpMessage message = (LookUpMessage) event;
@@ -213,7 +213,7 @@ public class ChordProtocol implements EDProtocol {
     cp.chordId = new BigInteger(val);
     cp.fingerTable = new Node[m];
     cp.successorList = new Node[succLSize];
-    cp.currentNode = 0;
+    // cp.currentNode = 0;
     return cp;
   }
 

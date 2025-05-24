@@ -1,0 +1,216 @@
+HOP 1: TOP 10 NODES
+  1. NODE 67889 com 373245 caminhos
+  2. NODE 67888 com 88815 caminhos
+  3. NODE 67887 com 59212 caminhos
+  4. NODE 67834 com 24302 caminhos
+  5. NODE 67862 com 18268 caminhos
+  6. NODE 67647 com 3502 caminhos
+  7. NODE 63974 com 94 caminhos
+  8. NODE 67763 com 29 caminhos
+  9. NODE 67762 com 5 caminhos
+  10. NODE 443020 com 3 caminhos
+
+HOP 2: TOP 10 NODES
+  1. NODE 67883 com 297237 caminhos
+  2. NODE 67872 com 88799 caminhos
+  3. NODE 67880 com 59210 caminhos
+  4. NODE 67884 com 35805 caminhos
+  5. NODE 67881 com 28932 caminhos
+  6. NODE 67767 com 12338 caminhos
+  7. NODE 67707 com 5995 caminhos
+  8. NODE 67731 com 3577 caminhos
+  9. NODE 67886 com 3481 caminhos
+  10. NODE 67622 com 3245 caminhos
+
+HOP 3: TOP 10 NODES
+  1. NODE 67882 com 212609 caminhos
+  2. NODE 67820 com 50724 caminhos
+  3. NODE 67858 com 45779 caminhos
+  4. NODE 67864 com 25581 caminhos
+  5. NODE 67877 com 21484 caminhos
+  6. NODE 67869 com 19439 caminhos
+  7. NODE 67879 com 13236 caminhos
+  8. NODE 67859 com 12716 caminhos
+  9. NODE 67827 com 12359 caminhos
+  10. NODE 67832 com 11365 caminhos
+
+HOP 4: TOP 10 NODES
+  1. NODE 67874 com 94435 caminhos
+  2. NODE 67866 com 65073 caminhos
+  3. NODE 67694 com 44132 caminhos
+  4. NODE 67875 com 33900 caminhos
+  5. NODE 67795 com 21897 caminhos
+  6. NODE 67855 com 19252 caminhos
+  7. NODE 67841 com 13520 caminhos
+  8. NODE 67857 com 11654 caminhos
+  9. NODE 67792 com 11477 caminhos
+  10. NODE 67758 com 9273 caminhos
+
+HOP 5: TOP 10 NODES
+  1. NODE 67863 com 88479 caminhos
+  2. NODE 67462 com 44103 caminhos
+  3. NODE 67842 com 28348 caminhos
+  4. NODE 67811 com 19033 caminhos
+  5. NODE 67823 com 17324 caminhos
+  6. NODE 67756 com 15577 caminhos
+  7. NODE 67724 com 10707 caminhos
+  8. NODE 67774 com 9993 caminhos
+  9. NODE 67790 com 7536 caminhos
+  10. NODE 67816 com 5871 caminhos
+
+HOP 6: TOP 10 NODES
+  1. NODE 66468 com 41787 caminhos
+  2. NODE 67840 com 38976 caminhos
+  3. NODE 67686 com 18107 caminhos
+  4. NODE 67698 com 9682 caminhos
+  5. NODE 67807 com 9345 caminhos
+  6. NODE 67658 com 8387 caminhos
+  7. NODE 67778 com 8135 caminhos
+  8. NODE 67716 com 6011 caminhos
+  9. NODE 67509 com 5258 caminhos
+  10. NODE 67804 com 5175 caminhos
+
+HOP 7: TOP 10 NODES
+  1. NODE 62600 com 38489 caminhos
+  2. NODE 67713 com 10580 caminhos
+  3. NODE 67773 com 8849 caminhos
+  4. NODE 67684 com 8800 caminhos
+  5. NODE 67464 com 7007 caminhos
+  6. NODE 67769 com 6663 caminhos
+  7. NODE 67456 com 6366 caminhos
+  8. NODE 67662 com 6181 caminhos
+  9. NODE 67429 com 4813 caminhos
+  10. NODE 67440 com 3707 caminhos
+
+HOP 8: TOP 10 NODES
+  1. NODE 31053 com 10965 caminhos
+  2. NODE 46694 com 7756 caminhos
+  3. NODE 0 com 7613 caminhos
+  4. NODE 66460 com 6247 caminhos
+  5. NODE 66915 com 4102 caminhos
+  6. NODE 67651 com 3915 caminhos
+  7. NODE 66467 com 2873 caminhos
+  8. NODE 67473 com 2872 caminhos
+  9. NODE 67528 com 2706 caminhos
+  10. NODE 67433 com 2635 caminhos
+
+HOP 9: TOP 10 NODES
+  1. NODE 15406 com 7733 caminhos
+  2. NODE 62596 com 5175 caminhos
+  3. NODE 67424 com 2978 caminhos
+  4. NODE 64517 com 2403 caminhos
+  5. NODE 66934 com 2014 caminhos
+  6. NODE 66969 com 1502 caminhos
+  7. NODE 67029 com 1399 caminhos
+  8. NODE 67031 com 1349 caminhos
+  9. NODE 66440 com 1278 caminhos
+  10. NODE 67030 com 1224 caminhos
+
+HOP 10: TOP 10 NODES
+  1. NODE 54678 com 5027 caminhos
+  2. NODE 1995 com 1759 caminhos
+  3. NODE 66913 com 1301 caminhos
+  4. NODE 65961 com 1110 caminhos
+  5. NODE 66056 com 1065 caminhos
+  6. NODE 65991 com 995 caminhos
+  7. NODE 65992 com 967 caminhos
+  8. NODE 66179 com 837 caminhos
+  9. NODE 66054 com 833 caminhos
+  10. NODE 64055 com 680 caminhos
+
+HOP 11: TOP 10 NODES
+  1. NODE 38860 com 4952 caminhos
+  2. NODE 65925 com 454 caminhos
+  3. NODE 64013 com 421 caminhos
+  4. NODE 60426 com 404 caminhos
+  5. NODE 64091 com 335 caminhos
+  6. NODE 64029 com 327 caminhos
+  7. NODE 60474 com 326 caminhos
+  8. NODE 61568 com 322 caminhos
+  9. NODE 60210 com 312 caminhos
+  10. NODE 62298 com 308 caminhos
+
+HOP 12: TOP 10 NODES
+  1. NODE 7728 com 4941 caminhos
+  2. NODE 63980 com 412 caminhos
+  3. NODE 55133 com 208 caminhos
+  4. NODE 60142 com 195 caminhos
+  5. NODE 60234 com 175 caminhos
+  6. NODE 60180 com 172 caminhos
+  7. NODE 60183 com 171 caminhos
+  8. NODE 54381 com 150 caminhos
+  9. NODE 56260 com 147 caminhos
+  10. NODE 60185 com 147 caminhos
+
+HOP 13: TOP 10 NODES
+  1. NODE 60108 com 195 caminhos
+  2. NODE 52144 com 129 caminhos
+  3. NODE 40487 com 125 caminhos
+  4. NODE 52211 com 103 caminhos
+  5. NODE 39335 com 100 caminhos
+  6. NODE 52333 com 95 caminhos
+  7. NODE 37017 com 90 caminhos
+  8. NODE 38595 com 81 caminhos
+  9. NODE 52119 com 81 caminhos
+  10. NODE 36429 com 78 caminhos
+
+HOP 14: TOP 10 NODES
+  1. NODE 9345 com 105 caminhos
+  2. NODE 36454 com 90 caminhos
+  3. NODE 52096 com 80 caminhos
+  4. NODE 36902 com 71 caminhos
+  5. NODE 28596 com 54 caminhos
+  6. NODE 5355 com 39 caminhos
+  7. NODE 44212 com 39 caminhos
+  8. NODE 13102 com 38 caminhos
+  9. NODE 36511 com 36 caminhos
+  10. NODE 36512 com 35 caminhos
+
+HOP 15: TOP 10 NODES
+  1. NODE 5414 com 30 caminhos
+  2. NODE 5413 com 27 caminhos
+  3. NODE 36398 com 21 caminhos
+  4. NODE 5796 com 21 caminhos
+  5. NODE 458848 com 19 caminhos
+  6. NODE 444546 com 18 caminhos
+  7. NODE 447038 com 18 caminhos
+  8. NODE 466487 com 18 caminhos
+  9. NODE 5308 com 17 caminhos
+  10. NODE 458753 com 16 caminhos
+
+HOP 16: TOP 10 NODES
+  1. NODE 443166 com 26 caminhos
+  2. NODE 443539 com 15 caminhos
+  3. NODE 443109 com 13 caminhos
+  4. NODE 443080 com 12 caminhos
+  5. NODE 5265 com 9 caminhos
+  6. NODE 445037 com 9 caminhos
+  7. NODE 443538 com 8 caminhos
+  8. NODE 443536 com 8 caminhos
+  9. NODE 338036 com 8 caminhos
+  10. NODE 322458 com 8 caminhos
+
+HOP 17: TOP 10 NODES
+  1. NODE 318758 com 7 caminhos
+  2. NODE 443036 com 7 caminhos
+  3. NODE 318511 com 5 caminhos
+  4. NODE 318296 com 5 caminhos
+  5. NODE 326271 com 4 caminhos
+  6. NODE 318325 com 4 caminhos
+  7. NODE 318396 com 4 caminhos
+  8. NODE 318751 com 3 caminhos
+  9. NODE 334148 com 3 caminhos
+  10. NODE 334147 com 3 caminhos
+
+HOP 18: TOP 10 NODES
+  1. NODE 318266 com 2 caminhos
+  2. NODE 67979 com 1 caminhos
+  3. NODE 67981 com 1 caminhos
+  4. NODE 67980 com 1 caminhos
+  5. NODE 67983 com 1 caminhos
+  6. NODE 67982 com 1 caminhos
+  7. NODE 67984 com 1 caminhos
+  8. NODE 68383 com 1 caminhos
+  9. NODE 68385 com 1 caminhos
+  10. NODE 68384 com 1 caminhos
+

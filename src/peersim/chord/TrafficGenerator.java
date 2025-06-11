@@ -200,18 +200,14 @@ public class TrafficGenerator implements Control {
           myWriter.write(String.format("Tamanho %d - %d\n", entry.getKey(), entry.getValue()));
         }
         myWriter.write("\n");
-        // =====================================================================
 
-        // =============== TREE EXPORTER
-        // ===========================================================================
-        // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder,
-        // null);
+        // =============== TREE EXPORTER ===========================================================================
+        // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder, null);
         // List<BigInteger> ids = Arrays.asList(
         //   BigInteger.valueOf(54678),
         //   BigInteger.valueOf(38860),
         //   BigInteger.valueOf(7728)
         // );
-
         // for (BigInteger id : ids) {
         //   TreeExporter.exportPathSizeComparison(
         //     id,
@@ -221,8 +217,7 @@ public class TrafficGenerator implements Control {
         //   );
         // }
         // TreeExporter.exportPathSizeComparison(BigInteger.valueOf(38860), Configuration.getInt("network.size"), size, folder);
-        // =============== TREE EXPORTER
-        // ===========================================================================
+        // =============== TREE EXPORTER ===========================================================================
 
         HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
         for (int i = 0; i < maxPathLength; i++) {

@@ -16,7 +16,9 @@ end
 
 # read files and store the data
 def extract_data(folder, seed_filter)
-  dir_list = Dir.glob("./#{get_keys}/#{folder}/#{(seed_filter == 'all' ? '**' : seed_filter)}/").reject { |f| f == "./#{get_keys}/#{folder}/" }
+  dir_list = Dir.glob("./#{get_keys}/#{folder}/#{(seed_filter == 'all' ? '**' : seed_filter)}/").reject do |f|
+    f == "./#{get_keys}/#{folder}/" || f.include?('/analysis/')
+  end
 
   sim_list = []
   dir_list.each do |dir|

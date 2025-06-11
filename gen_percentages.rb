@@ -41,7 +41,9 @@ def generate_fixed_amounts(hops, input_file)
 end
 
 def input_data(size)
-  dir_list = Dir.glob("./#{get_keys}/#{size}/**/").reject { |f| f == "./#{get_keys}/#{size}/" }
+  dir_list = Dir.glob("./#{get_keys}/#{size}/**/").reject do |f|
+    f == "./#{get_keys}/#{size}/" || f.include?('/analysis/')
+  end
 
   puts "Generating input data for #{size} size network..."
 

@@ -53,7 +53,7 @@ end
 
 def sanitize_stats(stats)
   stats.nodes.each_with_index do |node, i|
-    if node < 2
+    if node < 2 || stats.total[i].zero?
       stats.percentages.each do |k, v|
         v[i] = nil
       end

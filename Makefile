@@ -10,7 +10,7 @@ compile:
 	mkdir -p classes
 	javac -sourcepath src -classpath $(LIB_JARS):$(PEERSIM_JARS) -d classes -encoding UTF-8 `find -L -name "*.java"`
 exp:
-	bundle exec ruby set_dynamic.rb 1 $(network) add 0 && \
+	bundle exec ruby set_dynamic.rb 0 $(network) add 0 && \
 	java -Xmx4g -cp $(LIB_JARS):$(PEERSIM_JARS):classes peersim.Simulator example/test_$(network)_nodes_30_exp.cfg
 dynamic_exp:
 	bundle exec ruby set_dynamic.rb 1 $(network) $(op) $(amount) && \

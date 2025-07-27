@@ -152,7 +152,9 @@ def plot_percentages_regression(stats, start_level, end_level)
   ax.set_xlabel('Nível')
   ax.set_ylabel('Convergência (%)')
 
-  name = "#{get_keys}/lin_regression_#{start_level}-#{end_level}_#{stats.size}_#{get_keys}.pdf"
+  FileUtils.mkdir_p "#{get_keys}/lin_regression/#{stats.size}"
+
+  name = "#{get_keys}/lin_regression/#{stats.size}/lin_regression_#{start_level}-#{end_level}_#{stats.size}_#{get_keys}.pdf"
 
   # plt.grid(axis: 'both')
   ax.set_ylim(0, 100)

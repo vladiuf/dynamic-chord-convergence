@@ -1,3 +1,17 @@
+Distribuição de Caminhos:
+Tamanho 1 - 1
+Tamanho 2 - 9
+Tamanho 3 - 68
+Tamanho 4 - 217
+Tamanho 5 - 587
+Tamanho 6 - 965
+Tamanho 7 - 1212
+Tamanho 8 - 1045
+Tamanho 9 - 604
+Tamanho 10 - 238
+Tamanho 11 - 51
+Tamanho 12 - 3
+
 
 HOP: 1
 NODE 2832 5

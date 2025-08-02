@@ -42,14 +42,53 @@ def extract_data(folder, seed_filter)
         sim.percentages[line[1]] ||= []
         sim.percentages[line[1]] << line[2].to_f
       end
-
-      sim_list << sim
     end
+
+    sim_list << sim
   rescue => e
     puts e.message
   end
 
   sim_list
+end
+
+def calc_std_dev(sim_list, sims_mean, max_sim_size, length_filter)
+  sims_std_dev = Sim.new
+  sim_amount = sim_list.size
+
+  # Inicializa estruturas para armazenar desvios
+  sim_list.first.percentages.each do |k, _|
+    sims_std_dev.percentages[k] = []
+  end
+
+  max_sim_size.times do |i|
+    sims_std_dev.total[i] = 0.0
+    sims_std_dev.nodes[i] = 0.0
+
+    sim_list.each do |sim|
+      next if length_filter && max_sim_size != sim.percentages.first.last.size
+      next unless i < sim.percentages.first.last.size
+
+      # Calcula a soma dos quadrados das diferenças
+      sims_std_dev.total[i] += (sim.total[i] - sims_mean.total[i]) ** 2
+      sims_std_dev.nodes[i] += (sim.nodes[i] - sims_mean.nodes[i]) ** 2
+
+      sim.percentages.each do |k, array|
+        sims_std_dev.percentages[k][i] ||= 0.0
+        sims_std_dev.percentages[k][i] += (sim.percentages[k][i] - sims_mean.percentages[k][i]) ** 2
+      end
+    end
+
+    # Divide pela quantidade de simulações e tira a raiz quadrada
+    sims_std_dev.total[i] = Math.sqrt(sims_std_dev.total[i] / sim_amount)
+    sims_std_dev.nodes[i] = Math.sqrt(sims_std_dev.nodes[i] / sim_amount)
+
+    sims_std_dev.percentages.each do |k, _|
+      sims_std_dev.percentages[k][i] = Math.sqrt(sims_std_dev.percentages[k][i] / sim_amount)
+    end
+  end
+
+  sims_std_dev
 end
 
 # max num of hops in all files
@@ -67,33 +106,21 @@ def calc_mean(sim_list, max_sim_size, length_filter)
   end
 
   max_sim_size.times do |i|
-    _sim_in_hop_counter = 0
-    # sims_mean.pareto1[i] = 0
-    # sims_mean.pareto2[i] = 0
-    sims_mean.total[i] = 0
-    sims_mean.nodes[i] = 0
+    sims_mean.total[i] = 0.0
+    sims_mean.nodes[i] = 0.0
 
     sim_list.each do |sim|
-      sim_size = sim.percentages.first.last.size
+      next if length_filter && max_sim_size != sim.percentages.first.last.size
+      next unless i < sim.percentages.first.last.size
 
-      next if length_filter && max_sim_size != sim_size
-
-      if i < sim_size
-        # sims_mean.pareto1[i] += sim.pareto1[i]
-        # sims_mean.pareto2[i] += sim.pareto2[i]
-
-        sim.percentages.each do |k, array|
-          sims_mean.percentages[k][i] ||= 0
-          sims_mean.percentages[k][i] += sim.percentages[k][i]
-        end
-
-        sims_mean.total[i] += sim.total[i]
-        sims_mean.nodes[i] += sim.nodes[i]
+      sim.percentages.each do |k, array|
+        sims_mean.percentages[k][i] ||= 0.0
+        sims_mean.percentages[k][i] += sim.percentages[k][i]
       end
-    end
 
-    # sims_mean.pareto1[i] /= sim_amount.to_f
-    # sims_mean.pareto2[i] /= sim_amount.to_f
+      sims_mean.total[i] += sim.total[i]
+      sims_mean.nodes[i] += sim.nodes[i]
+    end
 
     sims_mean.percentages.each do |k, _|
       sims_mean.percentages[k][i] /= sim_amount.to_f
@@ -107,7 +134,7 @@ def calc_mean(sim_list, max_sim_size, length_filter)
 end
 
 # save mean and std_dev
-def save_data(size, sims_mean, max_sim_size, is_filtered)
+def save_data(size, sims_mean, sims_std_dev, max_sim_size, is_filtered)
   filename = if is_filtered
                "#{get_keys}/amount_ruby_#{size}_#{max_sim_size}.txt"
              else
@@ -116,15 +143,11 @@ def save_data(size, sims_mean, max_sim_size, is_filtered)
 
   File.open(filename, "w") do |f|
     max_sim_size.times do |i|
-      # f.puts "HOP: #{i + 1}"
-      # f.puts "PAR1 #{sims_mean.pareto1[i]}"
-      # f.puts "PAR2 #{sims_mean.pareto2[i]}"
-
       sims_mean.percentages.each do |k, array|
-        f.puts "PER #{k} #{array[i]}"
+        f.puts "PER #{k} #{array[i]} ± #{sims_std_dev.percentages[k][i]}"
       end
-      f.puts "NODES #{sims_mean.nodes[i]}"
-      f.puts "TOTAL #{sims_mean.total[i]}"
+      f.puts "NODES #{sims_mean.nodes[i]} ± #{sims_std_dev.nodes[i]}"
+      f.puts "TOTAL #{sims_mean.total[i]} ± #{sims_std_dev.total[i]}"
       f.puts
     end
   end
@@ -160,14 +183,16 @@ if __FILE__ == $PROGRAM_NAME
     if options[:length_filter].nil?
       max_sim_size = calc_max_sim_size(sim_list)
       mean = calc_mean(sim_list, max_sim_size, false)
-      save_data(size, mean, max_sim_size, false)
+      std_dev = calc_std_dev(sim_list, mean, max_sim_size, false)
+      save_data(size, mean, std_dev, max_sim_size, false)
     else
       begin
         mean = calc_mean(sim_list, options[:length_filter], true)
+        std_dev = calc_std_dev(sim_list, mean, options[:length_filter], true)
+        save_data(size, mean, std_dev, options[:length_filter], true)
       rescue ZeroDivisionError
         abort("This network size has no simulations with this amount of hops. Aborting.")
       end
-      save_data(size, mean, options[:length_filter], true)
     end
   end
 end

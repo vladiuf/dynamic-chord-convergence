@@ -9,7 +9,7 @@ require 'terminal-table'
 require_relative 'get_keys'
 
 class Stats
-  attr_accessor :pareto, :size, :total, :percentages, :nodes
+  attr_accessor :pareto, :size, :total, :percentages, :nodes, :stddevs
 
   def initialize
     @size = 0
@@ -17,6 +17,7 @@ class Stats
     @percentages = {}
     @total = []
     @nodes = []
+    @stddevs = {}
   end
 end
 
@@ -30,6 +31,8 @@ def extract_data(size, length)
              end
   lines_list = File.readlines(filename)
 
+  total_values = []
+
   lines_list.each_with_index do |line|
     line = line.split
 
@@ -37,14 +40,26 @@ def extract_data(size, length)
     when "NODES"
       stats.nodes << line[1].to_f
     when 'PER'
-      stats.percentages[line[1]] ||= []
-      stats.percentages[line[1]] << line[2].to_f
-    when 'TOTAL'
-      stats.percentages.each do |k, _|
-        stats.percentages[k][-1] *= 100 / line[1].to_f
-      end
+      key = line[1]
+      value = line[2].to_f
+      std = line[4].to_f
 
-      stats.total << line[1].to_f
+      stats.percentages[key] ||= []
+      stats.stddevs[key] ||= []
+
+      stats.percentages[key] << value
+      stats.stddevs[key] << std
+    when 'TOTAL'
+      total = line[1].to_f
+      stats.total << total
+
+      stats.percentages.each do |k, v|
+        idx = v.size - 1
+        next if idx.negative?
+
+        v[idx] = (v[idx] * 100) / total
+        stats.stddevs[k][idx] = (stats.stddevs[k][idx] * 100) / total
+      end
     end
   end
 
@@ -54,10 +69,8 @@ end
 def sanitize_stats(stats)
   stats.nodes.each_with_index do |node, i|
     if node < 2 || stats.total[i].zero?
-      stats.percentages.each do |k, v|
-        v[i] = nil
-      end
-
+      stats.percentages.each { |k, v| v[i] = nil }
+      stats.stddevs.each { |k, v| v[i] = nil }
       stats.total[i] = nil
       stats.nodes[i] = nil
     end
@@ -76,32 +89,35 @@ def save_charts(stats, length)
   x1 = Numpy.arange(1, stats.percentages.first.last.compact.size + 1)
   y1 = stats.percentages.first.last.compact
 
+  rows = []
+
   stats.percentages.each do |k, array|
     array = array.compact
+    stddev = stats.stddevs[k].compact
 
     x = Numpy.arange(1, array.size + 1)
     y = Numpy.array(array)
+    yerr = Numpy.array(stddev)
 
-    # ax.plot(x, y, label: "#{k}%", marker: '.' )
-    ax.plot(x, y, label: "#{k}", marker: '.' )
+    ax.errorbar(x, y, yerr: yerr, label: "#{k}", fmt: 'o-', capsize: 3)
+
+    array.each_with_index do |val, i|
+      rows << ["#{k}", "Nível #{i + 1}", "#{val.round(2)} ± #{stddev[i].round(2)}"]
+    end
+    rows << ["-", "-", "-"]
   end
 
   next_number = ((y1.min / 10.0).ceil) * 10
 
-  min_number = if y1.min > 50
-    50
-  else
-    45
-  end
+  # min_number = if y1.min > 50
+  #   50
+  # else
+  #   45
+  # end
 
   ax.legend(loc: 'upper center', bbox_to_anchor: [0.5, -0.3], fancybox: false, shadow: false, ncols: 3)
   ax.set_xlim(1, x1.size)
-  # ESCALA VARIÁVEL
   ax.set_ylim(y1.min - 5, 100)
-
-  # ESCALA FIXA
-  # ax.set_ylim(min_number, 100)
-
   ax.set_xmargin(0)
   ax.set_ymargin(0)
 
@@ -111,13 +127,7 @@ def save_charts(stats, length)
     Numpy.arange(1, x1.size + 1), (1...(x1.size + 1)).map { |i| "#{i} (#{stats.nodes[i-1]&.round(1)})" },
     rotation: 45
   )
-  # ESCALA VARIÁVEL
   plt.yticks((next_number-10..100).step(10).to_a)
-
-  # ESCALA FIXA
-  # plt.yticks((min_number..100).step(5).to_a.append(100).uniq)
-
-  # plt.title("Simulação com #{stats.size} nós")
 
   name = if length.nil?
     "#{get_keys}/metrics_amount_ruby_#{stats.size}_#{get_keys}.pdf"
@@ -127,6 +137,17 @@ def save_charts(stats, length)
 
   plt.savefig(name, format: 'pdf', dpi: 120, bbox_inches: 'tight')
   plt.close
+
+  # Gerar tabela resumo como PDF (usando Terminal::Table)
+  table = Terminal::Table.new(
+    title: "Resumo do Gráfico - Tamanho #{stats.size}",
+    headings: ['Top X', 'Nível', 'Convergência ± Desvio'],
+    rows: rows
+  )
+
+  File.open("#{get_keys}/resume_plot_#{stats.size}.txt", "w") do |f|
+    f.puts table
+  end
 end
 
 def save_teste(stats)
@@ -252,7 +273,6 @@ if __FILE__ == $PROGRAM_NAME
     else
       print_table(stats)
       save_charts(stats, options[:length_filter])
-      # save_teste(stats)
     end
   end
 end

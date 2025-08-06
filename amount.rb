@@ -93,7 +93,11 @@ end
 
 # max num of hops in all files
 def calc_max_sim_size(sim_list)
-  sim_list.map { |sim| sim.percentages.first.last.size }.max
+  sim_list.map do |sim|
+    next unless sim.percentages.first
+
+    sim.percentages.first.last.size
+  end.compact.max
 end
 
 # calc mean
@@ -111,6 +115,7 @@ def calc_mean(sim_list, max_sim_size, length_filter)
 
     sim_list.each do |sim|
       next if length_filter && max_sim_size != sim.percentages.first.last.size
+      next unless sim.percentages.first
       next unless i < sim.percentages.first.last.size
 
       sim.percentages.each do |k, array|

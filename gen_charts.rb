@@ -81,8 +81,8 @@ def save_charts(stats, length)
   plt = Matplotlib::Pyplot
 
   _, ax = plt.subplots
-  ax.set_xlabel('nível (n° médio de nós)')
-  ax.set_ylabel('%')
+  ax.set_xlabel('Nível (n° médio de nós)')
+  ax.set_ylabel('Convergência (%)')
 
   sanitize_stats(stats)
 
@@ -97,14 +97,18 @@ def save_charts(stats, length)
 
     x = Numpy.arange(1, array.size + 1)
     y = Numpy.array(array)
-    yerr = Numpy.array(stddev)
 
-    ax.errorbar(x, y, yerr: yerr, label: "#{k}", fmt: 'o-', capsize: 3)
+    # DESCOMENTAR PARA GERAR GRÁFICO COM BARRA DE ERRO:
+    # yerr = Numpy.array(stddev)
+    # ax.errorbar(x, y, yerr: yerr, label: "#{k}", fmt: 'o-', capsize: 3)
 
-    array.each_with_index do |val, i|
-      rows << ["#{k}", "Nível #{i + 1}", "#{val.round(2)} ± #{stddev[i].round(2)}"]
-    end
-    rows << ["-", "-", "-"]
+    ax.plot(x, y, label: "#{k}", marker: '.' )
+
+    # DECOMENTAR PARA GERAR A TABELA:
+    # array.each_with_index do |val, i|
+    #   rows << ["#{k}", "Nível #{i + 1}", "#{val.round(2)} ± #{stddev[i].round(2)}"]
+    # end
+    # rows << ["-", "-", "-"]
   end
 
   next_number = ((y1.min / 10.0).ceil) * 10
@@ -177,8 +181,10 @@ def plot_percentages_regression(stats, start_level, end_level)
 
   name = "#{get_keys}/lin_regression/#{stats.size}/lin_regression_#{start_level}-#{end_level}_#{stats.size}_#{get_keys}.pdf"
 
-  # plt.grid(axis: 'both')
   ax.set_ylim(0, 100)
+
+  ticker = Matplotlib::Pyplot.matplotlib[:ticker]
+  ax.xaxis.set_major_locator(ticker[:MaxNLocator].new(integer: true))
 
   stats.percentages.each do |key, values|
     next unless key == "5"
@@ -191,9 +197,12 @@ def plot_percentages_regression(stats, start_level, end_level)
     x = Numpy.array(levels)
     y = Numpy.array(percentages)
     coef = Numpy.polyfit(x, y, 1)
+    yerr = Numpy.array(stats.stddevs[key][start_level-1..end_level-1].compact)
     fit_line = coef[0] * x + coef[1]
 
-    ax.plot(levels, percentages, marker: '.', linestyle: '', label: 'Data')
+    ax.errorbar(x, y, yerr: yerr, label: "Data", fmt: 'o-', capsize: 3)
+
+    # ax.plot(levels, percentages, marker: '.', linestyle: '', label: 'Data')
     ax.plot(levels, fit_line, color: 'red', linestyle: '-', label: 'Trend')
 
     equation = sprintf("y = %.2fx + %.2f", coef[0], coef[1])

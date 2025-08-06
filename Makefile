@@ -38,6 +38,19 @@ generate_charts_filtered:
 	bundle exec ruby gen_percentages.rb -n$(network) && \
 	bundle exec ruby amount.rb -n$(network) -s$(seed) && \
 	bundle exec ruby gen_charts.rb -n$(network)
+generate_charts_all:
+	make generate_charts_filtered network=4000 seed=all && \
+	make generate_charts_filtered network=5000 seed=all && \
+	make generate_charts_filtered network=6000 seed=all && \
+	make generate_charts_filtered network=40000 seed=all && \
+	make generate_charts_filtered network=50000 seed=all && \
+	make generate_charts_filtered network=60000 seed=all && \
+	make generate_charts_filtered network=400000 seed=all && \
+	make generate_charts_filtered network=500000 seed=all && \
+	make generate_charts_filtered network=600000 seed=all && \
+	make generate_charts_filtered network=800000 seed=all && \
+	make generate_charts_filtered network=1000000 seed=all && \
+	make generate_charts_filtered network=1200000 seed=all
 generate_regression:
 	bundle exec ruby gen_charts.rb -n$(network) --start_level=$(start_level) --end_level=$(end_level)
 generate_regression_all:

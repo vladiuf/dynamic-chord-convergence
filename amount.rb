@@ -1,6 +1,7 @@
 require 'fileutils'
 require 'optparse'
 require_relative 'get_keys'
+require 'pry'
 
 class Sim
   attr_accessor :pareto1, :pareto2, :percentages, :total, :nodes
@@ -87,6 +88,8 @@ def calc_std_dev(sim_list, sims_mean, max_sim_size, length_filter)
       sims_std_dev.percentages[k][i] = Math.sqrt(sims_std_dev.percentages[k][i] / sim_amount)
     end
   end
+
+  binding.pry
 
   sims_std_dev
 end

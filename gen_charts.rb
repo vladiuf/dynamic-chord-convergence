@@ -32,6 +32,7 @@ def extract_data(size, length)
   lines_list = File.readlines(filename)
 
   total_values = []
+  total_std = nil
 
   lines_list.each_with_index do |line|
     line = line.split
@@ -51,14 +52,27 @@ def extract_data(size, length)
       stats.stddevs[key] << std
     when 'TOTAL'
       total = line[1].to_f
+      total_std = line[3].to_f
       stats.total << total
 
       stats.percentages.each do |k, v|
         idx = v.size - 1
         next if idx.negative?
 
-        v[idx] = (v[idx] * 100) / total
-        stats.stddevs[k][idx] = (stats.stddevs[k][idx] * 100) / total
+        value = v[idx]
+        std = stats.stddevs[k][idx]
+
+        # Calcular o valor percentual
+        value_percent = (value * 100.0) / total
+
+        # Propagação de incerteza
+        rel_std_value = std / value
+        rel_std_total = total_std / total
+        combined_rel_error = Math.sqrt(rel_std_value**2 + rel_std_total**2)
+        std_percent = value_percent * combined_rel_error
+
+        stats.percentages[k][idx] = value_percent
+        stats.stddevs[k][idx] = std_percent
       end
     end
   end
@@ -104,11 +118,11 @@ def save_charts(stats, length)
 
     ax.plot(x, y, label: "#{k}", marker: '.' )
 
-    # DECOMENTAR PARA GERAR A TABELA:
-    # array.each_with_index do |val, i|
-    #   rows << ["#{k}", "Nível #{i + 1}", "#{val.round(2)} ± #{stddev[i].round(2)}"]
-    # end
-    # rows << ["-", "-", "-"]
+    # DESCOMENTAR PARA GERAR A TABELA:
+    array.each_with_index do |val, i|
+      rows << ["#{k}", "Nível #{i + 1}", "#{val.round(2)} ± #{stddev[i].round(2)}"]
+    end
+    rows << ["-", "-", "-"]
   end
 
   next_number = ((y1.min / 10.0).ceil) * 10
@@ -202,7 +216,7 @@ def plot_percentages_regression(stats, start_level, end_level)
 
     ax.errorbar(x, y, yerr: yerr, label: "Data", fmt: 'o-', capsize: 3)
 
-    # ax.plot(levels, percentages, marker: '.', linestyle: '', label: 'Data')
+    ax.plot(levels, percentages, marker: '.', linestyle: '', label: 'Data')
     ax.plot(levels, fit_line, color: 'red', linestyle: '-', label: 'Trend')
 
     equation = sprintf("y = %.2fx + %.2f", coef[0], coef[1])

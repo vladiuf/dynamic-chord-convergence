@@ -92,3 +92,20 @@ generate_regression_all:
 	bundle exec ruby gen_charts.rb -n1200000 --start_level=16 --end_level=19
 all:
 	make chord && make generate_charts
+reg_all:
+	make generate_regression network=6000 start_level=1 end_level=4
+	make generate_regression network=6000 start_level=5 end_level=9
+	make generate_regression network=6000 start_level=10 end_level=12
+	make generate_regression network=6000 start_level=6 end_level=8
+	make generate_regression network=6000 start_level=1 end_level=5
+	make generate_regression network=6000 start_level=9 end_level=13
+	make generate_regression network=6000 start_level=1 end_level=3
+	make generate_regression network=6000 start_level=1 end_level=3
+	make generate_regression network=6000 start_level=3 end_level=6
+	make generate_regression network=6000 start_level=3 end_level=7
+	make generate_regression network=6000 start_level=7 end_level=12
+	make generate_regression network=6000 start_level=1 end_level=5
+	make generate_regression network=6000 start_level=6 end_level=8
+	make generate_regression network=6000 start_level=9 end_level=13
+	make generate_regression network=6000 start_level=6 end_level=8
+	make generate_regression network=6000 start_level=9 end_level=13

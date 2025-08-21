@@ -113,8 +113,8 @@ def save_charts(stats, length)
     y = Numpy.array(array)
 
     # DESCOMENTAR PARA GERAR GRÁFICO COM BARRA DE ERRO:
-    # yerr = Numpy.array(stddev)
-    # ax.errorbar(x, y, yerr: yerr, label: "#{k}", fmt: 'o-', capsize: 3)
+    yerr = Numpy.array(stddev)
+    ax.errorbar(x, y, yerr: yerr, label: "#{k}", fmt: 'o-', capsize: 3)
 
     ax.plot(x, y, label: "#{k}", marker: '.' )
 

@@ -12,6 +12,7 @@ Tamanho 10 - 216
 Tamanho 11 - 37
 Tamanho 12 - 2
 
+Tamanhos selecionados: [7, 6, 8, 5, 9, 4, 10, 3, 11, 2, 12, 1]
 
 HOP: 1
 NODE 2594 22

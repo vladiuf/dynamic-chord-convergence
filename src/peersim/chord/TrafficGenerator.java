@@ -174,12 +174,13 @@ public class TrafficGenerator implements Control {
           }
         }
 
-        // =====================================================================
+        // =============== PATH DISTRIBUTION ===================================
         Map<Integer, Integer> sizeDistribution = new TreeMap<>();
+        int totalPaths = 0;
+
         for (int i = 0; i < size; i++) {
-          if (ChordProtocol.path[i] == null) {
+          if (ChordProtocol.path[i] == null)
             continue;
-          }
 
           boolean isValid = false;
           for (BigInteger peer : ChordProtocol.path[i]) {
@@ -192,6 +193,7 @@ public class TrafficGenerator implements Control {
           if (isValid) {
             int pathSize = ChordProtocol.path[i].size();
             sizeDistribution.put(pathSize, sizeDistribution.getOrDefault(pathSize, 0) + 1);
+            totalPaths++;
           }
         }
 
@@ -201,7 +203,7 @@ public class TrafficGenerator implements Control {
         }
         myWriter.write("\n");
 
-        // =============== TREE EXPORTER ===========================================================================
+        // =============== TREE EXPORTER =======================================
         // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder, null);
         // List<BigInteger> ids = Arrays.asList(
         //   BigInteger.valueOf(54678),
@@ -216,69 +218,79 @@ public class TrafficGenerator implements Control {
         //     folder
         //   );
         // }
-        // TreeExporter.exportPathSizeComparison(BigInteger.valueOf(38860), Configuration.getInt("network.size"), size, folder);
-        // =============== TREE EXPORTER ===========================================================================
+        // TreeExporter.exportPathSizeComparison(
+        //   BigInteger.valueOf(38860),
+        //   Configuration.getInt("network.size"),
+        //   size,
+        //   folder
+        // );
+        // // =============== TREE EXPORTER =======================================
 
+        // Selecionar tamanhos que somam X%
+        List<Integer> selectedSizes = new ArrayList<>();
+        int cumulativeCount = 0;
+        double threshold = totalPaths * 1;
+
+        List<Map.Entry<Integer, Integer>> sortedByFreq = new ArrayList<>(sizeDistribution.entrySet());
+        sortedByFreq.sort((a, b) -> Integer.compare(b.getValue(), a.getValue()));
+
+        for (Map.Entry<Integer, Integer> entry : sortedByFreq) {
+          if (cumulativeCount >= threshold)
+            break;
+          selectedSizes.add(entry.getKey());
+          cumulativeCount += entry.getValue();
+        }
+
+        myWriter.write("Tamanhos selecionados: " + selectedSizes + "\n");
+
+        // Filtrar caminhos com esses tamanhos
+        List<List<BigInteger>> selectedPaths = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+          if (ChordProtocol.path[i] != null && selectedSizes.contains(ChordProtocol.path[i].size())) {
+            boolean isValid = false;
+            for (BigInteger peer : ChordProtocol.path[i]) {
+              if (peer.intValue() >= ChordProtocol.min_index) {
+                isValid = true;
+                break;
+              }
+            }
+
+            if (isValid) {
+              selectedPaths.add(ChordProtocol.path[i]);
+            }
+          }
+        }
+
+        // myWriter.write("Caminhos filtrados (80%+):\n");
+        // for (List<BigInteger> path : selectedPaths) {
+        // myWriter.write(path.toString() + "\n");
+        // }
+        // myWriter.write("\n");
+
+        // =============== REVERSE PATH ========================================
         HashMap<BigInteger, Integer>[] reversePath = new HashMap[maxPathLength];
+
         for (int i = 0; i < maxPathLength; i++) {
-          reversePath[i] = new HashMap<BigInteger, Integer>();
+          reversePath[i] = new HashMap<>();
 
-          int counter = 0;
-          for (int j = 0; j < size; j++) {
-            if (ChordProtocol.path[j] == null) {
-              continue;
-            }
-
-            boolean containsValidNode = false;
-            if (ChordProtocol.min_index > 0) {
-              for (BigInteger peer : ChordProtocol.path[j]) {
-                int nodeIndex = peer.intValue();
-                if (nodeIndex >= ChordProtocol.min_index) {
-                  containsValidNode = true;
-                  break;
-                }
-              }
-            } else {
-              containsValidNode = true;
-            }
-
-            if (!containsValidNode) {
-              continue;
-            }
-
-            int currPeerIdx = ChordProtocol.path[j].size() - 1 - i;
-
+          for (List<BigInteger> path : selectedPaths) {
+            int currPeerIdx = path.size() - 1 - i;
             if (currPeerIdx >= 0) {
-              counter = counter + 1;
-
-              BigInteger peer = ChordProtocol.path[j].get(currPeerIdx);
-
-              if (reversePath[i].containsKey(peer)) {
-                int currTimes = reversePath[i].get(peer);
-                reversePath[i].replace(peer, currTimes + 1);
-              } else {
-                reversePath[i].put(peer, 1);
-              }
+              BigInteger peer = path.get(currPeerIdx);
+              reversePath[i].put(peer, reversePath[i].getOrDefault(peer, 0) + 1);
             }
           }
         }
 
         myWriter.write("\n");
-        // System.out.println(Arrays.deepToString(reversePath));
 
-        // for (int i = 0; i < maxPathLength; i++) {
         for (int i = 1; i < maxPathLength - 1; i++) {
           myWriter.write("HOP: " + i + "\n");
+
           for (HashMap.Entry<BigInteger, Integer> pair : reversePath[i].entrySet()) {
             myWriter.write(String.format("NODE %s %s\n", pair.getKey(), pair.getValue()));
-            // =============== TREE EXPORTER
-            // ===========================================================================
-            // TreeExporter.exportPathsFromNode(maxPathLength, size, pair.getKey(), folder);
-            // TreeExporter.exportReversePathTreesForAllNodes(maxPathLength, size, folder,
-            // pair.getKey());
-            // =============== TREE EXPORTER
-            // ===========================================================================
           }
+
           myWriter.write("END_HOP " + i + "\n");
         }
 

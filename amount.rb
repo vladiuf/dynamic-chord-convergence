@@ -89,8 +89,6 @@ def calc_std_dev(sim_list, sims_mean, max_sim_size, length_filter)
     end
   end
 
-  binding.pry
-
   sims_std_dev
 end
 
@@ -189,6 +187,17 @@ if __FILE__ == $PROGRAM_NAME
     puts "Computing data for network size: #{size}"
     sim_list = extract_data(size, options[:seed_filter])
     if options[:length_filter].nil?
+      length_map = sim_list.each_with_object({}) do |sim, hash|
+        hash[sim.percentages.first.last.size] ||= 0
+        hash[sim.percentages.first.last.size] += 1
+      end
+
+      puts length_map
+
+      length_filter = length_map.max_by { |_, v| v }.first
+
+      sim_list = sim_list.filter { |sim| sim.percentages.first.last.size == length_filter }
+
       max_sim_size = calc_max_sim_size(sim_list)
       mean = calc_mean(sim_list, max_sim_size, false)
       std_dev = calc_std_dev(sim_list, mean, max_sim_size, false)

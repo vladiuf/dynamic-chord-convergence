@@ -24,8 +24,8 @@ def generate_percentages(hops, input_file)
 end
 
 def generate_fixed_amounts(hops, input_file)
-  amounts = (1..10).to_a
-  # amounts = [5]
+  # amounts = (1..10).to_a
+  amounts = [5]
 
   hops = hops.map { |e| e - 1 }
   hops = hops.sort { |a, b| b <=> a }

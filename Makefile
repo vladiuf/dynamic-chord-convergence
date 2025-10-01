@@ -54,42 +54,18 @@ generate_charts_all:
 generate_regression:
 	bundle exec ruby gen_charts.rb -n$(network) --start_level=$(start_level) --end_level=$(end_level)
 generate_regression_all:
-	bundle exec ruby gen_charts.rb -n4000 --start_level=1 --end_level=4
-	bundle exec ruby gen_charts.rb -n4000 --start_level=5 --end_level=9
-	bundle exec ruby gen_charts.rb -n4000 --start_level=10 --end_level=12
-	bundle exec ruby gen_charts.rb -n5000 --start_level=1 --end_level=4
-	bundle exec ruby gen_charts.rb -n5000 --start_level=5 --end_level=9
-	bundle exec ruby gen_charts.rb -n5000 --start_level=10 --end_level=12
-	bundle exec ruby gen_charts.rb -n6000 --start_level=1 --end_level=4
-	bundle exec ruby gen_charts.rb -n6000 --start_level=5 --end_level=9
-	bundle exec ruby gen_charts.rb -n6000 --start_level=10 --end_level=12
-	bundle exec ruby gen_charts.rb -n40000 --start_level=1 --end_level=6
-	bundle exec ruby gen_charts.rb -n40000 --start_level=7 --end_level=11
-	bundle exec ruby gen_charts.rb -n40000 --start_level=12 --end_level=16
-	bundle exec ruby gen_charts.rb -n50000 --start_level=1 --end_level=6
-	bundle exec ruby gen_charts.rb -n50000 --start_level=7 --end_level=11
-	bundle exec ruby gen_charts.rb -n50000 --start_level=12 --end_level=16
-	bundle exec ruby gen_charts.rb -n60000 --start_level=1 --end_level=6
-	bundle exec ruby gen_charts.rb -n60000 --start_level=7 --end_level=11
-	bundle exec ruby gen_charts.rb -n60000 --start_level=12 --end_level=16
-	bundle exec ruby gen_charts.rb -n400000 --start_level=1 --end_level=7
-	bundle exec ruby gen_charts.rb -n400000 --start_level=8 --end_level=14
-	bundle exec ruby gen_charts.rb -n400000 --start_level=15 --end_level=19
-	bundle exec ruby gen_charts.rb -n500000 --start_level=1 --end_level=7
-	bundle exec ruby gen_charts.rb -n500000 --start_level=8 --end_level=14
+	bundle exec ruby gen_charts.rb -n4000 --start_level=9 --end_level=12
+	bundle exec ruby gen_charts.rb -n5000 --start_level=8 --end_level=11
+	bundle exec ruby gen_charts.rb -n6000 --start_level=7 --end_level=12
+	bundle exec ruby gen_charts.rb -n40000 --start_level=11 --end_level=17
+	bundle exec ruby gen_charts.rb -n50000 --start_level=11 --end_level=15
+	bundle exec ruby gen_charts.rb -n60000 --start_level=7 --end_level=14
+	bundle exec ruby gen_charts.rb -n400000 --start_level=17 --end_level=22
 	bundle exec ruby gen_charts.rb -n500000 --start_level=15 --end_level=19
-	bundle exec ruby gen_charts.rb -n600000 --start_level=1 --end_level=7
-	bundle exec ruby gen_charts.rb -n600000 --start_level=8 --end_level=14
-	bundle exec ruby gen_charts.rb -n600000 --start_level=15 --end_level=19
-	bundle exec ruby gen_charts.rb -n800000 --start_level=1 --end_level=7
-	bundle exec ruby gen_charts.rb -n800000 --start_level=8 --end_level=15
-	bundle exec ruby gen_charts.rb -n800000 --start_level=16 --end_level=19
-	bundle exec ruby gen_charts.rb -n1000000 --start_level=1 --end_level=7
-	bundle exec ruby gen_charts.rb -n1000000 --start_level=8 --end_level=15
-	bundle exec ruby gen_charts.rb -n1000000 --start_level=16 --end_level=19
-	bundle exec ruby gen_charts.rb -n1200000 --start_level=1 --end_level=7
-	bundle exec ruby gen_charts.rb -n1200000 --start_level=8 --end_level=15
-	bundle exec ruby gen_charts.rb -n1200000 --start_level=16 --end_level=19
+	bundle exec ruby gen_charts.rb -n600000 --start_level=14 --end_level=17
+	bundle exec ruby gen_charts.rb -n800000 --start_level=17 --end_level=23
+	bundle exec ruby gen_charts.rb -n1000000 --start_level=14 --end_level=19
+	bundle exec ruby gen_charts.rb -n1200000 --start_level=14 --end_level=19
 all:
 	make chord && make generate_charts
 reg_all:

@@ -223,7 +223,7 @@ def plot_percentages_regression(stats, start_level, end_level)
     ax.set_title("#{equation}")
   end
 
-  ax.legend(loc: 'upper right')
+  ax.legend(loc: 'upper center')
 
   plt.savefig(name, format: 'pdf', dpi: 120, bbox_inches: 'tight')
   plt.close

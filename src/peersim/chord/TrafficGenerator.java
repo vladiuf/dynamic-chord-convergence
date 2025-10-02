@@ -8,8 +8,8 @@ import java.math.BigInteger;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileWriter; // Import the FileWriter class
-import java.io.IOException; // Import the IOException class to handle errors
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
 import java.util.Map;

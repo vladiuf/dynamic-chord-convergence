@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Contato | Espanhol Rápido</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://espanholrapido.com.br/contato" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #0f131b; --bg2: #070a0e; --stroke: rgba(255,255,255,.10); --accent: #ffcc33; --accent2: #ff6633; --muted: rgba(255,255,255,.78); --radius: 18px; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Roboto", sans-serif; background: var(--bg); color: #fff; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+.top-banner { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #000; padding: 10px 0; font-size: 14px; text-align: center; font-weight: 800; }
+header { height: 100px; background: rgba(15,19,27,.92); backdrop-filter: blur(10px); display: flex; align-items: center; border-bottom: 1px solid var(--stroke); position: sticky; top: 0; z-index: 1000; }
+.header-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 60px; height: 60px; border-radius: 12px; border: 1px solid var(--stroke); padding: 6px; background: rgba(255,255,255,0.05); }
+.nav-link { font-size: 14px; font-weight: 800; padding: 10px; border-radius: 12px; transition: 0.2s; }
+.nav-link:hover { background: rgba(255,255,255,.04); }
+.page-header { position: relative; padding: 100px 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.hero-bg { position: absolute; inset: 0; z-index: -1; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; padding: 80px 0; max-width: 1050px; margin: 0 auto; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+.info-card { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01)); border: 1px solid var(--stroke); border-radius: var(--radius); padding: 30px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+.form-box { background: rgba(255,255,255,.03); border: 1px solid var(--stroke); border-radius: 24px; padding: 40px; }
+.input-group { margin-bottom: 20px; text-align: left; }
+.input-group label { display: block; font-size: 14px; font-weight: 800; margin-bottom: 8px; color: var(--muted); }
+.input-group input, .input-group textarea { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 14px; color: #fff; font-family: inherit; }
+.btn-submit { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #000; font-weight: 900; border: none; padding: 18px; border-radius: 999px; cursor: pointer; width: 100%; text-transform: uppercase; transition: 0.3s; }
+.btn-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,102,51,0.2); }
+footer { background: var(--bg2); padding: 60px 0; border-top: 1px solid var(--stroke); text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="top-banner">⚽ COPA DO MUNDO 2026: NÃO PASSE APERTO NO MÉXICO!</div>
+<header><div class="wrap header-inner"><a href="/" class="brand"><img src="/img/favicon.png" alt="Logo"><div><span style="font-weight: 900; font-size: 22px; display: block;">ESPANHOL RÁPIDO</span></div></a><nav><a class="nav-link" href="/">Início</a><a class="nav-link" href="/aulas">Aulas</a><a class="nav-link" href="/conteudos">Conteúdos</a><a class="nav-link" href="/contato" style="color:var(--accent)">Contato</a></nav></div></header>
+<main>
+<section class="page-header"><div class="hero-bg"><img src="/img/hero.webp" alt="Fundo"></div><h1 style="font-size: 48px; font-weight: 950; margin:0;">Fale com o <span style="color:var(--accent)">Professor</span></h1></section>
+<div class="wrap contact-grid">
+<div class="contact-info">
+<div class="info-card"><h3><i class="fa-brands fa-whatsapp" style="color:var(--accent)"></i> WhatsApp</h3><p>Dúvidas rápidas e agendamentos.</p><a href="https://wa.me/5511974494257" style="color:var(--accent); font-weight:800;">Chamar agora →</a></div>
+<div class="info-card"><h3><i class="fa-solid fa-envelope" style="color:var(--accent)"></i> E-mail</h3><p>contato@espanholrapido.com.br</p></div>
+</div>
+<div class="form-box">
+<form id="pro-form" action="https://formspree.io/f/xojjjjjl" method="POST">
+<div class="input-group"><label>Nome Completo</label><input type="text" name="name" required></div>
+<div class="input-group"><label>E-mail</label><input type="email" name="email" required></div>
+<div class="input-group"><label>Mensagem</label><textarea name="message" rows="4" required></textarea></div>
+<button type="submit" id="btn-text" class="btn-submit">Enviar Mensagem</button>
+</form>
+</div>
+</div>
+</main>
+<footer><p>© 2026 Richard Castro. Todos os direitos reservados.</p></footer>
+<script>
+document.getElementById("pro-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById("btn-text");
+  btn.innerText = "Enviando...";
+  btn.disabled = true;
+  try {
+    const resp = await fetch(this.action, { method: "POST", body: new FormData(this), headers: { 'Accept': 'application/json' } });
+    if (resp.ok) { window.location.replace("/obrigado"); }
+    else { alert("Erro no envio."); btn.innerText = "Enviar Mensagem"; btn.disabled = false; }
+  } catch (err) { alert("Erro de conexão."); btn.innerText = "Enviar Mensagem"; btn.disabled = false; }
+});
+</script>
+</body>
+</html>
